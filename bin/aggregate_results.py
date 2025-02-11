@@ -242,20 +242,12 @@ def main():
     
     # Drop duplicates, but exclude 'ref_split' column (so duplicates in 'ref_split' are allowed)
     weighted_f1_results = f1_df.drop(columns=label_columns)
-    #weighted_f1_results = weighted_f1_results.drop_duplicates()
+    weighted_f1_results = weighted_f1_results.drop_duplicates()
     #weighted_f1_results = weighted_f1_results.drop_duplicates(subset=weighted_f1_results.columns.difference(['ref_split']))
     # Keep only rows where 'weighted_f1' is not null
     weighted_f1_results = weighted_f1_results[weighted_f1_results["weighted_f1"].notnull()] 
-    
     weighted_f1_results.to_csv("weighted_f1_results.tsv", sep="\t", index=False)
-    #for key in weighted_f1_results["key"].unique():
-        #df_subset = weighted_f1_results[weighted_f1_results["key"] == key]
-        #outdir = f"weighted_f1_distributions/{key}"
-        #os.makedirs(outdir, exist_ok=True)
-        #for col in categorical_columns:
-            #if col not in ["method"]:   
-                #plot_distribution(df_subset, var="weighted_f1", outdir=outdir, split=col, facet="method", 
-                                #acronym_mapping=None)
+
 
     
     # plot distribution of label_f1 across different splits
@@ -266,14 +258,6 @@ def main():
     label_results = label_results.drop_duplicates()
     #label_results = label_results.drop_duplicates(subset=label_results.columns.difference(['ref_split']))
     label_results.to_csv("label_f1_results.tsv", sep="\t", index=False)
-    #for key in label_results["key"].unique():
-        #df_subset = label_results[label_results["key"] == key]
-        #outdir = f"label_distributions/{key}"
-        #os.makedirs(outdir, exist_ok=True)
-        #for col in categorical_columns:
-          ## if col != "method":
-            #plot_distribution(df_subset, var="f1_score",outdir=outdir, split=col, facet="label", 
-                        #acronym_mapping = None, add_region_match=False)
     
     
 if __name__ == "__main__":
