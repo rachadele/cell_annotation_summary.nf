@@ -5,7 +5,7 @@ process PLOT_LABEL_HEATMAP {
     path label_f1_results
 
     output:
-    path "heatmaps/**/*.png", emit: heatmaps
+    path "heatmaps/*.png", emit: heatmaps
 
     script:
     """

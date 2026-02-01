@@ -32,3 +32,8 @@ Paul thoughts:
 - make a heatmap for each dataset: rows are samples, columns are cell types, values are f1 scores
 - look for patterns in the heatmaps
 - order by sex, treatment, disease status, etc
+
+                                                                                                                                                                                              
+																																												
+❯ ok so what if i want to fit a model to each cell type within each study to find the best reference/method combination. i was having trouble with model fits, the beta-logit glm seemed ill conditioned which is why i abandoned it. the distriubtion of f1 scores for each cell type looks really different so i'm not sure what model to pick.                                      
+                                                                                                                                                                                                
