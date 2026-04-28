@@ -225,10 +225,12 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
   factor_data <- factor_data %>%
     mutate(organism = factor(organism, levels = names(ORGANISM_COLORS)))
 
+  # Listed bottom-up: ggplot's y=0 is at bottom, so the last entry plots at the top.
   sections <- list(
-    list(factor = "disease_state",   organisms = "Human"),
+    list(factor = "sex",             organisms = c("Human", "Mouse")),
+    list(factor = "region_match",    organisms = "Human"),
     list(factor = "treatment",       organisms = "Mouse"),
-    list(factor = "sex",             organisms = c("Human", "Mouse"))
+    list(factor = "disease_state",   organisms = "Human")
   )
 
   plot_rows           <- list()
@@ -504,7 +506,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
 
   methods   <- sort(unique(reference_data$method))
   n_methods <- length(methods)
-  dodge_width <- 0.25
+  dodge_width <- if (n_methods >= 3) 0.32 else 0.25
 
   # Compute mean response per organism × reference for ordering
   reference_data <- reference_data %>%
@@ -575,7 +577,8 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
   if (!is.null(raw_d) && nrow(raw_d) > 0) {
     p <- p + geom_boxplot(data = raw_d,
                           aes(x = macro_f1, y = y_dodge, group = factor(y_dodge)),
-                          inherit.aes = FALSE, width = 0.7, alpha = 0.3,
+                          inherit.aes = FALSE,
+                          width = dodge_width * 0.9, alpha = 0.3,
                           outlier.size = 1.2, colour = "gray50", fill = "gray80",
                           linewidth = 0.8)
   }
@@ -596,7 +599,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
     ) +
     labs(x = "Agreement with Author Labels (Macro F1)", y = "Reference Datasets") +
     scale_x_continuous(breaks = c(0, 0.5, 1.0)) +
-    coord_cartesian(xlim = c(0, 1.25), clip = "off") +
+    coord_cartesian(xlim = c(0, 1.45), clip = "off") +
     pub_theme()
 
   # Pairwise method significance brackets (one per method pair per reference),
@@ -639,9 +642,9 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
         mutate(bracket_rank = row_number()) %>%
         ungroup() %>%
         mutate(
-          x_spine = 1.05 + (bracket_rank - 1) * 0.04,
-          x_tick  = x_spine - 0.012,
-          x_star  = x_spine + 0.016
+          x_spine = 1.06 + (bracket_rank - 1) * 0.10,
+          x_tick  = x_spine - 0.02,
+          x_star  = x_spine + 0.025
         )
 
       p <- p +
@@ -656,7 +659,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
                      inherit.aes = FALSE, colour = "black", linewidth = 0.5) +
         geom_text(data = bracket_df,
                   aes(x = x_star, y = y_mid, label = sig),
-                  inherit.aes = FALSE, hjust = 0, size = 12)
+                  inherit.aes = FALSE, hjust = 0, size = 8)
     }
   }
 
@@ -717,7 +720,12 @@ load_factor_data <- function(hs_files, mm_files, primary_key) {
           level       = str_to_title(str_replace_all(level, "_", " ")),
           factor_name = fct,
           organism    = organism_name
-        )
+        ) %>%
+        mutate(level = case_when(
+          factor_name == "region_match" & level == "True"  ~ "Same region",
+          factor_name == "region_match" & level == "False" ~ "Different region",
+          TRUE ~ level
+        ))
 
       if (nrow(df) == 0) next
       rows[[length(rows) + 1]] <- df
@@ -786,7 +794,11 @@ load_factor_significance <- function(hs_files, mm_files, primary_key) {
     if (!nzchar(raw)) raw <- "female"               # empty string = female (mouse sex baseline)
     raw <- sub("^subsample_ref", "", raw)            # strip numeric-prefix for subsample_ref
     if (factor_name == "sex") raw <- strsplit(raw, " ")[[1]][1]  # strip disease_state suffix (human sex)
-    str_to_title(str_replace_all(raw, "_", " "))
+    out <- str_to_title(str_replace_all(raw, "_", " "))
+    if (factor_name == "region_match") {
+      out <- dplyr::recode(out, "True" = "Same region", "False" = "Different region")
+    }
+    out
   }
 
   load_org_contrasts <- function(files, organism_name) {
@@ -840,28 +852,28 @@ parse_args_cli <- function() {
 
   p$add_argument(
     "--hs_model_dir",
-    default = "2024-07-01/homo_sapiens_main_branch/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_method:cutoff_+_reference:method/files",
+    default = "2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_+_method:cutoff_+_reference:method/files",
     help    = "Path to HS aggregated_models/.../files directory"
   )
   p$add_argument(
     "--mm_model_dir",
-    default = "2024-07-01/mus_musculus_main_branch/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files",
+    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files",
     help    = "Path to MM aggregated_models/.../files directory"
   )
   p$add_argument(
     "--hs_sample_results",
-    default = "2024-07-01/homo_sapiens_main_branch/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
+    default = "2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
     help    = "Path to HS sample_results.tsv.gz (optional; used for raw data overlays)"
   )
   p$add_argument(
     "--mm_sample_results",
-    default = "2024-07-01/mus_musculus_main_branch/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
+    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
     help    = "Path to MM sample_results.tsv.gz (optional; used for raw data overlays)"
   )
   p$add_argument(
     "--hs_factors",
     nargs   = "+",
-    default = c("disease_state", "sex"),
+    default = c("disease_state", "sex", "region_match"),
     help    = "Factor names for human Panel C (files derived from --hs_model_dir)"
   )
   p$add_argument(
@@ -871,13 +883,13 @@ parse_args_cli <- function() {
     help    = "Factor names for mouse Panel C (files derived from --mm_model_dir)"
   )
   p$add_argument("--primary_key",    default = "subclass")
-  p$add_argument("--outdir",         default = "combined_orgs/main_branch")
+  p$add_argument("--outdir",         default = "combined_orgs/knn")
   p$add_argument("--output_prefix",  default = "combined_figure")
   p$add_argument(
     "--methods",
     nargs   = "+",
-    default = c("scvi", "seurat"),
-    help    = "Methods to include in the legend (default: main-branch two-classifier set)"
+    default = c("scvi_rf", "scvi_knn", "seurat"),
+    help    = "Methods to include in the legend (default: knn three-classifier set)"
   )
 
   a      <- p$parse_args()
@@ -1042,8 +1054,8 @@ main <- function() {
 
   save_panel(p_a, "panel_A_cutoff",    width = 13, height = 9)
   save_panel(p_b, "panel_B_taxonomy",  width = 13, height = 12)
-  save_panel(p_c, "panel_C_factors",   width = 21, height = 14)
-  save_panel(p_d_human, "panel_D_reference_human", width = 18, height = 16)
+  save_panel(p_c, "panel_C_factors",   width = 21, height = 18)
+  save_panel(p_d_human, "panel_D_reference_human", width = 26, height = 18)
   save_panel(p_d_mouse, "panel_D_reference_mouse", width = 18, height = 10)
   if (!is.null(p_e)) save_panel(p_e, "panel_E_variance", width = 14, height = 10)
 
