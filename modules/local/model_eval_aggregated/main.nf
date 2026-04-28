@@ -1,5 +1,4 @@
 process MODEL_EVAL_AGGREGATED {
-    //label 'process_high'
 
     input:
     path aggregated_f1_results

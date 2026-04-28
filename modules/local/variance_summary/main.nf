@@ -1,5 +1,4 @@
 process VARIANCE_SUMMARY {
-    label 'process_low'
 
     input:
     path label_results
