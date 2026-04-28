@@ -1,5 +1,4 @@
 process PLOT_CELLTYPE_COMPARISON {
-    label 'process_low'
 
     input:
     path label_results

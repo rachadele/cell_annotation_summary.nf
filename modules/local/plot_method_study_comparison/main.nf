@@ -1,5 +1,4 @@
 process PLOT_METHOD_STUDY_COMPARISON {
-    label 'process_low'
 
     input:
     path sample_results
