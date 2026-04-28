@@ -29,6 +29,8 @@ parser$add_argument("--aggregated_f1_results", help = "Path to the aggregated F1
   default="/space/grp/rschwartz/rschwartz/evaluation_summary.nf/work/e8/0ee4b04d0441800e9a092e9885599a/aggregated_f1_results.tsv")
 parser$add_argument("--emmeans_cutoff", type = "double", default = 0,
   help = "Cutoff value at which to evaluate emmeans (default: 0)")
+parser$add_argument("--subsample_ref_emmeans", help = "subsample_ref level used for emmeans evaluation",
+  default="500")
 args <- parser$parse_args()
 
 
@@ -135,7 +137,9 @@ for (df in df_list) {
     plot_reference_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
 
     # Run model and get results
-    key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted", cutoff_ref = args$emmeans_cutoff)
+    key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted",
+                                       cutoff_ref = args$emmeans_cutoff,
+                                       subsample_ref_emmeans = args$subsample_ref_emmeans)
 
     # Collect results by name
     for (result_name in names(key_results)) {
