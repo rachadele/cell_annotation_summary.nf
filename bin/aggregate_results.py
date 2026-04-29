@@ -2,6 +2,8 @@
 from pathlib import Path
 import os
 import sys
+import shutil
+import gc
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -301,13 +303,18 @@ def main():
     sample_meta = {}  # populated lazily after organism is known
 
     sample_dfs = []
-    label_dfs = []
     contamination_dfs = []
     organism = None
 
+    # Label slices are spilled to parquet shards on disk so the sample phase
+    # can run without holding the (much larger) label data in RAM.
+    shard_dir = Path("label_shards")
+    shard_dir.mkdir(exist_ok=True)
+    label_shard_paths = []
+
     # Stream per-file: transform → split into sample-slice / label-slice →
-    # append. Never holds the full combined frame in memory.
-    for filepath in pipeline_results:
+    # append sample / spill label. Never holds the full combined frame in memory.
+    for i, filepath in enumerate(pipeline_results):
         df = pd.read_csv(filepath, sep="\t", dtype=READ_DTYPES, low_memory=False)
         if df.empty:
             continue
@@ -336,12 +343,15 @@ def main():
         if not sample_slice.empty:
             sample_dfs.append(sample_slice)
 
-        # Label-level slice.
+        # Label-level slice — spill to parquet so the sample phase can run
+        # without holding all label rows in memory.
         label_slice = df[df["label"].notnull()]
         label_slice = label_slice[label_slice["f1_score"].notnull()]
         label_slice = label_slice[label_slice["label"] != "unkown"]
         if not label_slice.empty:
-            label_dfs.append(label_slice)
+            shard_path = shard_dir / f"shard_{i:06d}.parquet"
+            label_slice.to_parquet(shard_path, index=False)
+            label_shard_paths.append(shard_path)
 
         del df, sample_slice, label_slice
 
@@ -377,14 +387,22 @@ def main():
             weighted_agg[f"{m}_std"] = (m, "std")
     weighted_agg["count"] = ("weighted_f1", "count")
     weighted_summary = sample_results.groupby(
-        ["method", "cutoff", "reference", "key", "subsample_ref"]
+        ["method", "cutoff", "reference", "key", "subsample_ref"],
+        observed=True,
     ).agg(**weighted_agg).reset_index()
     weighted_summary.to_csv("sample_results_summary.tsv.gz", sep="\t", index=False, compression="gzip")
     del sample_results, weighted_summary
+    gc.collect()
 
     # --- Label-level results + summary + factor summaries ---
-    label_results = pd.concat(label_dfs, ignore_index=True)
-    del label_dfs
+    # Re-load label shards now that the sample phase has freed its memory.
+    if not label_shard_paths:
+        raise RuntimeError("No label data produced from any input file")
+    label_results = pd.concat(
+        [pd.read_parquet(p) for p in label_shard_paths],
+        ignore_index=True,
+    )
+    shutil.rmtree(shard_dir, ignore_errors=True)
     obj_cols = label_results.select_dtypes(include="object").columns
     label_results[obj_cols] = label_results[obj_cols].fillna("None")
     label_results.to_csv("label_results.tsv.gz", sep="\t", index=False, compression="gzip")
@@ -400,7 +418,8 @@ def main():
             label_agg[f"{m}_std"] = (m, "std")
     label_agg["count"] = ("f1_score", "count")
     label_summary = label_results.groupby(
-        ["label", "method", "cutoff", "reference", "key", "subsample_ref"]
+        ["label", "method", "cutoff", "reference", "key", "subsample_ref"],
+        observed=True,
     ).agg(**label_agg).reset_index()
     label_summary.to_csv("label_results_summary.tsv.gz", sep="\t", index=False, compression="gzip")
     del label_summary
