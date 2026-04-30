@@ -40,8 +40,25 @@ def main():
     # ------------------------------------------------------------------
     # Load and filter
     # ------------------------------------------------------------------
+    # Only load columns this script actually uses, and pin dtypes so the
+    # grouping columns become categorical (much smaller than object) and
+    # numeric columns are float32 instead of float64.
+    USECOLS = [
+        "cutoff", "study", "label", "key",
+        "reference", "method", "subsample_ref",
+        "f1_score", "query", "support",
+    ]
+    DTYPES = {
+        "study": "category", "label": "category", "key": "category",
+        "reference": "category", "method": "category",
+        "subsample_ref": "category",
+        "cutoff": "float32", "f1_score": "float32", "support": "float32",
+    }
     print(f"Loading {args.label_results}...")
-    df = pd.read_csv(args.label_results, sep="\t", low_memory=False)
+    df = pd.read_csv(
+        args.label_results, sep="\t",
+        usecols=USECOLS, dtype=DTYPES, low_memory=False,
+    )
     print(f"  {len(df)} rows total")
 
     df = df[df["cutoff"] == args.cutoff].copy()
@@ -61,7 +78,7 @@ def main():
     group_cols = ["study", "label", "key"] + combo_cols
 
     study_means = (
-        df.groupby(group_cols)
+        df.groupby(group_cols, observed=True)
         .agg(
             mean_f1=("f1_score", "mean"),
             n_samples=("query", "nunique"),
@@ -78,11 +95,11 @@ def main():
     rank_group = ["study", "label", "key"]
 
     study_means["rank"] = (
-        study_means.groupby(rank_group)["mean_f1"]
+        study_means.groupby(rank_group, observed=True)["mean_f1"]
         .rank(method="average", ascending=False)
     )
     study_means["n_combos"] = (
-        study_means.groupby(rank_group)["mean_f1"]
+        study_means.groupby(rank_group, observed=True)["mean_f1"]
         .transform("count")
     )
     # Normalized rank in [0, 1]: 0 = best, 1 = worst
@@ -91,7 +108,7 @@ def main():
 
     # Flag whether this combo was the best for this (study, label, key)
     study_means["is_best"] = (
-        study_means["rank"] == study_means.groupby(rank_group)["rank"].transform("min")
+        study_means["rank"] == study_means.groupby(rank_group, observed=True)["rank"].transform("min")
     )
 
     # ------------------------------------------------------------------
@@ -100,7 +117,7 @@ def main():
     agg_cols = ["label", "key"] + combo_cols
 
     rankings = (
-        study_means.groupby(agg_cols)
+        study_means.groupby(agg_cols, observed=True)
         .agg(
             mean_rank=("rank", "mean"),
             median_rank=("rank", "median"),
@@ -124,7 +141,7 @@ def main():
     best = (
         rankings
         .sort_values("mean_rank")
-        .groupby(["label", "key"])
+        .groupby(["label", "key"], observed=True)
         .first()
         .reset_index()
     )
