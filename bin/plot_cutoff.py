@@ -166,9 +166,33 @@ def save_label_cutoff_summary(label_results, outdir="label_f1_plots"):
 def main():
 
     args = parse_arguments()
-    sample_results = pd.read_csv(args.sample_results, sep="\t")
+    # Pre-cast core columns at read time so the full label_results frame
+    # does not have to materialize as object/float64 first. Skip
+    # query_region/ref_region — the categories loop below relies on those
+    # being object dtype to apply str.replace.
+    NUMERIC_DTYPES = {
+        c: "float32" for c in [
+            "f1_score", "precision", "recall", "accuracy",
+            "weighted_f1", "weighted_precision", "weighted_recall",
+            "macro_f1", "macro_precision", "macro_recall",
+            "micro_f1", "micro_precision", "micro_recall",
+            "nmi", "ari", "overall_accuracy",
+            "cutoff", "subsample_ref",
+        ]
+    }
+    CATEGORICAL_DTYPES = {
+        c: "category" for c in [
+            "method", "key", "label", "reference", "reference_acronym",
+            "ref_split", "region_match", "organism",
+            "sex", "disease_state", "dev_stage",
+            "treatment", "treatment_state", "genotype", "strain", "age",
+        ]
+    }
+    READ_DTYPES = {**NUMERIC_DTYPES, **CATEGORICAL_DTYPES}
+
+    sample_results = pd.read_csv(args.sample_results, sep="\t", dtype=READ_DTYPES)
     sample_results["study"] = sample_results["query"].str.split(" ").str[0]
-    label_results = pd.read_csv(args.label_results, sep="\t")
+    label_results = pd.read_csv(args.label_results, sep="\t", dtype=READ_DTYPES)
     label_results["study"] = label_results["query"].str.split("_").str[0]
     color_mapping_df = pd.read_csv(args.color_mapping_file, sep="\t")
     mapping_df = pd.read_csv(args.mapping_file, sep="\t")
@@ -188,8 +212,8 @@ def main():
         label_results[factor] =label_results[factor].astype('category')
     
     for factor in ["cutoff", "subsample_ref"]:
-        sample_results[factor] =sample_results[factor].astype('float')
-        label_results[factor] =label_results[factor].astype('float')
+        sample_results[factor] =sample_results[factor].astype('float32')
+        label_results[factor] =label_results[factor].astype('float32')
    
     if organism == "homo_sapiens":
         categories = ['reference', 'ref_split', 'study', 'region_match', 'disease_state', 

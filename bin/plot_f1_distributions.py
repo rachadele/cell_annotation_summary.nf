@@ -62,7 +62,7 @@ def plot_f1_by_method_and_level(df, f1_col, title, outpath):
 
 def save_distribution_summary(df, f1_col, metric_name, outpath):
     summary = (
-        df.groupby(["method", "key"])[f1_col]
+        df.groupby(["method", "key"], observed=True)[f1_col]
         .agg(
             n="count",
             mean="mean",
@@ -82,7 +82,14 @@ if __name__ == "__main__":
     args = parse_args()
     os.makedirs(args.outdir, exist_ok=True)
 
-    df = pd.read_csv(args.sample_results, sep="\t")
+    # Only load the 3 columns each plot uses, with categorical/float32 dtypes.
+    SAMPLE_COLS = ["method", "key", "macro_f1"]
+    LABEL_COLS = ["method", "key", "f1_score"]
+    SAMPLE_DTYPES = {"method": "category", "key": "category", "macro_f1": "float32"}
+    LABEL_DTYPES = {"method": "category", "key": "category", "f1_score": "float32"}
+
+    df = pd.read_csv(args.sample_results, sep="\t",
+                     usecols=SAMPLE_COLS, dtype=SAMPLE_DTYPES)
     plot_f1_by_method_and_level(
         df, "macro_f1",
         "Macro F1 Distribution by Method and Taxonomy Level",
@@ -93,7 +100,8 @@ if __name__ == "__main__":
         os.path.join(args.outdir, "macro_f1_summary.tsv"),
     )
 
-    df_label = pd.read_csv(args.label_results, sep="\t")
+    df_label = pd.read_csv(args.label_results, sep="\t",
+                           usecols=LABEL_COLS, dtype=LABEL_DTYPES)
     plot_f1_by_method_and_level(
         df_label, "f1_score",
         "Per-Label F1 Distribution by Method and Taxonomy Level",

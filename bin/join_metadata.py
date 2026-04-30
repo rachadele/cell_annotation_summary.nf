@@ -14,6 +14,29 @@ def main():
     parser.add_argument("--outdir", default=".")
     args, _ = parser.parse_known_args()
 
+    # Pre-cast common columns at read time so the full label_results frame
+    # does not have to materialize as object/float64. Missing keys in this
+    # dict are silently ignored by pandas, so it is safe to over-list.
+    NUMERIC_DTYPES = {
+        c: "float32" for c in [
+            "f1_score", "precision", "recall", "accuracy",
+            "weighted_f1", "weighted_precision", "weighted_recall",
+            "macro_f1", "macro_precision", "macro_recall",
+            "micro_f1", "micro_precision", "micro_recall",
+            "nmi", "ari", "overall_accuracy",
+            "cutoff",
+        ]
+    }
+    CATEGORICAL_DTYPES = {
+        c: "category" for c in [
+            "method", "key", "label", "subsample_ref",
+            "reference_acronym", "ref_split", "region_match", "organism",
+            "treatment_state", "genotype", "strain", "age",
+            "sex",
+        ]
+    }
+    READ_DTYPES = {**NUMERIC_DTYPES, **CATEGORICAL_DTYPES}
+
     study_meta = pd.read_csv(args.study_meta, sep="\t")
     study_meta = study_meta[["study", "suspension_type"]].rename(
         columns={"suspension_type": "query_suspension_type"}
@@ -25,13 +48,13 @@ def main():
     )
 
     # Join sample results
-    sample_df = pd.read_csv(args.sample_results, sep="\t")
+    sample_df = pd.read_csv(args.sample_results, sep="\t", dtype=READ_DTYPES)
     sample_df = sample_df.merge(study_meta, on="study", how="left")
     sample_df = sample_df.merge(ref_meta, on="reference", how="left")
     sample_df.to_csv(f"{args.outdir}/sample_results_meta.tsv", sep="\t", index=False)
 
     # Join label results
-    label_df = pd.read_csv(args.label_results, sep="\t")
+    label_df = pd.read_csv(args.label_results, sep="\t", dtype=READ_DTYPES)
     label_df = label_df.merge(study_meta, on="study", how="left")
     label_df = label_df.merge(ref_meta, on="reference", how="left")
     label_df.to_csv(f"{args.outdir}/label_results_meta.tsv", sep="\t", index=False)
