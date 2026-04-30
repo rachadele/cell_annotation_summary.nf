@@ -11,17 +11,10 @@ include { PLOT_COMPTIME          } from "$projectDir/modules/local/plot_comptime
 include { PLOT_F1_DISTRIBUTIONS  } from "$projectDir/modules/local/plot_f1_distributions/main"
 include { MODEL_EVAL_AGGREGATED  } from "$projectDir/modules/local/model_eval_aggregated/main"
 include { PLOT_PUB_FIGURES       } from "$projectDir/modules/local/plot_pub_figures/main"
-include { RANK_LABEL_PERFORMANCE   } from "$projectDir/modules/local/rank_label_performance/main"
-include { PLOT_PARAM_HEATMAP       } from "$projectDir/modules/local/plot_param_heatmap/main"
-include { PLOT_RANKING_SUMMARY     } from "$projectDir/modules/local/plot_ranking_summary/main"
-include { PLOT_RANKING_RELIABILITY } from "$projectDir/modules/local/plot_ranking_reliability/main"
-include { PLOT_CONFIG_PARETO      } from "$projectDir/modules/local/plot_config_pareto/main"
 include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadata/main"
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
 include { PLOT_ASSAY_EXPLORATION  } from "$projectDir/modules/local/plot_assay_exploration/main"
-include { VARIANCE_SUMMARY                } from "$projectDir/modules/local/variance_summary/main"
 include { PLOT_METHOD_STUDY_COMPARISON    } from "$projectDir/modules/local/plot_method_study_comparison/main"
-include { PLOT_CELLTYPE_COMPARISON        } from "$projectDir/modules/local/plot_celltype_comparison/main"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -105,19 +98,9 @@ workflow EVALUATION_SUMMARY {
     }
 
     //
-    // MODULE: Study-variance heatmaps and cross-study stability summaries
-    //
-    VARIANCE_SUMMARY(ch_label_results)
-
-    //
     // MODULE: Plot raw macro F1 per study × reference × method
     //
     PLOT_METHOD_STUDY_COMPARISON(ch_sample_results)
-
-    //
-    // MODULE: Plot per-cell-type F1 by study × reference × method
-    //
-    PLOT_CELLTYPE_COMPARISON(ch_label_results)
 
     //
     // MODULE: Plot cutoff analysis
@@ -162,34 +145,6 @@ workflow EVALUATION_SUMMARY {
             ch_model_coefs
         )
     }
-
-    //
-    // MODULE: Rank label performance across studies
-    //
-    RANK_LABEL_PERFORMANCE(ch_label_results)
-
-    //
-    // MODULE: Plot parameter performance heatmaps
-    //
-    PLOT_PARAM_HEATMAP(RANK_LABEL_PERFORMANCE.out.rankings_detailed)
-
-    //
-    // MODULE: Plot ranking summary dot plots
-    //
-    PLOT_RANKING_SUMMARY(RANK_LABEL_PERFORMANCE.out.rankings_best)
-
-    //
-    // MODULE: Plot ranking reliability scatter
-    //
-    PLOT_RANKING_RELIABILITY(RANK_LABEL_PERFORMANCE.out.rankings_best)
-
-    //
-    // MODULE: Plot configuration Pareto front (F1 vs compute cost)
-    //
-    PLOT_CONFIG_PARETO(
-        RANK_LABEL_PERFORMANCE.out.rankings_detailed,
-        PLOT_COMPTIME.out.comptime_summary
-    )
 
 }
 
