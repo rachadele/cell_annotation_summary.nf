@@ -98,10 +98,17 @@ def aggregate(df: pd.DataFrame, family_map: dict) -> pd.DataFrame:
 
 
 def build_study_palette(studies) -> dict:
-    """Assign a distinct colour to each study."""
+    """Assign a distinct colour to each study. Scales to N studies without
+    repeats by switching palettes: tab10 (≤10), tab20 (≤20), husl (>20)."""
     studies = sorted(studies)
-    base = sns.color_palette("tab10", n_colors=10) + sns.color_palette("Set2", n_colors=8)
-    return {s: base[i % len(base)] for i, s in enumerate(studies)}
+    n = len(studies)
+    if n <= 10:
+        base = sns.color_palette("tab10", n_colors=n)
+    elif n <= 20:
+        base = sns.color_palette("tab20", n_colors=n)
+    else:
+        base = sns.color_palette("husl", n_colors=n)
+    return {s: base[i] for i, s in enumerate(studies)}
 
 
 def draw_strip_box(ax: plt.Axes, agg: pd.DataFrame, title: str,
@@ -158,12 +165,16 @@ def draw_strip_box(ax: plt.Axes, agg: pd.DataFrame, title: str,
 
 
 def make_study_legend(fig: plt.Figure, palette_hs: dict, palette_mm: dict) -> None:
-    """Two-column study legend (human + mouse)."""
+    """Two-block study legend (human + mouse). Wraps each block into 2 columns
+    once it grows past 10 entries so a 16-study legend remains readable."""
     ax = fig.add_subplot(111)
     ax.axis("off")
 
     def handles(palette):
         return [mpatches.Patch(color=c, label=s) for s, c in palette.items()]
+
+    ncol_hs = 2 if len(palette_hs) > 10 else 1
+    ncol_mm = 2 if len(palette_mm) > 10 else 1
 
     leg_hs = ax.legend(
         handles=handles(palette_hs),
@@ -173,6 +184,8 @@ def make_study_legend(fig: plt.Figure, palette_hs: dict, palette_mm: dict) -> No
         frameon=False,
         fontsize=46,
         title_fontsize=52,
+        ncol=ncol_hs,
+        columnspacing=2.0,
     )
     ax.add_artist(leg_hs)
     ax.legend(
@@ -183,6 +196,8 @@ def make_study_legend(fig: plt.Figure, palette_hs: dict, palette_mm: dict) -> No
         frameon=False,
         fontsize=46,
         title_fontsize=52,
+        ncol=ncol_mm,
+        columnspacing=2.0,
     )
 
 
@@ -250,7 +265,10 @@ def main():
     print(f"Saved {out}")
     plt.close(fig)
 
-    fig_legend = plt.figure(figsize=(22, 12))
+    legend_w = 22 + 8 * (max(len(palette_hs), len(palette_mm)) > 10)
+    legend_h = 12 + 0.7 * max(len(palette_hs) // (2 if len(palette_hs) > 10 else 1),
+                              len(palette_mm) // (2 if len(palette_mm) > 10 else 1))
+    fig_legend = plt.figure(figsize=(legend_w, legend_h))
     make_study_legend(fig_legend, palette_hs, palette_mm)
     legend_out = os.path.join(args.outdir, f"{args.prefix}_legend.png")
     fig_legend.savefig(legend_out, dpi=300, bbox_inches="tight")
