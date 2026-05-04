@@ -299,6 +299,12 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
         filter(organism == org) %>%
         { if ("subsample_ref" %in% colnames(.)) filter(., subsample_ref == "500") else . } %>%
         mutate(level_raw = str_to_title(str_replace_all(as.character(.data[[raw_col]]), "_", " "))) %>%
+        # Match the relabeling done in load_factor_data so boxes line up with emmeans points
+        mutate(level_raw = case_when(
+          fct == "region_match" & level_raw == "True"  ~ "Same region",
+          fct == "region_match" & level_raw == "False" ~ "Different region",
+          TRUE ~ level_raw
+        )) %>%
         filter(level_raw == lbl) %>%
         mutate(y_pos = yp) %>%
         select(y_pos, macro_f1, organism)
@@ -659,11 +665,19 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
                      inherit.aes = FALSE, colour = "black", linewidth = 0.5) +
         geom_text(data = bracket_df,
                   aes(x = x_star, y = y_mid, label = sig),
-                  inherit.aes = FALSE, hjust = 0, size = 8)
+                  inherit.aes = FALSE, hjust = 0, size = 12)
     }
   }
 
-  p
+  # Bump text sizes above pub_theme defaults so the dense forest plot
+  # remains readable when scaled to fit a screen / page.
+  p +
+    theme(
+      axis.text.y  = element_text(size = 46),
+      axis.text.x  = element_text(size = 40),
+      axis.title   = element_text(size = 52),
+      strip.text   = element_text(size = 48, face = "bold")
+    )
 }
 
 # -- Data Loading -------------------------------------------------------------
@@ -959,7 +973,8 @@ main <- function() {
     if ("cutoff" %in% colnames(df)) df <- df %>% filter(as.numeric(cutoff) == 0)
     keep_cols <- intersect(
       c("macro_f1", "reference", "method", "key",
-        "disease_state", "treatment_state", "treatment", "sex", "subsample_ref"),
+        "disease_state", "treatment_state", "treatment", "sex",
+        "region_match", "subsample_ref"),
       colnames(df)
     )
     df %>%
@@ -1055,8 +1070,8 @@ main <- function() {
   save_panel(p_a, "panel_A_cutoff",    width = 13, height = 9)
   save_panel(p_b, "panel_B_taxonomy",  width = 13, height = 12)
   save_panel(p_c, "panel_C_factors",   width = 21, height = 18)
-  save_panel(p_d_human, "panel_D_reference_human", width = 26, height = 18)
-  save_panel(p_d_mouse, "panel_D_reference_mouse", width = 18, height = 10)
+  save_panel(p_d_human, "panel_D_reference_human", width = 34, height = 40)
+  save_panel(p_d_mouse, "panel_D_reference_mouse", width = 24, height = 16)
   if (!is.null(p_e)) save_panel(p_e, "panel_E_variance", width = 14, height = 10)
 
   legend_path <- file.path(args$outdir, paste0(args$output_prefix, "_legend.png"))
