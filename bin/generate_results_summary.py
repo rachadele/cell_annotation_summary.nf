@@ -359,7 +359,7 @@ def section_study_variance(sv_path):
                     classify_failure_mode(r["mean_precision"], r["mean_recall"], r["std_f1"])
                     for _, r in subset.iterrows()
                 ]
-            lines.append(f"**{key} — {label}**\n")
+            lines.append(f"**{key}, {label}**\n")
             lines.append(df_to_md_table(tbl) + "\n")
 
     return "\n".join(lines)
@@ -529,8 +529,139 @@ def section_label_cutoff_sensitivity(base):
                 grp_pr = grp_pr.rename(columns={
                     "f1_score_mean": "F1", "precision_mean": "precision", "recall_mean": "recall"
                 })
-                lines.append("**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**\n")
+                lines.append("**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**\n")
                 lines.append(df_to_md_table(grp_pr) + "\n")
+
+    return "\n".join(lines)
+
+
+def _normalize_ref_name(name):
+    """Strip non-alphanumeric chars and lowercase so that 'Dissection: Primary
+    auditory cortex(A1)' (zero_support spelling) matches 'Dissection Primary
+    auditory cortexA1' (label_cutoff_summary spelling)."""
+    import re
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+
+def section_reference_intersection_comparison(
+    base, organism, pipeline, models_dir,
+    cutoff=0.0, subsample_ref=500,
+):
+    """Per-key, per-method intersection-restricted reference comparison.
+
+    Under the new pipeline, per-cell-type F1 is NaN where ref_support==0, so
+    macro F1 EMMs across references are not directly comparable: each
+    reference is graded on a different label set. This section recomputes a
+    fair comparator from `label_cutoff_summary.tsv` by restricting to the
+    intersection of labels across references.
+
+    Output table per (method, key):
+        reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable
+    """
+    if pipeline != "new":
+        return ""
+
+    lcs_path = os.path.join(base, "cutoff_plots", "label_f1_plots",
+                            "label_cutoff_summary.tsv")
+    df = load_optional(lcs_path)
+    if df is None:
+        return ""
+
+    # Reference EMMs (raw, for the macro_F1_emm column)
+    ref_emm = (load_optional(os.path.join(models_dir,
+                                          "reference_method_emmeans_summary.tsv"))
+               if models_dir else None)
+
+    # Coverage gaps from zero_support_celltypes.tsv
+    if organism == "mus_musculus":
+        cov_subdir = "tabulamuris-mus-musculus"
+    else:
+        cov_subdir = "ma-et-al-homo-sapiens" if pipeline == "new" else "no-ma-et-al-homo-sapiens"
+    zs_path = os.path.join(PROJECT_DIR, "assets", "ref_coverage",
+                           cov_subdir, "zero_support_celltypes.tsv")
+    zs = load_optional(zs_path)
+    zs_norm = None
+    if zs is not None and {"level", "label", "dataset"}.issubset(zs.columns):
+        zs = zs.copy()
+        zs["dataset_norm"] = zs["dataset"].apply(_normalize_ref_name)
+        zs_norm = zs
+
+    # Filter label_cutoff_summary to the requested cutoff/subsample_ref
+    sub = df[(df["cutoff"] == cutoff) & (df["subsample_ref"] == subsample_ref)].copy()
+    if sub.empty:
+        return ""
+    sub["ref_norm"] = sub["reference"].apply(_normalize_ref_name)
+
+    lines = [
+        f"_Computed from `label_cutoff_summary.tsv` at cutoff={cutoff}, "
+        f"subsample_ref={subsample_ref}. The new pipeline writes NaN F1 "
+        f"where `ref_support == 0`, so per-reference macro F1 averages over "
+        f"different label sets. `macro_F1_intersection` is the fair "
+        f"comparator across references. `macro_F1_emm` is the raw model "
+        f"estimate kept for context._\n"
+    ]
+
+    methods = sorted(sub["method"].unique())
+    for key in KEY_ORDER:
+        sub_k = sub[sub["key"] == key]
+        if sub_k.empty:
+            continue
+        for method in methods:
+            sub_km = sub_k[sub_k["method"] == method]
+            if sub_km.empty:
+                continue
+            # Labels per reference
+            labels_per_ref = (sub_km.groupby("reference")["label"]
+                              .apply(lambda s: set(s.unique())).to_dict())
+            if not labels_per_ref:
+                continue
+            intersection = set.intersection(*labels_per_ref.values())
+
+            rows = []
+            for ref, labels in labels_per_ref.items():
+                ref_short = shorten_ref(ref)
+                n_eval = len(labels)
+
+                # Intersection-restricted mean
+                if intersection:
+                    mask = (sub_km["reference"] == ref) & (sub_km["label"].isin(intersection))
+                    f1_intersection = sub_km.loc[mask, "f1_score_mean"].mean()
+                else:
+                    f1_intersection = float("nan")
+
+                # Raw EMM
+                if ref_emm is not None:
+                    emm_match = ref_emm[
+                        (ref_emm["reference"] == ref) & (ref_emm["key"] == key)
+                        & (ref_emm["method"] == method)
+                    ]
+                    f1_emm = emm_match["response"].mean() if not emm_match.empty else float("nan")
+                else:
+                    f1_emm = float("nan")
+
+                # Unannotatable count from zero_support
+                if zs_norm is not None:
+                    ref_n = _normalize_ref_name(ref)
+                    n_unann = int(((zs_norm["level"] == key)
+                                   & (zs_norm["dataset_norm"] == ref_n)).sum())
+                else:
+                    n_unann = ""
+
+                rows.append({
+                    "reference": ref_short,
+                    "macro_F1_emm": round(f1_emm, 3) if pd.notna(f1_emm) else "—",
+                    "n_labels_evaluated": n_eval,
+                    "macro_F1_intersection": round(f1_intersection, 3) if pd.notna(f1_intersection) else "—",
+                    "n_unannotatable": n_unann,
+                })
+
+            tbl = pd.DataFrame(rows).sort_values(
+                "macro_F1_intersection",
+                ascending=False,
+                key=lambda s: s.where(s != "—", -1)
+            )
+            lines.append(f"**{key}, {method}** (intersection size: {len(intersection)})\n")
+            lines.append(df_to_md_table(tbl) + "\n")
 
     return "\n".join(lines)
 
@@ -541,7 +672,7 @@ def section_hippocampal_contamination(base):
     contam = load_optional(contam_path)
     cutoff_df = load_optional(cutoff_path)
     if contam is None:
-        return "Hippocampal contamination analysis not available — old pipeline does not include ref_support=0 filtering.\n"
+        return "Hippocampal contamination analysis not available; old pipeline does not include ref_support=0 filtering.\n"
 
     hippo_labels = ["Hippocampal neuron", "DG", "CA1-ProS", "CA3"]
     mask = contam["label"].isin(hippo_labels)
@@ -648,6 +779,14 @@ def dataset_section(name, base, pipeline=None):
     if ref_rank:
         lines.append("### Reference Ranking (mean EMM across methods and keys)\n")
         lines.append(ref_rank)
+
+    # Reference coverage trade-off (intersection-restricted) — new pipeline only
+    intersect_tbl = section_reference_intersection_comparison(
+        base, organism, pipeline, models_dir
+    )
+    if intersect_tbl:
+        lines.append("### Reference Coverage Trade-off (intersection-restricted)\n")
+        lines.append(intersect_tbl)
 
     # Subsample
     sub = section_subsample_ref(models_dir)
