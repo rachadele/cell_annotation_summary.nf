@@ -8,6 +8,7 @@ include { ADD_PARAMS             } from "$projectDir/modules/local/add_params/ma
 include { AGGREGATE_RESULTS      } from "$projectDir/modules/local/aggregate_results/main"
 include { PLOT_CUTOFF            } from "$projectDir/modules/local/plot_cutoff/main"
 include { PLOT_COMPTIME          } from "$projectDir/modules/local/plot_comptime/main"
+include { PLOT_CONFIG_PARETO     } from "$projectDir/modules/local/plot_config_pareto/main"
 include { PLOT_F1_DISTRIBUTIONS  } from "$projectDir/modules/local/plot_f1_distributions/main"
 include { MODEL_EVAL_AGGREGATED  } from "$projectDir/modules/local/model_eval_aggregated/main"
 include { PLOT_PUB_FIGURES       } from "$projectDir/modules/local/plot_pub_figures/main"
@@ -118,6 +119,14 @@ workflow EVALUATION_SUMMARY {
     // MODULE: Plot computation time (walks trace files in parallel and plots in one Python step)
     //
     PLOT_COMPTIME("${params.results}")
+
+    //
+    // MODULE: F1 vs compute-cost Pareto front per (method, reference, subsample_ref)
+    //
+    PLOT_CONFIG_PARETO(
+        AGGREGATE_RESULTS.out.sample_results_summary,
+        PLOT_COMPTIME.out.comptime_summary
+    )
 
     //
     // MODULE: Model evaluation for aggregated results (macro F1)

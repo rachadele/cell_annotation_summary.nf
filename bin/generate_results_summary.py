@@ -843,7 +843,7 @@ def dataset_section(name, base, pipeline=None):
             lines.append(assay)
 
     # Pareto
-    pareto_path = os.path.join(base, "celltype_rankings", "config_pareto", "config_pareto_table.tsv")
+    pareto_path = os.path.join(base, "config_pareto", "config_pareto_table.tsv")
     pareto = section_pareto(pareto_path)
     if pareto:
         lines.append("### Pareto-Optimal Configurations\n")
