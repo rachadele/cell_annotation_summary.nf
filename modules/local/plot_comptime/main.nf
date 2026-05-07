@@ -1,4 +1,5 @@
 process PLOT_COMPTIME {
+    storeDir "${params.outdir}/comptime_plots"
 
     input:
     path all_runs_dir
@@ -6,9 +7,10 @@ process PLOT_COMPTIME {
     output:
     path "comptime.png"
     path "comptime_summary.tsv", emit: comptime_summary
+    path "traces_combined.tsv.gz", emit: traces
 
     script:
     """
-    Rscript ${projectDir}/bin/plot_comptime.R --all_runs ${all_runs_dir}
+    python ${projectDir}/bin/plot_comptime.py --all_runs ${all_runs_dir}
     """
 }

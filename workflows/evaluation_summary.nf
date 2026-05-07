@@ -111,7 +111,7 @@ workflow EVALUATION_SUMMARY {
     PLOT_F1_DISTRIBUTIONS(ch_sample_results, ch_label_results)
 
     //
-    // MODULE: Plot computation time
+    // MODULE: Plot computation time (walks trace files in parallel and plots in one Python step)
     //
     PLOT_COMPTIME("${params.results}")
 
