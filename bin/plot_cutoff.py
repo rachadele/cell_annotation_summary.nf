@@ -110,7 +110,9 @@ def plot_score_by_celltype(label_results, levels, color_mapping_df, mapping_df,
            subclasses_to_plot = [celltype]
 
         filtered_df = label_results[(label_results["label"].isin(subclasses_to_plot)) & (label_results["key"] == subclass_col)]
-        
+        if isinstance(filtered_df["label"].dtype, pd.CategoricalDtype):
+            filtered_df = filtered_df.assign(label=filtered_df["label"].cat.remove_unused_categories())
+
         if filtered_df.empty:
             print(f"No data available for cell type '{celltype}' with subclasses {subclasses_to_plot}. Skipping this cell type.")
             # remove the row from the axes
@@ -192,7 +194,17 @@ def main():
 
     sample_results = pd.read_csv(args.sample_results, sep="\t", dtype=READ_DTYPES)
     sample_results["study"] = sample_results["query"].str.split(" ").str[0]
-    label_results = pd.read_csv(args.label_results, sep="\t", dtype=READ_DTYPES)
+
+    # label_results.tsv.gz is multi-GB on HS; usecols + dtype keeps the read
+    # within the 128GB memory cap. Only columns actually consumed by
+    # plot_score_by_celltype() and save_label_cutoff_summary() are loaded.
+    LABEL_COLS = [
+        "query", "label", "key", "method",
+        "cutoff", "reference", "subsample_ref",
+        "f1_score", "precision", "recall",
+    ]
+    label_results = pd.read_csv(args.label_results, sep="\t",
+                                usecols=LABEL_COLS, dtype=READ_DTYPES)
     label_results["study"] = label_results["query"].str.split("_").str[0]
     color_mapping_df = pd.read_csv(args.color_mapping_file, sep="\t")
     mapping_df = pd.read_csv(args.mapping_file, sep="\t")
@@ -206,14 +218,19 @@ def main():
     if organism == "mus_musculus":
         categoricals = ['study','reference','method','region_match','strain',"sex","genotype","age","treatment"]
 
-    # Convert factor columns to categorical
+    # Convert factor columns to categorical (skip those trimmed out of
+    # label_results via usecols above)
     for factor in categoricals:
-        sample_results[factor] =sample_results[factor].astype('category')
-        label_results[factor] =label_results[factor].astype('category')
-    
+        if factor in sample_results.columns:
+            sample_results[factor] = sample_results[factor].astype('category')
+        if factor in label_results.columns:
+            label_results[factor] = label_results[factor].astype('category')
+
     for factor in ["cutoff", "subsample_ref"]:
-        sample_results[factor] =sample_results[factor].astype('float32')
-        label_results[factor] =label_results[factor].astype('float32')
+        if factor in sample_results.columns:
+            sample_results[factor] = sample_results[factor].astype('float32')
+        if factor in label_results.columns:
+            label_results[factor] = label_results[factor].astype('float32')
    
     if organism == "homo_sapiens":
         categories = ['reference', 'ref_split', 'study', 'region_match', 'disease_state', 
