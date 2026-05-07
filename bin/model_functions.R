@@ -100,52 +100,60 @@ run_beta_model <- function(df, formula, group_var = "study", type="weighted", mi
 
 run_emmeans_weighted <- function(model, key, cutoff_ref = 0, subsample_ref_emmeans = "500") {
   results <- list()
-  at_cutoff <- list(cutoff = cutoff_ref)
+
+  # Global pin: factors held constant when estimating marginal means for any
+  # other factor. When the target factor of an EMM call is itself in the pin,
+  # drop it via at_for() so emmeans varies over its levels instead of pinning.
+  pin <- list(cutoff = cutoff_ref)
   if ("subsample_ref" %in% colnames(model$frame)) {
-    at_cutoff$subsample_ref <- subsample_ref_emmeans
+    pin$subsample_ref <- subsample_ref_emmeans
+  }
+  at_for <- function(...) {
+    targets <- c(...)
+    pin[setdiff(names(pin), targets)]
   }
 
-  # Estimate for reference * method (average over any remaining levels)
-  emm_reference_method <- emmeans(model, specs = ~ reference * method, at = at_cutoff, type = "response")
+  # Estimate for reference * method (pin cutoff + subsample_ref)
+  emm_reference_method <- emmeans(model, specs = ~ reference * method, at = at_for(), type = "response")
   results$reference_method_emmeans_summary <- as.data.frame(summary(emm_reference_method)) %>% mutate(key = key)
   results$reference_method_emmeans_estimates <- as.data.frame(pairs(emm_reference_method)) %>% mutate(key = key)
 
-  # Estimate for method (average over references)
-  emm_method <- emmeans(model, specs = ~ method, at = at_cutoff, type = "response")
+  # Estimate for method (pin cutoff + subsample_ref)
+  emm_method <- emmeans(model, specs = ~ method, at = at_for(), type = "response")
   results$method_emmeans_summary <- as.data.frame(summary(emm_method)) %>% mutate(key = key)
   results$method_emmeans_estimates <- as.data.frame(pairs(emm_method)) %>% mutate(key = key)
 
   if ("subsample_ref" %in% colnames(model$frame)) {
-    emm_subsample_ref <- emmeans(model, specs = ~ subsample_ref, at = at_cutoff, type = "response")
+    emm_subsample_ref <- emmeans(model, specs = ~ subsample_ref, at = at_for("subsample_ref"), type = "response")
     results$subsample_ref_emmeans_summary <- as.data.frame(summary(emm_subsample_ref)) %>% mutate(key = key)
     results$subsample_ref_emmeans_estimates <- as.data.frame(pairs(emm_subsample_ref)) %>% mutate(key = key)
   }
 
   if ("sex" %in% colnames(model$frame)) {
-    emm_sex <- emmeans(model, specs = ~ sex, at = at_cutoff, type = "response")
+    emm_sex <- emmeans(model, specs = ~ sex, at = at_for(), type = "response")
     results$sex_emmeans_summary <- as.data.frame(summary(emm_sex)) %>% mutate(key = key)
     results$sex_emmeans_estimates <- as.data.frame(pairs(emm_sex)) %>% mutate(key = key)
   }
 
   if ("disease_state" %in% colnames(model$frame)) {
-    emm_disease_state <- emmeans(model, specs = ~ disease_state, at = at_cutoff, type = "response")
+    emm_disease_state <- emmeans(model, specs = ~ disease_state, at = at_for(), type = "response")
     results$disease_state_emmeans_summary <- as.data.frame(summary(emm_disease_state)) %>% mutate(key = key)
     results$disease_state_emmeans_estimates <- as.data.frame(pairs(emm_disease_state)) %>% mutate(key = key)
   }
 
   if ("treatment_state" %in% colnames(model$frame)) {
-    emm_treatment <- emmeans(model, specs = ~ treatment_state, at = at_cutoff, type = "response")
+    emm_treatment <- emmeans(model, specs = ~ treatment_state, at = at_for(), type = "response")
     results$treatment_emmeans_summary <- as.data.frame(summary(emm_treatment)) %>% mutate(key = key)
     results$treatment_emmeans_estimates <- as.data.frame(pairs(emm_treatment)) %>% mutate(key = key)
   }
 
   if ("region_match" %in% colnames(model$frame)) {
-    emm_region_match <- emmeans(model, specs = ~ region_match, at = at_cutoff, type = "response")
+    emm_region_match <- emmeans(model, specs = ~ region_match, at = at_for(), type = "response")
     results$region_match_emmeans_summary <- as.data.frame(summary(emm_region_match)) %>% mutate(key = key)
     results$region_match_emmeans_estimates <- as.data.frame(pairs(emm_region_match)) %>% mutate(key = key)
   }
 
-  results$summary_emmeans <- as.data.frame(summary(emmeans(model, type = "response", specs = ~1, at = at_cutoff))) %>% mutate(key = key)
+  results$summary_emmeans <- as.data.frame(summary(emmeans(model, type = "response", specs = ~1, at = at_for()))) %>% mutate(key = key)
 
   return(results)
 }
@@ -272,10 +280,18 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
                                             subsample_ref_emmeans = subsample_ref_emmeans)
     all_results <- c(all_results, emmeans_results)
 
+    if (!is.null(emmeans_results$subsample_ref_emmeans_summary)) {
+      plot_contrasts(emmeans_results$subsample_ref_emmeans_summary, fig_dir, paste0(key, "_subsample_ref"))
+    }
+
     if ("cutoff" %in% colnames(model$frame)) {
       cutoff_grid <- c(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75)
+      mc_at <- list(cutoff = cutoff_grid)
+      if ("subsample_ref" %in% colnames(model$frame)) {
+        mc_at$subsample_ref <- subsample_ref_emmeans
+      }
       emm_mc <- emmeans(model, specs = ~ method * cutoff,
-                        at = list(cutoff = cutoff_grid),
+                        at = mc_at,
                         type = "response")
       emm_mc_df <- as.data.frame(summary(emm_mc))
       names(emm_mc_df)[names(emm_mc_df) == "response"] <- "fit"
