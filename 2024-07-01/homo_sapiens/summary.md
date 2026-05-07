@@ -3,6 +3,8 @@
 
 Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/`
 
+> *AI-generated report, 2026-05-04*
+
 ---
 
 ## homo_sapiens
@@ -15,23 +17,22 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 
 | study | disease | sex | Region | Samples | Cells | Subclasses |
 | --- | --- | --- | --- | --- | --- | --- |
-| CMC | control | nan | nan | 100 | 5000 | 20 |
-| DevBrain | control | nan | nan | 16 | 800 | 20 |
-| GSE144136 | control | nan | nan | 34 | 1571 | 12 |
-| GSE157827 | reference subject role, Alzheimer disease | nan | prefrontal cortex | 21 | 1050 | 4 |
-| GSE174332 | FTLD, control, ALS | male, female | primary motor cortex | 66 | 3300 | 14 |
-| GSE180670 | control | nan | nan | 4 | 200 | 2 |
+| CMC | control, Schizophrenia | male, female | nan | 100 | 5000 | 20 |
+| DevBrain | ASD, control, Williams Syndrome | male, female | nan | 16 | 800 | 20 |
+| GSE144136 | Major Depressive Disorder (MDD), control | male | nan | 34 | 1571 | 12 |
+| GSE157827 | Alzheimer disease, reference subject role | nan | prefrontal cortex | 21 | 1050 | 4 |
+| GSE174332 | ALS, FTLD, control | male, female | primary motor cortex | 66 | 3300 | 14 |
 | GSE180928.1 | control | nan | brain | 12 | 530 | 9 |
 | GSE211870 | control | male | adult prefrontal cortex | 4 | 200 | 4 |
-| GSE237718 | control | nan | nan | 56 | 2800 | 4 |
-| Ling-2024 | Affected, Unaffected | male, female | nan | 191 | 9550 | 15 |
-| Mathys-2023 | control | nan | nan | 427 | 21350 | 19 |
-| MultiomeBrain | control | nan | nan | 21 | 1050 | 18 |
-| PTSDBrainomics | control | nan | nan | 19 | 950 | 20 |
-| SZBDMulti-Seq | control | nan | nan | 72 | 3600 | 20 |
-| UCLA-ASD | control | nan | nan | 51 | 2550 | 20 |
-| Velmeshev-2019.1 | control | nan | nan | 10 | 500 | 17 |
-| Velmeshev-2019.2 | control | nan | nan | 17 | 850 | 18 |
+| GSE237718 | control, AD | male, female | nan | 56 | 2800 | 4 |
+| Ling-2024 | Affected, Unaffected | female, male | nan | 191 | 9550 | 15 |
+| Mathys-2023 | control, yes | male, female | nan | 427 | 21350 | 19 |
+| MultiomeBrain | control, Bipolar Disorder, Schizophrenia | male, female | nan | 21 | 1050 | 18 |
+| PTSDBrainomics | control, PTSD, MDD | male, female | nan | 19 | 950 | 20 |
+| SZBDMulti-Seq | Schizophrenia, Bipolar Disorder, control | male, female | nan | 72 | 3600 | 20 |
+| UCLA-ASD | ASD, control | male, female | nan | 51 | 2550 | 20 |
+| Velmeshev-2019.1 | ASD, control | male, female | nan | 10 | 500 | 17 |
+| Velmeshev-2019.2 | ASD, control | male, female | nan | 17 | 850 | 18 |
 
 ### Method Performance (model-adjusted marginal means)
 
@@ -145,6 +146,218 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | subclass | Single-nucleus transcriptome data … | 0.782 | 0.794 | 0.776 |
 | subclass | Whole cortex | 0.756 | 0.814 | 0.78 |
 
+### Reference Ranking (mean EMM across methods and keys)
+
+| reference | mean_emm |
+| --- | --- |
+| SEA-AD MTG | 0.905 |
+| Dissection AnG | 0.903 |
+| SEA-AD DLPFC | 0.9 |
+| Dissection S1 | 0.899 |
+| Dissection A1 | 0.899 |
+| Dissection V1 | 0.893 |
+| Dissection ACC | 0.891 |
+| Whole cortex | 0.866 |
+| Single-nucleus transcriptome data … | 0.865 |
+| Human MC SMART-seq | 0.844 |
+| Dissection DFC | 0.772 |
+
+### Reference Coverage Trade-off (intersection-restricted)
+
+_Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The new pipeline writes NaN F1 where `ref_support == 0`, so per-reference macro F1 averages over different label sets. `macro_F1_intersection` is the fair comparator across references; `macro_F1_emm` is the raw model estimate kept for context._
+
+**global, scvi_knn** (intersection size: 3)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Dissection S1 | 0.95 | 3 | 0.985 | 0 |
+| Dissection A1 | 0.956 | 3 | 0.984 | 0 |
+| Dissection AnG | 0.96 | 3 | 0.982 | 0 |
+| Dissection V1 | 0.947 | 3 | 0.982 | 0 |
+| SEA-AD MTG | 0.952 | 3 | 0.98 | 0 |
+| Single-nucleus transcriptome data … | 0.952 | 3 | 0.977 | 0 |
+| Whole cortex | 0.935 | 3 | 0.973 | 0 |
+| SEA-AD DLPFC | 0.936 | 3 | 0.971 | 0 |
+| Dissection ACC | 0.929 | 3 | 0.954 | 0 |
+| Human MC SMART-seq | 0.914 | 3 | 0.94 | 0 |
+| Dissection DFC | 0.911 | 3 | 0.905 | 0 |
+
+**global, scvi_rf** (intersection size: 3)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.985 | 3 | 0.99 | 0 |
+| Dissection AnG | 0.984 | 3 | 0.989 | 0 |
+| Single-nucleus transcriptome data … | 0.983 | 3 | 0.989 | 0 |
+| SEA-AD DLPFC | 0.987 | 3 | 0.989 | 0 |
+| Dissection ACC | 0.982 | 3 | 0.988 | 0 |
+| SEA-AD MTG | 0.987 | 3 | 0.988 | 0 |
+| Dissection A1 | 0.984 | 3 | 0.987 | 0 |
+| Dissection S1 | 0.985 | 3 | 0.987 | 0 |
+| Dissection V1 | 0.981 | 3 | 0.987 | 0 |
+| Human MC SMART-seq | 0.974 | 3 | 0.984 | 0 |
+| Dissection DFC | 0.954 | 3 | 0.938 | 0 |
+
+**global, seurat** (intersection size: 3)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Dissection AnG | 0.983 | 3 | 0.99 | 0 |
+| Dissection S1 | 0.981 | 3 | 0.99 | 0 |
+| Dissection A1 | 0.98 | 3 | 0.988 | 0 |
+| Dissection V1 | 0.982 | 3 | 0.988 | 0 |
+| Dissection ACC | 0.979 | 3 | 0.987 | 0 |
+| SEA-AD DLPFC | 0.979 | 3 | 0.987 | 0 |
+| Single-nucleus transcriptome data … | 0.978 | 3 | 0.986 | 0 |
+| SEA-AD MTG | 0.979 | 3 | 0.986 | 0 |
+| Dissection DFC | 0.95 | 3 | 0.969 | 0 |
+| Whole cortex | 0.952 | 3 | 0.955 | 0 |
+| Human MC SMART-seq | 0.944 | 3 | 0.935 | 0 |
+
+**family, scvi_knn** (intersection size: 7)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD MTG | 0.933 | 7 | 0.978 | 1 |
+| SEA-AD DLPFC | 0.92 | 7 | 0.976 | 1 |
+| Dissection S1 | 0.929 | 7 | 0.971 | 1 |
+| Dissection AnG | 0.937 | 7 | 0.969 | 1 |
+| Dissection A1 | 0.933 | 7 | 0.969 | 1 |
+| Dissection V1 | 0.925 | 7 | 0.967 | 1 |
+| Dissection ACC | 0.914 | 7 | 0.962 | 1 |
+| Whole cortex | 0.886 | 8 | 0.94 | 0 |
+| Single-nucleus transcriptome data … | 0.89 | 8 | 0.933 | 0 |
+| Human MC SMART-seq | 0.884 | 7 | 0.918 | 1 |
+| Dissection DFC | 0.722 | 7 | 0.705 | 1 |
+
+**family, scvi_rf** (intersection size: 7)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD DLPFC | 0.966 | 7 | 0.98 | 1 |
+| SEA-AD MTG | 0.966 | 7 | 0.98 | 1 |
+| Dissection AnG | 0.963 | 7 | 0.979 | 1 |
+| Dissection S1 | 0.961 | 7 | 0.976 | 1 |
+| Dissection ACC | 0.958 | 7 | 0.975 | 1 |
+| Dissection A1 | 0.959 | 7 | 0.972 | 1 |
+| Dissection V1 | 0.954 | 7 | 0.969 | 1 |
+| Whole cortex | 0.937 | 8 | 0.958 | 0 |
+| Human MC SMART-seq | 0.936 | 7 | 0.943 | 1 |
+| Single-nucleus transcriptome data … | 0.913 | 8 | 0.917 | 0 |
+| Dissection DFC | 0.854 | 7 | 0.851 | 1 |
+
+**family, seurat** (intersection size: 7)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD DLPFC | 0.956 | 7 | 0.98 | 1 |
+| Dissection ACC | 0.955 | 7 | 0.979 | 1 |
+| Dissection A1 | 0.957 | 7 | 0.979 | 1 |
+| Dissection S1 | 0.957 | 7 | 0.979 | 1 |
+| SEA-AD MTG | 0.956 | 7 | 0.979 | 1 |
+| Dissection AnG | 0.959 | 7 | 0.978 | 1 |
+| Dissection V1 | 0.958 | 7 | 0.977 | 1 |
+| Human MC SMART-seq | 0.912 | 7 | 0.943 | 1 |
+| Whole cortex | 0.902 | 8 | 0.932 | 0 |
+| Single-nucleus transcriptome data … | 0.884 | 8 | 0.914 | 0 |
+| Dissection DFC | 0.703 | 7 | 0.661 | 1 |
+
+**class, scvi_knn** (intersection size: 11)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD MTG | 0.827 | 14 | 0.934 | 1 |
+| Dissection S1 | 0.827 | 14 | 0.93 | 1 |
+| SEA-AD DLPFC | 0.809 | 14 | 0.93 | 1 |
+| Dissection AnG | 0.83 | 14 | 0.929 | 1 |
+| Dissection A1 | 0.82 | 14 | 0.925 | 1 |
+| Dissection V1 | 0.803 | 14 | 0.922 | 1 |
+| Whole cortex | 0.775 | 15 | 0.912 | 0 |
+| Dissection ACC | 0.796 | 14 | 0.908 | 1 |
+| Single-nucleus transcriptome data … | 0.795 | 13 | 0.905 | 2 |
+| Human MC SMART-seq | 0.699 | 12 | 0.842 | 3 |
+| Dissection DFC | 0.679 | 14 | 0.776 | 1 |
+
+**class, scvi_rf** (intersection size: 11)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD DLPFC | 0.882 | 14 | 0.947 | 1 |
+| SEA-AD MTG | 0.878 | 14 | 0.944 | 1 |
+| Dissection AnG | 0.866 | 14 | 0.938 | 1 |
+| Dissection ACC | 0.866 | 14 | 0.938 | 1 |
+| Dissection S1 | 0.864 | 14 | 0.935 | 1 |
+| Dissection A1 | 0.863 | 14 | 0.933 | 1 |
+| Whole cortex | 0.848 | 15 | 0.932 | 0 |
+| Dissection V1 | 0.854 | 14 | 0.925 | 1 |
+| Single-nucleus transcriptome data … | 0.824 | 13 | 0.896 | 2 |
+| Human MC SMART-seq | 0.823 | 12 | 0.884 | 3 |
+| Dissection DFC | 0.777 | 14 | 0.861 | 1 |
+
+**class, seurat** (intersection size: 11)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD MTG | 0.867 | 14 | 0.946 | 1 |
+| Dissection AnG | 0.861 | 14 | 0.945 | 1 |
+| Dissection ACC | 0.858 | 14 | 0.945 | 1 |
+| Dissection A1 | 0.859 | 14 | 0.945 | 1 |
+| Dissection S1 | 0.859 | 14 | 0.945 | 1 |
+| SEA-AD DLPFC | 0.867 | 14 | 0.945 | 1 |
+| Dissection V1 | 0.859 | 14 | 0.942 | 1 |
+| Whole cortex | 0.819 | 15 | 0.906 | 0 |
+| Single-nucleus transcriptome data … | 0.81 | 13 | 0.898 | 2 |
+| Human MC SMART-seq | 0.745 | 12 | 0.826 | 3 |
+| Dissection DFC | 0.65 | 14 | 0.738 | 1 |
+
+**subclass, scvi_knn** (intersection size: 15)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD MTG | 0.817 | 18 | 0.874 | 7 |
+| SEA-AD DLPFC | 0.799 | 18 | 0.87 | 7 |
+| Dissection S1 | 0.809 | 18 | 0.855 | 7 |
+| Whole cortex | 0.756 | 21 | 0.852 | 0 |
+| Single-nucleus transcriptome data … | 0.782 | 19 | 0.849 | 2 |
+| Dissection AnG | 0.818 | 18 | 0.847 | 7 |
+| Dissection A1 | 0.81 | 18 | 0.845 | 7 |
+| Dissection ACC | 0.784 | 18 | 0.836 | 7 |
+| Dissection V1 | 0.792 | 18 | 0.834 | 7 |
+| Human MC SMART-seq | 0.713 | 17 | 0.774 | 8 |
+| Dissection DFC | 0.672 | 18 | 0.699 | 7 |
+
+**subclass, scvi_rf** (intersection size: 15)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD DLPFC | 0.858 | 18 | 0.877 | 7 |
+| SEA-AD MTG | 0.851 | 18 | 0.873 | 7 |
+| Dissection AnG | 0.84 | 18 | 0.87 | 7 |
+| Whole cortex | 0.814 | 21 | 0.863 | 0 |
+| Dissection S1 | 0.837 | 18 | 0.862 | 7 |
+| Dissection ACC | 0.842 | 18 | 0.851 | 7 |
+| Dissection A1 | 0.835 | 18 | 0.851 | 7 |
+| Dissection V1 | 0.833 | 18 | 0.849 | 7 |
+| Single-nucleus transcriptome data … | 0.794 | 19 | 0.84 | 2 |
+| Human MC SMART-seq | 0.818 | 17 | 0.795 | 8 |
+| Dissection DFC | 0.754 | 18 | 0.759 | 7 |
+
+**subclass, seurat** (intersection size: 15)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| SEA-AD MTG | 0.845 | 18 | 0.886 | 7 |
+| SEA-AD DLPFC | 0.847 | 18 | 0.885 | 7 |
+| Dissection AnG | 0.837 | 18 | 0.879 | 7 |
+| Dissection ACC | 0.834 | 18 | 0.879 | 7 |
+| Dissection A1 | 0.832 | 18 | 0.877 | 7 |
+| Dissection S1 | 0.831 | 18 | 0.875 | 7 |
+| Dissection V1 | 0.832 | 18 | 0.873 | 7 |
+| Single-nucleus transcriptome data … | 0.776 | 19 | 0.84 | 2 |
+| Human MC SMART-seq | 0.769 | 17 | 0.838 | 8 |
+| Whole cortex | 0.78 | 21 | 0.835 | 0 |
+| Dissection DFC | 0.632 | 18 | 0.677 | 7 |
+
 ### Reference Subsample Size
 
 | key | subsample_ref | EMM |
@@ -202,89 +415,6 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | class | True | 0.795 [0.633–0.897] |
 | subclass | False | 0.822 [0.661–0.916] |
 | subclass | True | 0.788 [0.611–0.897] |
-
-### Between-Study Heterogeneity
-
-**subclass — Well-classified (mean F1 ≥ 0.85)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall |
-| --- | --- | --- | --- | --- | --- | --- |
-| subclass | Chandelier | 10 | 0.974 | 0.029 | 0.977 | 0.987 |
-| subclass | Astrocyte | 16 | 0.952 | 0.058 | 0.968 | 0.956 |
-| subclass | Oligodendrocyte | 17 | 0.922 | 0.113 | 0.946 | 0.936 |
-| subclass | VIP | 12 | 0.915 | 0.042 | 0.958 | 0.923 |
-| subclass | L2/3-6 IT | 13 | 0.914 | 0.066 | 0.942 | 0.915 |
-| subclass | SST | 13 | 0.898 | 0.132 | 0.941 | 0.914 |
-| subclass | LAMP5 | 10 | 0.885 | 0.051 | 0.987 | 0.872 |
-| subclass | Microglia | 16 | 0.884 | 0.06 | 0.957 | 0.888 |
-| subclass | PAX6 | 8 | 0.876 | 0.101 | 0.923 | 0.91 |
-| subclass | OPC | 16 | 0.87 | 0.24 | 0.921 | 0.872 |
-
-**subclass — Hard / high-variance (mean F1 < 0.75 or std > 0.20)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| subclass | L5 ET | 11 | 0.518 | 0.435 | 0.896 | 0.512 | Study variance |
-| subclass | SMC | 7 | 0.68 | 0.165 | 0.957 | 0.703 | — |
-| subclass | Endothelial | 14 | 0.698 | 0.301 | 0.982 | 0.695 | Study variance |
-| subclass | VLMC | 6 | 0.707 | 0.137 | 0.848 | 0.772 | — |
-| subclass | Pericyte | 9 | 0.719 | 0.13 | 0.948 | 0.73 | — |
-| subclass | L6 CT | 11 | 0.764 | 0.261 | 0.88 | 0.764 | Study variance |
-| subclass | L5/6 NP | 12 | 0.818 | 0.337 | 0.914 | 0.809 | Study variance |
-| subclass | PVALB | 13 | 0.833 | 0.203 | 0.945 | 0.825 | Study variance |
-| subclass | OPC | 16 | 0.87 | 0.24 | 0.921 | 0.872 | Study variance |
-
-### Cell-Type Rankings (best config per label)
-
-| key | label | method | reference | subsample_ref | mean_f1_across_studies | win_fraction | n_studies | mean_support |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| global | GABAergic | seurat | Dissection V1 | 100 | 0.972 | 0.312 | 16 | 8.00676953975703 |
-| global | Glutamatergic | seurat | Dissection S1 | 500 | 0.976 | 0.438 | 16 | 20.3638255438186 |
-| global | Non-neuron | seurat | Dissection AnG | 100 | 0.98 | 0.353 | 17 | 23.80842339147121 |
-| family | Astrocyte | seurat | Single-nucleus transcriptome data … | 500 | 0.979 | 0.75 | 16 | 5.588300017279261 |
-| family | GABAergic | seurat | Dissection V1 | 100 | 0.972 | 0.312 | 16 | 8.00676953975703 |
-| family | Glutamatergic | seurat | Dissection S1 | 500 | 0.976 | 0.438 | 16 | 20.3638255438186 |
-| family | Immune | scvi_knn | Single-nucleus transcriptome data … | 500 | 0.725 | 0.222 | 9 | 1.1610985632724764 |
-| family | Microglia | scvi_rf | Dissection AnG | 500 | 0.956 | 0.375 | 16 | 2.742660932981272 |
-| family | OPC | scvi_rf | Dissection S1 | 500 | 0.917 | 0.688 | 16 | 3.481878787956467 |
-| family | Oligodendrocyte | scvi_knn | Single-nucleus transcriptome data … | 100 | 0.963 | 0.412 | 17 | 13.478734617380344 |
-| family | Vascular | seurat | Single-nucleus transcriptome data … | 500 | 0.917 | 0.733 | 15 | 1.9154452546560283 |
-| class | Astrocyte | seurat | Single-nucleus transcriptome data … | 500 | 0.978 | 0.688 | 16 | 5.588300017279261 |
-| class | Chandelier | scvi_rf | Dissection AnG | 100 | 0.982 | 0.7 | 10 | 1.1218869365928188 |
-| class | Immune | scvi_knn | Single-nucleus transcriptome data … | 500 | 0.722 | 0.222 | 9 | 1.1610985632724764 |
-| class | L2/3-6 IT | seurat | Dissection AnG | 500 | 0.955 | 0.154 | 13 | 17.487360766394843 |
-| class | LAMP5 | seurat | SEA-AD DLPFC | 100 | 0.951 | 0.3 | 10 | 1.7879067840694411 |
-| class | Microglia | scvi_rf | Dissection AnG | 500 | 0.956 | 0.375 | 16 | 2.742660932981272 |
-| class | OPC | scvi_rf | Dissection S1 | 500 | 0.916 | 0.625 | 16 | 3.481878787956467 |
-| class | Oligodendrocyte | scvi_rf | SEA-AD DLPFC | 500 | 0.926 | 0.353 | 17 | 13.478734617380344 |
-| class | PAX6 | seurat | Dissection S1 | 500 | 0.927 | 0.75 | 8 | 1.146355946684894 |
-| class | PVALB | seurat | Dissection ACC | 100 | 0.873 | 0.231 | 13 | 2.3730777805693792 |
-| class | SNCG | seurat | Dissection ACC | 500 | 0.862 | 0.444 | 9 | 1.2037360756832705 |
-| class | SST | seurat | Whole cortex | 100 | 0.92 | 0.385 | 13 | 2.16202783090141 |
-| class | VIP | seurat | Dissection DFC | 500 | 0.944 | 0.417 | 12 | 2.5145926436205808 |
-| class | Vascular | seurat | Single-nucleus transcriptome data … | 500 | 0.917 | 0.8 | 15 | 1.9154452546560283 |
-| class | deep layer non-IT | seurat | Dissection AnG | 500 | 0.836 | 0.308 | 13 | 2.948497139324551 |
-| subclass | Astrocyte | seurat | Single-nucleus transcriptome data … | 500 | 0.978 | 0.688 | 16 | 5.588300017279261 |
-| subclass | Chandelier | scvi_rf | Dissection AnG | 100 | 0.982 | 0.7 | 10 | 1.1218869365928188 |
-| subclass | Endothelial | scvi_rf | SEA-AD DLPFC | 100 | 0.867 | 0.5 | 14 | 1.685776880271759 |
-| subclass | L2/3-6 IT | seurat | Dissection A1 | 500 | 0.955 | 0.154 | 13 | 17.487360766394843 |
-| subclass | L5 ET | scvi_knn | Dissection ACC | 100 | 0.675 | 0.545 | 11 | 1.8674045651318376 |
-| subclass | L5/6 NP | seurat | SEA-AD DLPFC | 500 | 0.831 | 1.0 | 12 | 1.4098620823620822 |
-| subclass | L6 CT | scvi_knn | Whole cortex | 500 | 0.818 | 0.091 | 11 | 1.4451763550883785 |
-| subclass | L6b | seurat | Dissection AnG | 500 | 0.851 | 0.364 | 11 | 1.384934823753456 |
-| subclass | LAMP5 | seurat | SEA-AD DLPFC | 100 | 0.951 | 0.3 | 10 | 1.7879067840694411 |
-| subclass | Microglia | scvi_rf | Dissection AnG | 500 | 0.956 | 0.375 | 16 | 2.742660932981272 |
-| subclass | OPC | scvi_rf | Dissection S1 | 500 | 0.916 | 0.625 | 16 | 3.481878787956467 |
-| subclass | Oligodendrocyte | scvi_rf | SEA-AD DLPFC | 500 | 0.926 | 0.353 | 17 | 13.478734617380344 |
-| subclass | PAX6 | seurat | Dissection S1 | 500 | 0.927 | 0.75 | 8 | 1.146355946684894 |
-| subclass | PVALB | seurat | Dissection ACC | 100 | 0.873 | 0.231 | 13 | 2.3730777805693792 |
-| subclass | Pericyte | scvi_knn | Single-nucleus transcriptome data … | 100 | 0.94 | 0.667 | 9 | 1.1770339697875931 |
-| subclass | SMC | seurat | Single-nucleus transcriptome data … | 500 | 0.865 | 0.571 | 7 | 1.0404761904761906 |
-| subclass | SNCG | seurat | Dissection ACC | 500 | 0.862 | 0.444 | 9 | 1.2037360756832705 |
-| subclass | SST | seurat | Whole cortex | 100 | 0.92 | 0.385 | 13 | 2.16202783090141 |
-| subclass | T Cell | scvi_rf | Whole cortex | 500 | 0.952 | 1.0 | 2 | 1.0869565217391304 |
-| subclass | VIP | seurat | Dissection DFC | 500 | 0.944 | 0.417 | 12 | 2.5145926436205808 |
-| subclass | VLMC | scvi_knn | Single-nucleus transcriptome data … | 100 | 0.98 | 0.667 | 6 | 1.0888888888888888 |
 
 ### Reference Cell-Type Coverage
 
@@ -438,7 +568,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | Astrocyte | 0.97 | 0.898 | 0.072 |
 | seurat | Immune | 0.387 | 0.342 | 0.045 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -537,7 +667,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | OPC | 0.936 | 0.857 | 0.079 |
 | seurat | Astrocyte | 0.969 | 0.897 | 0.072 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -654,7 +784,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | VLMC | 0.761 | 0.649 | 0.112 |
 | seurat | Pericyte | 0.693 | 0.581 | 0.112 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -707,132 +837,64 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | T Cell | seurat | 0.5 | 0.441 | 1.0 | 0.438 |
 | T Cell | seurat | 0.75 | 0.422 | 1.0 | 0.42 |
 
-### Pareto-Optimal Configurations
 
-| key | method_display | reference | subsample_ref | mean_f1 | total_duration_hrs | total_memory_gb |
-| --- | --- | --- | --- | --- | --- | --- |
-| subclass | Seurat | SEA-AD DLPFC | 500 | 0.876 | 0.132 | 0.031 |
-| subclass | Seurat | SEA-AD DLPFC | 100 | 0.876 | 0.097 | 0.039 |
-| subclass | Seurat | SEA-AD MTG | 100 | 0.875 | 0.097 | 0.039 |
-| subclass | Seurat | Dissection AnG | 100 | 0.87 | 0.097 | 0.039 |
-| subclass | Seurat | Dissection ACC | 100 | 0.865 | 0.097 | 0.039 |
-| subclass | scVI kNN | SEA-AD DLPFC | 500 | 0.861 | 0.064 | 0.021 |
-| subclass | scVI kNN | SEA-AD MTG | 500 | 0.86 | 0.064 | 0.021 |
-| subclass | scVI RF | SEA-AD DLPFC | 500 | 0.858 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection S1 | 500 | 0.857 | 0.064 | 0.021 |
-| subclass | scVI RF | SEA-AD MTG | 500 | 0.856 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection AnG | 500 | 0.855 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection S1 | 500 | 0.851 | 0.064 | 0.021 |
-| subclass | scVI kNN | Whole cortex | 500 | 0.848 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection A1 | 500 | 0.846 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection ACC | 500 | 0.844 | 0.064 | 0.021 |
-| subclass | scVI kNN | Single-nucleus transcriptome data … | 500 | 0.84 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection AnG | 500 | 0.84 | 0.064 | 0.021 |
-| subclass | scVI RF | Single-nucleus transcriptome data … | 500 | 0.839 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection A1 | 500 | 0.838 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection ACC | 500 | 0.837 | 0.064 | 0.021 |
-| subclass | scVI RF | Whole cortex | 500 | 0.836 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection V1 | 500 | 0.833 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection V1 | 500 | 0.827 | 0.064 | 0.021 |
-| subclass | scVI RF | Human MC SMART-seq | 500 | 0.769 | 0.064 | 0.021 |
-| subclass | scVI kNN | Human MC SMART-seq | 500 | 0.744 | 0.064 | 0.021 |
-| subclass | scVI RF | Dissection DFC | 500 | 0.735 | 0.064 | 0.021 |
-| subclass | scVI kNN | Dissection DFC | 500 | 0.707 | 0.064 | 0.021 |
-| class | Seurat | SEA-AD DLPFC | 100 | 0.917 | 0.097 | 0.039 |
-| class | Seurat | SEA-AD MTG | 100 | 0.912 | 0.097 | 0.039 |
-| class | scVI RF | SEA-AD MTG | 500 | 0.905 | 0.064 | 0.021 |
-| class | scVI RF | SEA-AD DLPFC | 500 | 0.905 | 0.064 | 0.021 |
-| class | scVI kNN | SEA-AD MTG | 500 | 0.902 | 0.064 | 0.021 |
-| class | scVI RF | Dissection AnG | 500 | 0.901 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection S1 | 500 | 0.901 | 0.064 | 0.021 |
-| class | scVI kNN | SEA-AD DLPFC | 500 | 0.901 | 0.064 | 0.021 |
-| class | scVI RF | Dissection S1 | 500 | 0.9 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection AnG | 500 | 0.898 | 0.064 | 0.021 |
-| class | scVI RF | Dissection ACC | 500 | 0.897 | 0.064 | 0.021 |
-| class | scVI RF | Dissection A1 | 500 | 0.896 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection A1 | 500 | 0.892 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection V1 | 500 | 0.888 | 0.064 | 0.021 |
-| class | scVI RF | Dissection V1 | 500 | 0.887 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection ACC | 500 | 0.885 | 0.064 | 0.021 |
-| class | scVI RF | Whole cortex | 500 | 0.879 | 0.064 | 0.021 |
-| class | scVI kNN | Single-nucleus transcriptome data … | 500 | 0.874 | 0.064 | 0.021 |
-| class | scVI kNN | Whole cortex | 500 | 0.871 | 0.064 | 0.021 |
-| class | scVI RF | Single-nucleus transcriptome data … | 500 | 0.861 | 0.064 | 0.021 |
-| class | scVI RF | Human MC SMART-seq | 500 | 0.854 | 0.064 | 0.021 |
-| class | scVI kNN | Human MC SMART-seq | 500 | 0.828 | 0.064 | 0.021 |
-| class | scVI RF | Dissection DFC | 500 | 0.805 | 0.064 | 0.021 |
-| class | scVI kNN | Dissection DFC | 500 | 0.768 | 0.064 | 0.021 |
-| family | Seurat | SEA-AD MTG | 100 | 0.948 | 0.097 | 0.039 |
-| family | Seurat | Dissection A1 | 100 | 0.947 | 0.097 | 0.039 |
-| family | scVI RF | Dissection AnG | 500 | 0.946 | 0.064 | 0.021 |
-| family | scVI kNN | SEA-AD MTG | 500 | 0.945 | 0.064 | 0.021 |
-| family | scVI kNN | SEA-AD DLPFC | 500 | 0.944 | 0.064 | 0.021 |
-| family | scVI RF | SEA-AD DLPFC | 500 | 0.943 | 0.064 | 0.021 |
-| family | scVI RF | Dissection S1 | 500 | 0.941 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection S1 | 500 | 0.941 | 0.064 | 0.021 |
-| family | scVI RF | SEA-AD MTG | 500 | 0.94 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection A1 | 500 | 0.94 | 0.064 | 0.021 |
-| family | scVI RF | Dissection ACC | 500 | 0.939 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection AnG | 500 | 0.939 | 0.064 | 0.021 |
-| family | scVI RF | Dissection A1 | 500 | 0.936 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection V1 | 500 | 0.933 | 0.064 | 0.021 |
-| family | scVI RF | Dissection V1 | 500 | 0.932 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection ACC | 500 | 0.932 | 0.064 | 0.021 |
-| family | scVI RF | Human MC SMART-seq | 500 | 0.91 | 0.064 | 0.021 |
-| family | scVI RF | Whole cortex | 500 | 0.892 | 0.064 | 0.021 |
-| family | scVI kNN | Single-nucleus transcriptome data … | 500 | 0.889 | 0.064 | 0.021 |
-| family | scVI kNN | Human MC SMART-seq | 500 | 0.885 | 0.064 | 0.021 |
-| family | scVI kNN | Whole cortex | 500 | 0.88 | 0.064 | 0.021 |
-| family | scVI RF | Single-nucleus transcriptome data … | 500 | 0.869 | 0.064 | 0.021 |
-| family | scVI RF | Dissection DFC | 500 | 0.8 | 0.064 | 0.021 |
-| family | scVI kNN | Dissection DFC | 500 | 0.689 | 0.064 | 0.021 |
-| global | Seurat | Dissection A1 | 100 | 0.976 | 0.097 | 0.039 |
-| global | Seurat | Dissection V1 | 100 | 0.975 | 0.097 | 0.039 |
-| global | Seurat | Dissection AnG | 100 | 0.974 | 0.097 | 0.039 |
-| global | Seurat | Dissection S1 | 100 | 0.974 | 0.097 | 0.039 |
-| global | Seurat | SEA-AD DLPFC | 100 | 0.972 | 0.097 | 0.039 |
-| global | Seurat | SEA-AD MTG | 100 | 0.972 | 0.097 | 0.039 |
-| global | Seurat | Dissection ACC | 100 | 0.972 | 0.097 | 0.039 |
-| global | scVI RF | Human MC SMART-seq | 100 | 0.97 | 0.071 | 0.021 |
-| global | scVI RF | Human MC SMART-seq | 500 | 0.969 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection V1 | 500 | 0.968 | 0.064 | 0.021 |
-| global | scVI RF | Single-nucleus transcriptome data … | 500 | 0.968 | 0.064 | 0.021 |
-| global | scVI RF | Whole cortex | 500 | 0.968 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection A1 | 500 | 0.968 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection S1 | 500 | 0.968 | 0.064 | 0.021 |
-| global | scVI RF | SEA-AD DLPFC | 500 | 0.965 | 0.064 | 0.021 |
-| global | scVI RF | Dissection ACC | 500 | 0.965 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection AnG | 500 | 0.964 | 0.064 | 0.021 |
-| global | scVI RF | Dissection AnG | 500 | 0.963 | 0.064 | 0.021 |
-| global | scVI kNN | SEA-AD MTG | 500 | 0.963 | 0.064 | 0.021 |
-| global | scVI RF | SEA-AD MTG | 500 | 0.958 | 0.064 | 0.021 |
-| global | scVI RF | Dissection V1 | 500 | 0.958 | 0.064 | 0.021 |
-| global | scVI kNN | Single-nucleus transcriptome data … | 500 | 0.958 | 0.064 | 0.021 |
-| global | scVI kNN | SEA-AD DLPFC | 500 | 0.956 | 0.064 | 0.021 |
-| global | scVI kNN | Whole cortex | 500 | 0.955 | 0.064 | 0.021 |
-| global | scVI RF | Dissection S1 | 500 | 0.954 | 0.064 | 0.021 |
-| global | scVI RF | Dissection A1 | 500 | 0.953 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection ACC | 500 | 0.945 | 0.064 | 0.021 |
-| global | scVI kNN | Human MC SMART-seq | 500 | 0.927 | 0.064 | 0.021 |
-| global | scVI RF | Dissection DFC | 500 | 0.895 | 0.064 | 0.021 |
-| global | scVI kNN | Dissection DFC | 500 | 0.884 | 0.064 | 0.021 |
+### Reference Coverage Trade-off Narrative
 
-### Computational Time
+At subclass with scvi_rf, SEA-AD DLPFC tops the intersection (0.877) but silently drops 7 labels: B Cell, Erythroid, Macrophage, Myeloid, SMC, T Cell, Pericyte. `whole cortex` trails by only 0.014 on the intersection (0.863) and annotates all 21 subclasses. The apparent raw-EMM gap (0.858 vs 0.814 = 0.044) is therefore mostly the NaN-skip denominator artifact rather than a true accuracy gap. For queries that may contain peripheral immune or vascular subtypes, `whole cortex` is the safer choice. The same pattern holds at class (intersection gap ≤ 0.015, 1 label dropped) and family.
 
-| method | step | subsample_ref | mean_duration | mean_memory |
+### Macro F1 vs Per-Cell-Type F1 Conflict
+
+scvi_rf wins macro EMM at every key (subclass 0.827 vs seurat 0.806 vs scvi_knn 0.780), but the win comes from abundant types (Glutamatergic, GABAergic, Non-neuron) and collapses sharply at cutoffs ≥ 0.5: Pericyte 0.761 → 0.088, VLMC 0.650 → 0.140, SMC 0.862 → 0.394 (subclass, F1(0) → F1(0.75)). seurat trades a few macro-F1 points for far flatter cutoff curves and a higher floor on rare vascular subtypes. scvi_knn is the most cutoff-stable but its macro-F1 ceiling is below the other two.
+
+### Raw Per-Study Performance (subclass, cutoff=0, subsample_ref=500)
+
+Method spread is small for most studies (≤ 0.04). The largest method differences appear in two AD/control cohorts: GSE157827 (range 0.058) and GSE237718 (range 0.043). See `comparison_plots/method_study_comparison/method_study_comparison.png`.
+
+| study | scvi_knn | scvi_rf | seurat | range |
 | --- | --- | --- | --- | --- |
-| scVI RF/kNN | Query Processing | 100 | 0.019 | 0.021 |
-| scVI RF/kNN | Query Processing | 500 | 0.019 | 0.021 |
-| Seurat | Ref Processing | 100 | 0.038 | 0.039 |
-| Seurat | Ref Processing | 500 | 0.075 | 0.031 |
-| scVI RF/kNN | Prediction | 100 | 0.026 | 0.013 |
-| scVI RF/kNN | Prediction | 500 | 0.02 | 0.013 |
-| scVI RF/kNN | Embedding | 100 | 0.026 | 0.016 |
-| scVI RF/kNN | Embedding | 500 | 0.025 | 0.016 |
-| Seurat | Prediction | 100 | 0.035 | 0.018 |
-| Seurat | Prediction | 500 | 0.034 | 0.021 |
-| Seurat | Query Processing | 100 | 0.024 | 0.03 |
-| Seurat | Query Processing | 500 | 0.024 | 0.03 |
+| GSE157827 | 0.872 | 0.888 | 0.830 | 0.058 |
+| GSE237718 | 0.977 | 0.986 | 0.944 | 0.043 |
+| GSE180928.1 | 0.600 | 0.591 | 0.628 | 0.037 |
+| GSE144136 | 0.607 | 0.598 | 0.585 | 0.022 |
+| Ling-2024 | 0.889 | 0.906 | 0.911 | 0.021 |
+| GSE174332 | 0.775 | 0.787 | 0.767 | 0.020 |
+| Velmeshev-2019.2 | 0.941 | 0.952 | 0.933 | 0.019 |
+| MultiomeBrain | 0.875 | 0.890 | 0.879 | 0.015 |
+| SZBDMulti-Seq | 0.916 | 0.931 | 0.923 | 0.014 |
+| UCLA-ASD | 0.862 | 0.870 | 0.876 | 0.014 |
+| Mathys-2023 | 0.935 | 0.948 | 0.935 | 0.013 |
+| GSE211870 | 0.970 | 0.975 | 0.965 | 0.010 |
+| DevBrain | 0.882 | 0.892 | 0.890 | 0.009 |
+| CMC | 0.890 | 0.899 | 0.893 | 0.009 |
+| Velmeshev-2019.1 | 0.963 | 0.958 | 0.956 | 0.007 |
+| PTSDBrainomics | 0.929 | 0.927 | 0.931 | 0.004 |
+
+### Configuration Recommendation
+
+**Recommended taxonomy level:** **subclass**. Only L5 ET fails systematically across all methods (mean F1 ≈ 0.4, near-perfect precision but recall ~0.40, a labelling/granularity mismatch rather than contamination). Vascular subtypes Pericyte/VLMC/SMC are usable at cutoff=0 (0.69–0.86 with scvi_rf) but collapse cleanly into Vascular at family if a stricter floor is required. Class merges Pericyte/VLMC/SMC into Vascular but does not rescue L5 ET (it sits in deep-layer non-IT). Recommend subclass. L5 ET will be a documented low-F1 label in the output, and class is a reasonable fall-back if that is unacceptable.
+
+| Dimension | Recommended value | Rationale |
+| --- | --- | --- |
+| Taxonomy level | subclass | Only L5 ET fails systematically; vascular subtypes recoverable at cutoff=0. |
+| Method | **scvi_rf** | Highest macro EMM at every key (subclass 0.827 vs seurat 0.806, p < 1e-300) and faster query-side compute, since scvi does not need per-query gene-variance/PCA computation while seurat does. With reference embeddings cached, only query-side compute is operationally relevant: scvi_rf query processing ≈ 0.018 h vs seurat 0.032 h per query. Cutoff fragility (Pericyte/VLMC/SMC drop sharply above 0.5) is a non-issue at the recommended cutoff=0. |
+| Reference | **`whole cortex`** | Wins on coverage breadth (21 subclasses, 0 unannotatable) at a 0.022 sample-level / 0.014 intersection macro-F1 cost vs the top narrow ref (SEA-AD DLPFC). Narrow refs drop B Cell, Erythroid, Macrophage, Myeloid, SMC, T Cell, Pericyte at subclass: 7 labels that cannot be silently dropped from typical brain queries. If a downstream user is certain those labels are absent, SEA-AD DLPFC at subclass is a defensible swap (raw 0.926 vs 0.904). |
+| Cutoff | 0.0 | Cutoff fragility for vascular subtypes only matters at ≥ 0.5; at cutoff=0 scvi_rf is at its peak. |
+| Subsample_ref | 500 | EMMs at 500 vs 100 are within CIs (subclass 0.808 vs 0.803). |
+
+**Raw performance for the recommended configuration** (scvi_rf, `whole cortex`, cutoff=0, subsample_ref=500), from `sample_results_summary.tsv`:
+
+| key | macro_f1_mean | macro_precision_mean | macro_recall_mean |
+| --- | --- | --- | --- |
+| global | 0.990 | 0.991 | 0.991 |
+| family | 0.963 | 0.991 | 0.960 |
+| class | 0.929 | 0.980 | 0.926 |
+| subclass | 0.904 | 0.979 | 0.901 |
+
+For comparison, scvi_rf @ SEA-AD DLPFC reaches subclass macro F1 = 0.926 (best of any reference) but evaluates only 18 of 21 subclasses; the 7 missing labels (B Cell, Erythroid, Macrophage, Myeloid, SMC, T Cell, Pericyte) inflate the per-query macro by removing the hardest cases.
+
+**Trade-off:** Choosing `whole cortex` over SEA-AD DLPFC sacrifices ~0.022 sample-level macro F1 (and ~0.014 on the intersection) but covers 7 additional rare/peripheral subtypes that narrow refs silently drop.
+
+**Pareto note:** Human results do not include a Pareto-optimal configuration table (no `comptime_plots/`); recommendation is based on performance and stability alone.
 
 
 ---

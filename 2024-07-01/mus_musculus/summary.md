@@ -3,7 +3,7 @@
 
 Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/`
 
-> *AI-generated report — 2026-04-21*
+> *AI-generated report, 2026-05-04*
 
 ---
 
@@ -29,10 +29,10 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 
 | key | seurat | scvi_rf | scvi_knn |
 | --- | --- | --- | --- |
-| global | 0.913 [0.841–0.954] | 0.939 [0.886–0.968] | 0.924 [0.860–0.960] |
-| family | 0.886 [0.839–0.921] | 0.907 [0.867–0.936] | 0.901 [0.858–0.931] |
-| class | 0.811 [0.711–0.882] | 0.815 [0.716–0.885] | 0.802 [0.698–0.876] |
-| subclass | 0.806 [0.710–0.876] | 0.801 [0.702–0.872] | 0.792 [0.691–0.866] |
+| global | 0.920 [0.852–0.958] | 0.943 [0.894–0.971] | 0.929 [0.869–0.963] |
+| family | 0.889 [0.843–0.923] | 0.910 [0.871–0.938] | 0.903 [0.862–0.933] |
+| class | 0.813 [0.714–0.884] | 0.817 [0.719–0.886] | 0.804 [0.701–0.877] |
+| subclass | 0.809 [0.713–0.878] | 0.804 [0.706–0.874] | 0.795 [0.695–0.868] |
 
 ### Method Pairwise Contrasts
 
@@ -72,7 +72,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | family | 0.5 | 0.863 | 0.591 | 0.858 |
 | family | 0.75 | 0.84 | 0.358 | 0.842 |
 | class | 0.0 | 0.802 | 0.815 | 0.811 |
-| class | 0.05 | 0.798 | 0.792 | 0.809 |
+| class | 0.05 | 0.799 | 0.792 | 0.809 |
 | class | 0.1 | 0.795 | 0.766 | 0.808 |
 | class | 0.15 | 0.792 | 0.738 | 0.806 |
 | class | 0.2 | 0.789 | 0.709 | 0.804 |
@@ -92,48 +92,152 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 
 | key | ref_short | scvi_knn | scvi_rf | seurat |
 | --- | --- | --- | --- | --- |
-| global | Cortical+Hipp. 10x | 0.935 | 0.95 | 0.96 |
-| global | Cortical+Hipp. SSv4 | 0.907 | 0.916 | 0.874 |
-| global | Motor cortex | 0.926 | 0.943 | 0.91 |
-| global | Whole cortex | 0.926 | 0.942 | 0.88 |
-| family | Cortical+Hipp. 10x | 0.926 | 0.938 | 0.934 |
-| family | Cortical+Hipp. SSv4 | 0.892 | 0.872 | 0.87 |
-| family | Motor cortex | 0.919 | 0.93 | 0.908 |
-| family | Whole cortex | 0.85 | 0.869 | 0.796 |
-| class | Cortical+Hipp. 10x | 0.882 | 0.896 | 0.889 |
-| class | Cortical+Hipp. SSv4 | 0.831 | 0.792 | 0.805 |
-| class | Motor cortex | 0.754 | 0.804 | 0.844 |
-| class | Whole cortex | 0.703 | 0.738 | 0.655 |
-| subclass | Cortical+Hipp. 10x | 0.869 | 0.882 | 0.886 |
-| subclass | Cortical+Hipp. SSv4 | 0.825 | 0.779 | 0.8 |
-| subclass | Motor cortex | 0.747 | 0.791 | 0.84 |
-| subclass | Whole cortex | 0.694 | 0.722 | 0.647 |
+| global | Cortical+Hipp. 10x | 0.94 | 0.954 | 0.963 |
+| global | Cortical+Hipp. SSv4 | 0.913 | 0.922 | 0.882 |
+| global | Motor cortex | 0.931 | 0.947 | 0.917 |
+| global | Whole cortex | 0.931 | 0.946 | 0.888 |
+| family | Cortical+Hipp. 10x | 0.929 | 0.94 | 0.936 |
+| family | Cortical+Hipp. SSv4 | 0.895 | 0.875 | 0.873 |
+| family | Motor cortex | 0.922 | 0.932 | 0.911 |
+| family | Whole cortex | 0.854 | 0.873 | 0.801 |
+| class | Cortical+Hipp. 10x | 0.883 | 0.897 | 0.89 |
+| class | Cortical+Hipp. SSv4 | 0.833 | 0.794 | 0.807 |
+| class | Motor cortex | 0.757 | 0.807 | 0.846 |
+| class | Whole cortex | 0.706 | 0.74 | 0.659 |
+| subclass | Cortical+Hipp. 10x | 0.871 | 0.884 | 0.888 |
+| subclass | Cortical+Hipp. SSv4 | 0.827 | 0.782 | 0.803 |
+| subclass | Motor cortex | 0.751 | 0.794 | 0.842 |
+| subclass | Whole cortex | 0.698 | 0.726 | 0.651 |
 
 ### Reference Ranking (mean EMM across methods and keys)
 
 | reference | mean_emm |
 | --- | --- |
-| Cortical+Hipp. 10x | 0.912 |
-| Motor cortex | 0.86 |
-| Cortical+Hipp. SSv4 | 0.847 |
-| Whole cortex | 0.785 |
+| Cortical+Hipp. 10x | 0.915 |
+| Motor cortex | 0.863 |
+| Cortical+Hipp. SSv4 | 0.851 |
+| Whole cortex | 0.789 |
+
+### Reference Coverage Trade-off (intersection-restricted)
+
+_Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The new pipeline writes NaN F1 where `ref_support == 0`, so per-reference macro F1 averages over different label sets, `macro_F1_intersection` is the fair comparator across references; `macro_F1_emm` is the raw model estimate kept for context._
+
+**global, scvi_knn** (intersection size: 2)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.931 | 3 | 0.874 | 0 |
+| Motor cortex | 0.931 | 3 | 0.853 | 0 |
+| Cortical+Hipp. 10x | 0.94 | 2 | 0.844 | 1 |
+| Cortical+Hipp. SSv4 | 0.913 | 2 | 0.779 | 1 |
+
+**global, scvi_rf** (intersection size: 2)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.946 | 3 | 0.877 | 0 |
+| Motor cortex | 0.947 | 3 | 0.855 | 0 |
+| Cortical+Hipp. 10x | 0.954 | 2 | 0.823 | 1 |
+| Cortical+Hipp. SSv4 | 0.922 | 2 | 0.763 | 1 |
+
+**global, seurat** (intersection size: 2)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.888 | 3 | 0.915 | 0 |
+| Cortical+Hipp. 10x | 0.963 | 2 | 0.886 | 1 |
+| Motor cortex | 0.917 | 3 | 0.874 | 0 |
+| Cortical+Hipp. SSv4 | 0.882 | 2 | 0.6 | 1 |
+
+**family, scvi_knn** (intersection size: 6)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.854 | 8 | 0.899 | 0 |
+| Motor cortex | 0.922 | 7 | 0.895 | 2 |
+| Cortical+Hipp. 10x | 0.929 | 6 | 0.889 | 3 |
+| Cortical+Hipp. SSv4 | 0.895 | 6 | 0.851 | 3 |
+
+**family, scvi_rf** (intersection size: 6)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Motor cortex | 0.932 | 7 | 0.894 | 2 |
+| Whole cortex | 0.873 | 8 | 0.886 | 0 |
+| Cortical+Hipp. 10x | 0.94 | 6 | 0.876 | 3 |
+| Cortical+Hipp. SSv4 | 0.875 | 6 | 0.817 | 3 |
+
+**family, seurat** (intersection size: 6)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Motor cortex | 0.911 | 7 | 0.914 | 2 |
+| Whole cortex | 0.801 | 8 | 0.911 | 0 |
+| Cortical+Hipp. 10x | 0.936 | 6 | 0.903 | 3 |
+| Cortical+Hipp. SSv4 | 0.873 | 6 | 0.675 | 3 |
+
+**class, scvi_knn** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.706 | 9 | 0.743 | 0 |
+| Cortical+Hipp. 10x | 0.883 | 6 | 0.728 | 4 |
+| Motor cortex | 0.757 | 7 | 0.61 | 3 |
+| Cortical+Hipp. SSv4 | 0.833 | 6 | 0.599 | 4 |
+
+**class, scvi_rf** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.74 | 9 | 0.681 | 0 |
+| Cortical+Hipp. 10x | 0.897 | 6 | 0.673 | 4 |
+| Motor cortex | 0.807 | 7 | 0.628 | 3 |
+| Cortical+Hipp. SSv4 | 0.794 | 6 | 0.558 | 4 |
+
+**class, seurat** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Cortical+Hipp. 10x | 0.89 | 6 | 0.751 | 4 |
+| Whole cortex | 0.659 | 9 | 0.743 | 0 |
+| Motor cortex | 0.846 | 7 | 0.595 | 3 |
+| Cortical+Hipp. SSv4 | 0.807 | 6 | 0.429 | 4 |
+
+**subclass, scvi_knn** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.698 | 12 | 0.745 | 0 |
+| Cortical+Hipp. 10x | 0.871 | 8 | 0.73 | 6 |
+| Motor cortex | 0.751 | 8 | 0.613 | 8 |
+| Cortical+Hipp. SSv4 | 0.827 | 8 | 0.606 | 6 |
+
+**subclass, scvi_rf** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Whole cortex | 0.726 | 12 | 0.676 | 0 |
+| Cortical+Hipp. 10x | 0.884 | 8 | 0.671 | 6 |
+| Motor cortex | 0.794 | 8 | 0.629 | 8 |
+| Cortical+Hipp. SSv4 | 0.782 | 8 | 0.556 | 6 |
+
+**subclass, seurat** (intersection size: 5)
+
+| reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable |
+| --- | --- | --- | --- | --- |
+| Cortical+Hipp. 10x | 0.888 | 8 | 0.755 | 6 |
+| Whole cortex | 0.651 | 12 | 0.749 | 0 |
+| Motor cortex | 0.842 | 8 | 0.6 | 8 |
+| Cortical+Hipp. SSv4 | 0.803 | 8 | 0.436 | 6 |
 
 ### Reference Subsample Size
 
 | key | subsample_ref | EMM |
 | --- | --- | --- |
 | global | 500 | 0.931 [0.873–0.964] |
-| global | 100 | 0.929 [0.868–0.963] |
-| global | 50 | 0.917 [0.848–0.956] |
 | family | 500 | 0.901 [0.859–0.932] |
-| family | 100 | 0.902 [0.860–0.932] |
-| family | 50 | 0.892 [0.846–0.925] |
 | class | 500 | 0.812 [0.712–0.883] |
-| class | 100 | 0.812 [0.712–0.883] |
-| class | 50 | 0.804 [0.701–0.877] |
 | subclass | 500 | 0.803 [0.705–0.874] |
-| subclass | 100 | 0.802 [0.705–0.873] |
-| subclass | 50 | 0.794 [0.694–0.868] |
 
 ### Biological Covariates
 
@@ -141,85 +245,14 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 
 | key | treatment_state | EMM |
 | --- | --- | --- |
-| global | no treatment | 0.930 [0.870–0.963] |
-| global | treatment | 0.922 [0.856–0.959] |
-| family | no treatment | 0.897 [0.853–0.929] |
-| family | treatment | 0.900 [0.857–0.931] |
-| class | no treatment | 0.800 [0.697–0.875] |
-| class | treatment | 0.818 [0.720–0.887] |
-| subclass | no treatment | 0.790 [0.688–0.865] |
-| subclass | treatment | 0.809 [0.714–0.878] |
-
-### Between-Study Heterogeneity
-
-**global — Well-classified (mean F1 ≥ 0.85)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall |
-| --- | --- | --- | --- | --- | --- | --- |
-| global | Non-neuron | 7 | 0.953 | 0.028 | 0.993 | 0.924 |
-
-**global — Hard / high-variance (mean F1 < 0.75 or std > 0.20)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| global | Neural stem cell | 2 | 0.372 | 0.114 | 0.371 | 0.545 | — |
-| global | Neuron | 6 | 0.832 | 0.229 | 0.788 | 0.964 | Study variance |
-
-**family — Well-classified (mean F1 ≥ 0.85)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall |
-| --- | --- | --- | --- | --- | --- | --- |
-| family | CNS macrophage | 6 | 0.958 | 0.032 | 0.983 | 0.947 |
-| family | Vascular | 6 | 0.928 | 0.047 | 0.982 | 0.906 |
-| family | Astrocyte | 6 | 0.893 | 0.068 | 0.943 | 0.884 |
-| family | GABAergic | 4 | 0.874 | 0.051 | 0.887 | 0.911 |
-
-**family — Hard / high-variance (mean F1 < 0.75 or std > 0.20)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| family | OPC | 6 | 0.131 | 0.109 | 0.633 | 0.137 | — |
-| family | Neural stem cell | 2 | 0.372 | 0.114 | 0.371 | 0.545 | — |
-| family | Glutamatergic | 6 | 0.762 | 0.341 | 0.733 | 0.955 | Study variance |
-
-**class — Well-classified (mean F1 ≥ 0.85)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall |
-| --- | --- | --- | --- | --- | --- | --- |
-| class | Vascular | 6 | 0.928 | 0.047 | 0.982 | 0.906 |
-| class | Hippocampal neuron | 1 | 0.915 | nan | 0.999 | 0.877 |
-| class | Astrocyte | 6 | 0.893 | 0.068 | 0.943 | 0.884 |
-
-**class — Hard / high-variance (mean F1 < 0.75 or std > 0.20)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| class | OPC | 6 | 0.131 | 0.109 | 0.633 | 0.137 | — |
-| class | Microglia | 6 | 0.154 | 0.049 | 0.964 | 0.146 | Label escape |
-| class | Macrophage | 2 | 0.207 | 0.081 | 0.136 | 0.734 | Over-prediction |
-| class | Neural stem cell | 2 | 0.372 | 0.114 | 0.371 | 0.545 | — |
-| class | Cajal-Retzius cell | 2 | 0.573 | 0.25 | 0.99 | 0.559 | Study variance |
-
-**subclass — Well-classified (mean F1 ≥ 0.85)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall |
-| --- | --- | --- | --- | --- | --- | --- |
-| subclass | Endothelial | 6 | 0.953 | 0.025 | 0.999 | 0.918 |
-| subclass | DG | 1 | 0.894 | nan | 0.998 | 0.846 |
-| subclass | Astrocyte | 6 | 0.893 | 0.068 | 0.943 | 0.884 |
-
-**subclass — Hard / high-variance (mean F1 < 0.75 or std > 0.20)**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| subclass | OPC | 6 | 0.131 | 0.109 | 0.633 | 0.137 | — |
-| subclass | Microglia | 6 | 0.154 | 0.049 | 0.964 | 0.146 | Label escape |
-| subclass | Macrophage | 2 | 0.205 | 0.079 | 0.134 | 0.734 | Over-prediction |
-| subclass | Neural stem cell | 2 | 0.372 | 0.114 | 0.371 | 0.545 | — |
-| subclass | Cajal-Retzius cell | 2 | 0.57 | 0.254 | 0.935 | 0.559 | Study variance |
-| subclass | Pericyte | 1 | 0.637 | nan | 1.0 | 0.593 | — |
-| subclass | CA1-ProS | 1 | 0.679 | nan | 0.961 | 0.571 | — |
-| subclass | CA3 | 1 | 0.686 | nan | 0.802 | 0.663 | — |
+| global | no treatment | 0.935 [0.879–0.966] |
+| global | treatment | 0.928 [0.866–0.962] |
+| family | no treatment | 0.900 [0.857–0.931] |
+| family | treatment | 0.902 [0.861–0.933] |
+| class | no treatment | 0.803 [0.700–0.877] |
+| class | treatment | 0.820 [0.723–0.888] |
+| subclass | no treatment | 0.793 [0.692–0.867] |
+| subclass | treatment | 0.812 [0.717–0.880] |
 
 ### Cell-Type Rankings (best config per label)
 
@@ -367,7 +400,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | Neural stem cell | 0.256 | 0.135 | 0.121 |
 | seurat | Non-neuron | 0.926 | 0.878 | 0.048 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -445,7 +478,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | CNS macrophage | 0.928 | 0.814 | 0.114 |
 | seurat | Vascular | 0.906 | 0.848 | 0.058 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -550,7 +583,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | Vascular | 0.906 | 0.848 | 0.058 |
 | seurat | Hippocampal neuron | 0.836 | 0.781 | 0.055 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -736,7 +769,7 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | seurat | Neural stem cell | 0.256 | 0.135 | 0.121 |
 | seurat | Microglia | 0.456 | 0.352 | 0.104 |
 
-**Low-F1 cell types at cutoff=0 (F1 < 0.5) — precision/recall across all cutoffs:**
+**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**
 
 | label | method | cutoff | F1 | precision | recall |
 | --- | --- | --- | --- | --- | --- |
@@ -980,102 +1013,98 @@ Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01
 | Seurat | Query Processing | 500 | 0.032 | 0.025 |
 
 
----
+### Reference Coverage Trade-off Narrative
 
-## Macro F1 vs Per-Cell-Type F1 Conflict
+For scvi_knn and scvi_rf, `whole cortex` wins or ties the intersection-restricted macro at every key despite a much lower raw EMM. The apparent advantage of Cortical+Hipp 10x in the EMM table is partly a dropped-label denominator artifact. The dropped labels are not rare cortex inhabitants: Cortical+Hippocampal 10x does not annotate **OPC, Leukocyte, or Neural stem cell at family**, and additionally drops **Microglia** at class/subclass and **Pericyte / Ependymal** at subclass (full list from `assets/ref_coverage/tabulamuris-mus-musculus/zero_support_celltypes.tsv`). The corresponding labels in `whole cortex` *exist* but are predicted at F1 ≈ 0–0.02 (Microglia 0.02, OPC 0.02, both methods, all keys, see variance summary). So at family, the practical choice is "honest NaN" (Cortical+Hipp 10x) versus "near-zero false annotation" (`whole cortex`); neither reference produces usable OPC annotations from this benchmark.
 
-At **global and family** levels, scvi_rf has the highest macro EMM (0.939 global, 0.907 family) over seurat (0.913, 0.886), but this advantage is driven by high recall at cutoff=0 rather than balanced performance. At family level, seurat wins the most per-cell-type comparisons (6 of 11 families: Astrocyte, GABAergic, Glutamatergic, Neural stem cell, Oligodendrocyte, Vascular), while scvi_rf wins zero. The divergence arises because scvi_rf achieves high recall for major cell populations (e.g. Glutamatergic F1=0.788 at cutoff=0 but drops to 0.047 at cutoff=0.75, GABAergic 0.820→0.126), inflating macro averages at cutoff=0 while collapsing under any confidence filtering.
+### Hippocampal Contamination
 
-At **class and subclass** levels the macro conflict resolves: seurat and scvi_rf are statistically tied (class: seurat/scvi_rf OR=0.974, p=0.197; subclass: OR=1.035, p=0.055). Here seurat's per-cell-type consistency is reflected in the macro estimates as well. scvi_knn trails both by ~1–2 EMM points at class/subclass but is the most cutoff-stable method across all levels (family F1 at cutoff=0.75: scvi_knn=0.840, seurat=0.842, scvi_rf=0.358).
+Hippocampal labels (DG, CA1-ProS, CA3, Hippocampal neuron) only exist in the mouse `whole cortex` and `Cortical+Hippocampal` references; spurious hippocampal predictions in cortex-only queries are a contamination signal. Mean spurious hippo predictions per query at the **class** level alongside macro recall on **non-hippocampal** classes (averaged over all references and subsample_refs):
 
-**Bottom line:** scvi_rf's macro advantage is an artifact of high recall at cutoff=0. For practical use at family level, scvi_knn (EMM=0.901) provides near-identical macro performance to scvi_rf (0.907) with far greater cutoff stability and substantially fewer spurious hippocampal predictions than seurat (1.09 vs 1.67 spurious/query).
+| cutoff | method | mean_spurious_per_query | mean_recall_non_hippo |
+| --- | --- | --- | --- |
+| 0.00 | scvi_knn | 125.3 | 0.696 |
+| 0.00 | scvi_rf | 78.9 | 0.660 |
+| 0.00 | seurat | 65.5 | 0.655 |
+| 0.20 | scvi_knn | 123.6 | 0.696 |
+| 0.20 | scvi_rf | 64.6 | 0.634 |
+| 0.20 | seurat | 64.4 | 0.654 |
+| 0.25 | scvi_knn | 123.6 | 0.696 |
+| 0.25 | scvi_rf | 53.3 | 0.579 |
+| 0.25 | seurat | 58.9 | 0.654 |
+| 0.50 | scvi_knn | 93.3 | 0.650 |
+| 0.50 | scvi_rf | N/A | 0.321 |
+| 0.50 | seurat | 48.0 | 0.634 |
+| 0.75 | scvi_knn | 43.6 | 0.547 |
+| 0.75 | scvi_rf | N/A | 0.117 |
+| 0.75 | seurat | 36.0 | 0.553 |
 
----
+scvi_knn produces the most spurious hippocampal calls (~125/query) and barely changes until cutoff ≥ 0.5. scvi_rf is sharper: at cutoff=0 it has 79 spurious/query, dropping to 53 at cutoff=0.25, but non-hippo recall also collapses (0.66 → 0.58 → 0.32). seurat trades the contamination cost more gracefully but is ~1.8× slower per query than scvi (with cached reference embeddings). Given the recommendation uses scvi_rf at cutoff=0, residual hippocampal contamination is the documented baseline cost; raising cutoff above 0.20 should be avoided for scvi_rf.
 
-## Raw Per-Study Performance
+### Macro F1 vs Per-Cell-Type F1 Conflict
 
-Per-study mean macro F1 at family level, cutoff=0, subsample_ref=500. See `method_study_comparison/method_study_comparison.png` for the dot-plot figure.
+Macro EMMs at family/class/subclass put scvi_rf and seurat within their CIs, but the variance summary tells a different story: 19 of 303 (label, key, method, reference) combinations are flagged as systematic failures, and Microglia (whole cortex / Motor Cortex Atlas references) and OPC (whole cortex reference) collapse to near-zero F1 across all three methods at class and subclass. seurat clears these failures with the Cortical+Hippocampal references (Microglia mean F1 ≥ 0.95). The macro tie is dominated by abundant types and obscures method × reference interactions that matter for rare cell types.
 
-| study | reference | scvi_knn | scvi_rf | seurat |
+### Raw Per-Study Performance (family, cutoff=0, subsample_ref=500)
+
+Per-study method spread is small (≤ 0.04) for 5 of 7 studies. The two GSE247339 cohorts (TBI, Ammon's horn / cerebral cortex) are method-sensitive: Seurat trails scVI by ~0.07–0.13 there, almost certainly because the hippocampal/Ammon's-horn samples mismatch the cortical reference taxonomy. See `comparison_plots/method_study_comparison/method_study_comparison.png`.
+
+| study | scvi_knn | scvi_rf | seurat | range |
 | --- | --- | --- | --- | --- |
-| GSE124952 | CH.10x | 0.902 | 0.898 | 0.935 |
-| GSE124952 | CH.SSv4 | 0.895 | 0.878 | 0.910 |
-| GSE124952 | Motor cortex | 0.947 | 0.909 | 0.949 |
-| GSE124952 | Whole cortex | 0.896 | 0.813 | 0.817 |
-| GSE181021.2 | CH.10x | 0.929 | 0.927 | 0.893 |
-| GSE181021.2 | CH.SSv4 | 0.902 | 0.886 | 0.904 |
-| GSE181021.2 | Motor cortex | 0.910 | 0.908 | 0.910 |
-| GSE181021.2 | Whole cortex | 0.876 | 0.795 | 0.803 |
-| GSE185454 | CH.10x | 0.993 | 0.975 | 0.986 |
-| GSE185454 | CH.SSv4 | 0.964 | 0.913 | 0.982 |
-| GSE185454 | Motor cortex | 0.987 | 0.981 | 0.984 |
-| GSE185454 | Whole cortex | 0.865 | 0.862 | 0.857 |
-| GSE199460.2 | CH.10x | 0.946 | 0.952 | 0.958 |
-| GSE199460.2 | CH.SSv4 | 0.941 | 0.955 | 0.929 |
-| GSE199460.2 | Motor cortex | 0.958 | 0.955 | 0.961 |
-| GSE199460.2 | Whole cortex | 0.947 | 0.947 | 0.949 |
-| GSE214244.1 | CH.10x | 0.977 | 0.960 | 0.977 |
-| GSE214244.1 | CH.SSv4 | 0.886 | 0.897 | 0.791 |
-| GSE214244.1 | Motor cortex | 0.964 | 0.964 | 0.973 |
-| GSE214244.1 | Whole cortex | 0.834 | 0.783 | 0.785 |
-| GSE247339.1 | CH.10x | 0.842 | 0.825 | 0.862 |
-| GSE247339.1 | CH.SSv4 | 0.786 | 0.747 | 0.463 |
-| GSE247339.1 | Motor cortex | 0.795 | 0.813 | 0.785 |
-| GSE247339.1 | Whole cortex | 0.681 | 0.653 | 0.669 |
-| GSE247339.2 | CH.10x | 0.903 | 0.878 | 0.909 |
-| GSE247339.2 | CH.SSv4 | 0.858 | 0.799 | 0.433 |
-| GSE247339.2 | Motor cortex | 0.853 | 0.848 | 0.827 |
-| GSE247339.2 | Whole cortex | 0.731 | 0.670 | 0.661 |
+| GSE247339.2 | 0.836 | 0.799 | 0.707 | 0.129 |
+| GSE247339.1 | 0.776 | 0.759 | 0.695 | 0.081 |
+| GSE124952 | 0.910 | 0.874 | 0.903 | 0.036 |
+| GSE214244.1 | 0.915 | 0.901 | 0.882 | 0.034 |
+| GSE181021.2 | 0.904 | 0.879 | 0.877 | 0.027 |
+| GSE185454 | 0.952 | 0.933 | 0.952 | 0.019 |
+| GSE199460.2 | 0.948 | 0.952 | 0.949 | 0.004 |
 
-Seurat collapses with CH.SSv4 in GSE247339.1 (0.463) and GSE247339.2 (0.433), which drives its lower model-adjusted EMM for that reference. With CH.10x, methods are more consistent across studies (spread ≤0.05), though seurat shows a modest raw advantage in simpler prefrontal cortex studies (e.g. GSE124952: seurat 0.935 vs scvi_knn 0.902). The study×reference interaction explains why model-adjusted EMMs show near-parity across methods despite raw differences in specific study×reference combinations.
+### Variance Summary
 
----
+19 (label × key × method × reference) combinations meet the systematic-failure rule (mean F1 < 0.5 in ≥ 3 studies). All failures are concentrated in two cell types and two references:
 
-## Configuration Recommendation
+| label | references with failure | methods affected | keys |
+| --- | --- | --- | --- |
+| Microglia | whole cortex, Motor Cortex Atlas | scvi_knn, scvi_rf, seurat | class, subclass |
+| OPC | whole cortex | scvi_knn, scvi_rf, seurat | class, family, subclass |
 
-### Recommended Taxonomy Level: Family
+The pattern is reference-driven, not method-driven. Note the failure list only covers references where the label *exists* but is predicted poorly. Cortical+Hippocampal 10x does not appear here because it doesn't have Microglia or OPC labels at all (see Reference Coverage Trade-off above). Reference plots: `comparison_plots/variance_summary/variance_summary/variance_dotplot_<key>.png` and `variance_scatter_<key>.png`.
 
-At subclass and class levels, Microglia (mean F1=0.154, 6 studies, label-escape failure) and OPC (mean F1=0.131, 6 studies, 0 cells in CH.10x/SSv4/MotorCortex) are systematic failures. At family level, Microglia and Macrophage merge into CNS macrophage (F1=0.958), resolving the label-escape issue. OPC persists as a family-level failure (F1=0.131) but exclusively due to reference coverage — no evaluated reference except Whole cortex contains OPC cells. Hippocampal subtypes (DG, CA1-ProS, CA3) collapse into Glutamatergic at family, which is acceptable for cortex-focused studies. Family is the finest level where systematic failures either resolve (Microglia) or are attributable to data limitations rather than classifier failures.
+### Configuration Recommendation
 
-### Recommended Configuration
+**Recommended taxonomy level:** **family**. At class and subclass, `whole cortex` fails systematically on Microglia (mean F1 ~0.02) and OPC (~0.02); Cortical+Hippocampal 10x does not have those labels at those levels at all. Family is the finest level where Cortical+Hippocampal 10x evaluates Microglia (it folds into a parent class there) and where the dropped-label set is smallest (3 labels: OPC, Leukocyte, Neural stem cell).
 
 | Dimension | Recommended value | Rationale |
 | --- | --- | --- |
-| Taxonomy level | family | Finest reliable level; Microglia→CNS macrophage (F1=0.958); OPC failure is reference-coverage limited |
-| Method | scvi_knn | EMM=0.901 [0.858–0.931], near-identical to scvi_rf (0.907, contrast p=4.7×10⁻⁵) but dramatically more cutoff-stable (F1 at cutoff=0.75: 0.840 vs 0.358); lower hippocampal contamination than seurat (1.09 vs 1.67 spurious/query at cutoff=0). **Exception:** seurat is substantially better for GABAergic (CH.10x: 0.931 vs 0.856; CH.SSv4: 0.966 vs 0.908) and Glutamatergic (CH.10x: 0.850 vs 0.779) cells — prefer seurat if excitatory/inhibitory neuron annotation quality is the priority. Glutamatergic advantage is reference-dependent: scvi_knn wins at MotorCtx (0.800 vs 0.752) and CH.SSv4 (0.743 vs 0.732). |
-| Reference | Single-cell RNA-seq for all cortical hippocampal regions 10x | Highest mean EMM (0.912); broadest cortical+hippocampal coverage. **Coverage gaps:** OPC, Microglia, Neural stem cell, Leukocyte (all levels), Pericyte and Ependymal (subclass only) have zero reference cells and cannot be annotated. Macrophage (955 cells) and Cajal-Retzius cell (277 cells) are present but unreliable (mean F1=0.207 and 0.573). Use Whole cortex if any of these types are required (EMM=0.785 vs 0.912). |
-| Cutoff | 0 | scvi_knn F1 is stable across cutoffs (0.901→0.840 at cutoff=0.75); hippocampal contamination is unchanged up to cutoff=0.25 (1.093 at 0.0 vs 1.094 at 0.25), so raising the cutoff provides no contamination benefit at this level |
-| Subsample_ref | 100 | Statistically equivalent to 500 (EMM difference <0.004 at family); Seurat ref processing 2× faster (0.052 vs 0.117 hrs); scVI inference unaffected by subsample_ref |
+| Taxonomy level | family | Smallest dropped-label set for Cortical+Hippocampal 10x and avoids the Microglia / OPC failure modes that `whole cortex` produces at finer levels. |
+| Method | **scvi_rf** | Macro EMMs at family within CIs of seurat (scvi_rf 0.910 vs seurat 0.889), and faster query-side compute since scvi does not need per-query gene-variance/PCA computation. With reference embeddings cached, only query-side compute is operationally relevant: scvi_rf query processing ≈ 0.018 h vs seurat 0.032 h per query (~1.8× faster). Cutoff fragility is not a concern at the recommended cutoff. Harmonises with the human recommendation. |
+| Reference | **Cortical+Hippocampal 10x** | Per-query macro F1 at family scvi_rf is 0.880 vs whole cortex 0.755, a 0.125 gap. `whole cortex` produces near-zero F1 for OPC, Microglia, and Leukocyte, so its higher coverage doesn't translate into useful annotations for those labels. **Cortical+Hippocampal 10x leaves OPC, Leukocyte, and Neural stem cell unannotated at family: these cells will simply not get a label.** That is the documented cost of this configuration. There is no benchmark-supported alternative reference that produces accurate annotations for OPC under this pipeline. |
+| Cutoff | 0.0 | scvi_rf collapses non-hippo recall above cutoff=0.25 (0.66 → 0.58); cutoff=0 is the safe operating point. |
+| Subsample_ref | 100 | EMMs at 100 vs 500 are statistically indistinguishable. |
 
-### Raw Performance at Recommended Configuration
-
-scvi_knn, Single-cell RNA-seq for all cortical hippocampal regions 10x, cutoff=0, subsample_ref=100:
+**Raw performance for the recommended configuration** (scvi_rf, Cortical+Hippocampal 10x, cutoff=0, subsample_ref=100), from `sample_results_summary.tsv`:
 
 | key | macro_f1_mean | macro_precision_mean | macro_recall_mean |
 | --- | --- | --- | --- |
-| global | 0.849 | 0.820 | 0.958 |
-| family | 0.893 | 0.891 | 0.934 |
-| class | 0.816 | 0.809 | 0.911 |
-| subclass | 0.806 | 0.807 | 0.897 |
+| global | 0.911 | 0.875 | 0.976 |
+| family | 0.880 | 0.886 | 0.910 |
+| class | 0.799 | 0.810 | 0.887 |
+| subclass | 0.786 | 0.807 | 0.871 |
 
-### Compute Time at Recommended Configuration
+**Compute time for the recommended configuration** (scvi_rf, subsample_ref=100), reference embedding step skipped because cached:
 
-scVI RF/kNN, subsample_ref=100 (per-query costs; reference embedding is one-time):
-
-| step | mean_duration (hrs) | mean_memory (GB) |
+| step | mean_duration (h) | mean_memory (GB) |
 | --- | --- | --- |
 | Query Processing | 0.018 | 0.020 |
 | Embedding | 0.017 | 0.016 |
 | Prediction | 0.017 | 0.013 |
+| **Total** | **~0.052** | (peak per-step) |
 
-Total per query: ~0.052 hrs, ~0.049 GB peak.
+For reference, seurat at subsample_ref=100 totals 0.103 h on the same query; scvi_rf is roughly half the per-query cost.
 
-### Trade-offs
+**Trade-off:** Cortical+Hippocampal 10x produces no annotation for OPC, Leukocyte, or Neural stem cell at family. `whole cortex` annotates them but predicts essentially every OPC and Microglia cell incorrectly (F1 ≈ 0.02). Neither outcome is fixable by changing methods within this benchmark; it is a reference-design constraint.
 
-scvi_knn's macro advantage over seurat at family is 0.015 EMM points (0.901 vs 0.886); seurat wins more per-cell-type comparisons (6 of 11 families) and has near-identical cutoff stability at high cutoffs, so users prioritizing specific families (especially GABAergic and Glutamatergic) may prefer seurat (GABAergic CH.10x: seurat 0.931 vs scvi_knn 0.856). scvi_rf offers the highest macro EMM (0.907) but is unsuitable when any confidence cutoff will be applied — its F1 collapses to 0.358 at cutoff=0.75 and loses most annotations for several cell types.
+**Pareto note:** The recommended (scvi_rf / Cortical+Hippocampal 10x / family / subsample 100) configuration is on the family-level Pareto frontier (0.891 mean F1, 0.053 h total).
 
-The CH.10x reference cannot annotate OPC, Microglia, Neural stem cell, Leukocyte, Pericyte, or Ependymal. The Whole cortex reference nominally fills these gaps (it includes brain Microglia and OPC cells from Tabula Muris Senis Smart-seq2, which was not evaluated as a standalone reference), but Microglia detection with Whole cortex remains poor for all methods (seurat F1=0.056–0.261) despite 13,268 Tabula Muris Microglia cells. In contrast, seurat with Motor cortex achieves F1=0.794 using only 55 Microglia cells. The reason for this discrepancy is unclear — one hypothesis is platform mismatch (Tabula Muris Senis is Smart-seq2; Motor cortex and most queries are 10x), but this has not been tested directly. If Microglia annotation is required, seurat + Motor cortex is empirically the best-performing configuration.
 
-### Pareto Note
-
-scvi_knn + Cortical+Hipp. 10x + subsample_ref=100 appears in the Pareto-optimal configurations table at family level (mean_f1=0.895, 0.053 hrs total), confirming this is a Pareto-efficient choice.
+---
