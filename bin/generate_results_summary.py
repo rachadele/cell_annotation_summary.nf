@@ -408,6 +408,59 @@ def section_pareto(pareto_path):
     return df_to_md_table(tbl) + "\n"
 
 
+def section_pareto_narrative(pareto_path):
+    """Per-key prose summarising the F1 vs compute trade-off using the
+    Pareto-optimal configs from config_pareto_table.tsv. Identifies the
+    cheapest Pareto config, the best-F1 config, and quantifies the
+    F1-vs-hours trade-off between them so the recommendation can cite it
+    directly."""
+    df = load_optional(pareto_path)
+    if df is None or "pareto" not in df.columns:
+        return ""
+
+    pareto = df[df["pareto"] == True].copy()
+    if pareto.empty:
+        return ""
+    pareto["ref_short"] = pareto["reference"].apply(shorten_ref)
+
+    def fmt_config(r):
+        method = r.get("method_display", r.get("method", ""))
+        return f"**{method} / {r['ref_short']} / ss={int(r['subsample_ref'])}**"
+
+    lines = []
+    for key in KEY_ORDER:
+        sub = pareto[pareto["key"] == key].sort_values("mean_f1")
+        if sub.empty:
+            continue
+        cheapest = sub.loc[sub["total_duration_hrs"].idxmin()]
+        best     = sub.loc[sub["mean_f1"].idxmax()]
+        n = len(sub)
+
+        f1_lo, f1_hi = sub["mean_f1"].min(), sub["mean_f1"].max()
+        h_lo, h_hi   = sub["total_duration_hrs"].min(), sub["total_duration_hrs"].max()
+
+        if cheapest.name == best.name:
+            lines.append(
+                f"- **{key}**: {n} Pareto-optimal config{'s' if n != 1 else ''}; "
+                f"{fmt_config(cheapest)} dominates "
+                f"(F1={cheapest['mean_f1']:.3f}, {cheapest['total_duration_hrs']:.2f} h)."
+            )
+        else:
+            df1 = best["mean_f1"] - cheapest["mean_f1"]
+            dh  = best["total_duration_hrs"] - cheapest["total_duration_hrs"]
+            lines.append(
+                f"- **{key}**: {n} Pareto-optimal configs span F1 "
+                f"{f1_lo:.3f}–{f1_hi:.3f} and {h_lo:.2f}–{h_hi:.2f} hours. "
+                f"Cheapest: {fmt_config(cheapest)} (F1={cheapest['mean_f1']:.3f}, "
+                f"{cheapest['total_duration_hrs']:.2f} h). "
+                f"Best F1: {fmt_config(best)} (F1={best['mean_f1']:.3f}, "
+                f"{best['total_duration_hrs']:.2f} h) — "
+                f"+{df1:.3f} F1 costs +{dh:.2f} h."
+            )
+
+    return "\n".join(lines) + "\n" if lines else ""
+
+
 def section_comptime(comptime_path):
     df = load_optional(comptime_path)
     if df is None:
@@ -475,13 +528,16 @@ def section_reference_ranking(models_dir):
 
 
 def section_label_cutoff_sensitivity(base):
+    """Returns (core_md, tables_md). core has top-5 most cutoff-sensitive +
+    low-F1 labels per key; tables has the full label × method matrix per key."""
     path = os.path.join(base, "cutoff_plots", "label_f1_plots", "label_cutoff_summary.tsv")
     df = load_optional(path)
     if df is None:
-        return ""
+        return "", ""
 
     cutoffs_show = [0.0, 0.25, 0.50, 0.75]
-    lines = []
+    core_lines = []
+    tbl_lines = []
     for key in KEY_ORDER:
         sub = df[df["key"] == key].copy()
         if sub.empty:
@@ -500,21 +556,22 @@ def section_label_cutoff_sensitivity(base):
                 pivot[c] = pivot[c].round(3)
         f1_0_col = "F1(0.0)" if "F1(0.0)" in pivot.columns else display_cols[2]
         pivot = pivot.sort_values(f1_0_col, ascending=False)
-        lines.append(f"### {key.capitalize()}\n")
-        lines.append(df_to_md_table(pivot.reset_index(drop=True)) + "\n")
 
-        # Most cutoff-sensitive per method
+        # FULL TABLE -> tables file
+        tbl_lines.append(f"### {key.capitalize()}\n")
+        tbl_lines.append(df_to_md_table(pivot.reset_index(drop=True)) + "\n")
+
+        # CORE: top 5 most cutoff-sensitive + low-F1 labels
         if "F1(0.0)" in pivot.columns and "F1(0.75)" in pivot.columns:
-            pivot = pivot.copy()
-            pivot["Drop"] = (pivot["F1(0.0)"] - pivot["F1(0.75)"]).round(3)
-            top5 = (pivot.groupby("method", group_keys=False)
+            pivot_sens = pivot.copy()
+            pivot_sens["Drop"] = (pivot_sens["F1(0.0)"] - pivot_sens["F1(0.75)"]).round(3)
+            top5 = (pivot_sens.groupby("method", group_keys=False)
                     .apply(lambda g: g.nlargest(5, "Drop"))
                     .reset_index(drop=True))
             sens = top5[["method", "label", "F1(0.0)", "F1(0.75)", "Drop"]]
-            lines.append("**Most cutoff-sensitive cell types (F1(0) → F1(0.75) drop):**\n")
-            lines.append(df_to_md_table(sens) + "\n")
+            core_lines.append(f"**{key.capitalize()} — most cutoff-sensitive (F1(0) → F1(0.75) drop):**\n")
+            core_lines.append(df_to_md_table(sens) + "\n")
 
-        # Low-F1 types (F1 < 0.5 at cutoff=0): full precision/recall across all cutoffs
         has_prec_rec = "precision_mean" in sub.columns and "recall_mean" in sub.columns
         if has_prec_rec and f1_0_col in pivot.columns:
             low_f1_labels = pivot.loc[pivot[f1_0_col] < 0.5, "label"].unique()
@@ -529,10 +586,56 @@ def section_label_cutoff_sensitivity(base):
                 grp_pr = grp_pr.rename(columns={
                     "f1_score_mean": "F1", "precision_mean": "precision", "recall_mean": "recall"
                 })
-                lines.append("**Low-F1 cell types at cutoff=0 (F1 < 0.5), precision/recall across all cutoffs:**\n")
-                lines.append(df_to_md_table(grp_pr) + "\n")
+                # Full P/R-vs-cutoff goes to tables
+                tbl_lines.append(f"**{key.capitalize()} low-F1 cell types (F1 < 0.5 @ cutoff=0), precision/recall across cutoffs:**\n")
+                tbl_lines.append(df_to_md_table(grp_pr) + "\n")
+                # Compact list (label/method) goes to core
+                pairs = grp_pr.groupby("label")["method"].apply(lambda s: ", ".join(sorted(set(s)))).reset_index()
+                pairs.columns = ["label", "methods"]
+                core_lines.append(f"**{key.capitalize()} — labels with F1 < 0.5 at cutoff=0:**\n")
+                core_lines.append(df_to_md_table(pairs) + "\n")
 
-    return "\n".join(lines)
+    return "\n".join(core_lines), "\n".join(tbl_lines)
+
+
+def section_cutoff_selection(base):
+    """Per-method comparison of cutoff=0 vs cutoff=0.25 at the recommended
+    (subclass) level: change in macro precision and recall, hippocampal
+    contamination delta if available. The question this answers: does raising
+    cutoff to 0.25 buy meaningful precision (or contamination reduction) at
+    acceptable recall cost?"""
+    path = os.path.join(base, "cutoff_plots", "label_f1_plots", "label_cutoff_summary.tsv")
+    df = load_optional(path)
+    if df is None:
+        return ""
+
+    if not {"precision_mean", "recall_mean"}.issubset(df.columns):
+        return ""
+
+    rows = []
+    for key in KEY_ORDER:
+        sub = df[(df["key"] == key) & df["cutoff"].isin([0.0, 0.25])]
+        if sub.empty:
+            continue
+        agg = (sub.groupby(["method", "cutoff"])
+               [["f1_score_mean", "precision_mean", "recall_mean"]]
+               .mean().reset_index())
+        for method in sorted(agg["method"].unique()):
+            am = agg[agg["method"] == method]
+            r0  = am[am["cutoff"] == 0.0]
+            r25 = am[am["cutoff"] == 0.25]
+            if r0.empty or r25.empty:
+                continue
+            rows.append({
+                "key": key, "method": method,
+                "F1(0)": round(float(r0["f1_score_mean"].iloc[0]), 3),
+                "F1(0.25)": round(float(r25["f1_score_mean"].iloc[0]), 3),
+                "ΔPrecision": round(float(r25["precision_mean"].iloc[0] - r0["precision_mean"].iloc[0]), 3),
+                "ΔRecall":    round(float(r25["recall_mean"].iloc[0] - r0["recall_mean"].iloc[0]), 3),
+            })
+    if not rows:
+        return ""
+    return df_to_md_table(pd.DataFrame(rows)) + "\n"
 
 
 def _normalize_ref_name(name):
@@ -730,6 +833,8 @@ def section_assay_exploration(base):
 # ---------------------------------------------------------------------------
 
 def dataset_section(name, base, pipeline=None):
+    """Returns (core_md, tables_md). Core is the concise narrative summary;
+    tables holds bulky raw tables for reference."""
     organism = detect_organism(base)
     formula  = find_model_formula(base)
     models_dir = find_models_dir(base)
@@ -738,125 +843,107 @@ def dataset_section(name, base, pipeline=None):
 
     pipeline_label = "new (scvi_rf + scvi_knn + seurat)" if pipeline == "new" else "old (scvi + seurat)"
 
-    lines = []
-    lines.append(f"## {name}\n")
-    lines.append(f"**Organism:** {organism}  ")
-    lines.append(f"**Model formula:** `{formula}`  ")
-    lines.append(f"**Pipeline:** {pipeline_label}\n")
+    core = []
+    tbls = []
 
-    # Study cohort
+    core.append(f"## {name}\n")
+    core.append(f"**Organism:** {organism}  ")
+    core.append(f"**Model formula:** `{formula}`  ")
+    core.append(f"**Pipeline:** {pipeline_label}\n")
+
     cohort = section_study_cohort(base, organism)
     if cohort:
-        lines.append("### Study Cohort\n")
-        lines.append(cohort)
+        core.append("### Study Cohort\n")
+        core.append(cohort)
 
-    # Method comparison
     mc = section_method_comparison(models_dir)
     if mc:
-        lines.append("### Method Performance (model-adjusted marginal means)\n")
-        lines.append(mc)
+        core.append("### Method Performance (model-adjusted marginal means)\n")
+        core.append(mc)
 
-    # Method contrasts
-    contrasts = section_method_contrasts(models_dir)
-    if contrasts:
-        lines.append("### Method Pairwise Contrasts\n")
-        lines.append(contrasts)
-
-    # Cutoff sensitivity
     cutoff = section_cutoff_sensitivity(models_dir)
     if cutoff:
-        lines.append("### Cutoff Sensitivity (method × cutoff EMMs)\n")
-        lines.append(cutoff)
+        core.append("### Cutoff Sensitivity (method × cutoff EMMs)\n")
+        core.append(cutoff)
 
-    # Reference comparison
     ref = section_reference_comparison(models_dir)
     if ref:
-        lines.append("### Reference × Method Performance\n")
-        lines.append(ref)
+        core.append("### Reference × Method Performance\n")
+        core.append(ref)
 
-    # Reference ranking (mean EMM across methods and keys)
-    ref_rank = section_reference_ranking(models_dir)
-    if ref_rank:
-        lines.append("### Reference Ranking (mean EMM across methods and keys)\n")
-        lines.append(ref_rank)
-
-    # Reference coverage trade-off (intersection-restricted) — new pipeline only
     intersect_tbl = section_reference_intersection_comparison(
         base, organism, pipeline, models_dir
     )
     if intersect_tbl:
-        lines.append("### Reference Coverage Trade-off (intersection-restricted)\n")
-        lines.append(intersect_tbl)
+        core.append("### Reference Coverage Trade-off (intersection-restricted)\n")
+        core.append(intersect_tbl)
 
-    # Subsample
     sub = section_subsample_ref(models_dir)
     if sub:
-        lines.append("### Reference Subsample Size\n")
-        lines.append(sub)
+        core.append("### Reference Subsample Size\n")
+        core.append(sub)
 
-    # Covariates
     cov = section_covariates(models_dir)
     if cov:
-        lines.append("### Biological Covariates\n")
-        lines.append(cov)
+        core.append("### Biological Covariates\n")
+        core.append(cov)
 
-    # Study variance (all keys from combined TSV produced by plot_study_variance.py)
-    sv_path = os.path.join(base, "study_variance", "study_variance", "study_variance_summary.tsv")
-    sv = section_study_variance(sv_path)
-    if sv:
-        lines.append("### Between-Study Heterogeneity\n")
-        lines.append(sv)
-
-    # Cell-type rankings
-    rankings_path = os.path.join(base, "celltype_rankings", "rankings", "rankings_best.tsv")
-    rankings = section_celltype_rankings(rankings_path)
-    if rankings:
-        lines.append("### Cell-Type Rankings (best config per label)\n")
-        lines.append(rankings)
-
-    # Reference coverage
-    coverage = section_reference_coverage(organism, pipeline=pipeline)
-    if coverage:
-        lines.append("### Reference Cell-Type Coverage\n")
-        lines.append(coverage)
-
-    # Per-cell-type cutoff sensitivity (new pipeline only)
     if pipeline == "new":
-        label_cutoff = section_label_cutoff_sensitivity(base)
-        if label_cutoff:
-            lines.append("### Per-Cell-Type Cutoff Sensitivity\n")
-            lines.append(label_cutoff)
+        cutoff_sel = section_cutoff_selection(base)
+        if cutoff_sel:
+            core.append("### Cutoff Selection (cutoff=0 vs 0.25)\n")
+            core.append(cutoff_sel)
 
-    # Hippocampal contamination (mouse + new pipeline)
-    if organism == "mus_musculus":
-        if pipeline == "new":
-            contam = section_hippocampal_contamination(base)
-            if contam:
-                lines.append("### Hippocampal Contamination\n")
-                lines.append(contam)
+    if pipeline == "new":
+        label_core, label_tbls = section_label_cutoff_sensitivity(base)
+        if label_core:
+            core.append("### Per-Cell-Type Cutoff Sensitivity (summary)\n")
+            core.append(label_core)
+        if label_tbls:
+            tbls.append("## Per-Cell-Type Cutoff Sensitivity (full tables)\n")
+            tbls.append(label_tbls)
 
-    # Assay exploration (mouse only)
+    if organism == "mus_musculus" and pipeline == "new":
+        contam = section_hippocampal_contamination(base)
+        if contam:
+            core.append("### Hippocampal Contamination\n")
+            core.append(contam)
+
     if organism == "mus_musculus":
         assay = section_assay_exploration(base)
         if assay:
-            lines.append("### Assay Exploration (mouse only)\n")
-            lines.append(assay)
+            core.append("### Assay Exploration (mouse only)\n")
+            core.append(assay)
 
-    # Pareto
     pareto_path = os.path.join(base, "config_pareto", "config_pareto_table.tsv")
-    pareto = section_pareto(pareto_path)
-    if pareto:
-        lines.append("### Pareto-Optimal Configurations\n")
-        lines.append(pareto)
+    pareto_narr = section_pareto_narrative(pareto_path)
+    if pareto_narr:
+        core.append("### F1 vs Compute Trade-off (per taxonomy level)\n")
+        core.append(pareto_narr)
 
-    # Compute time
     comptime_path = os.path.join(base, "comptime_plots", "comptime_summary.tsv")
     comptime = section_comptime(comptime_path)
     if comptime:
-        lines.append("### Computational Time\n")
-        lines.append(comptime)
+        core.append("### Computational Time\n")
+        core.append(comptime)
 
-    return "\n".join(lines)
+    # ---- bulky tables routed to side file ----
+    pareto_tbl = section_pareto(pareto_path)
+    if pareto_tbl:
+        tbls.append("## Pareto-Optimal Configurations (full table)\n")
+        tbls.append(pareto_tbl)
+
+    coverage = section_reference_coverage(organism, pipeline=pipeline)
+    if coverage:
+        tbls.append("## Reference Cell-Type Coverage\n")
+        tbls.append(coverage)
+
+    contrasts = section_method_contrasts(models_dir)
+    if contrasts:
+        tbls.append("## Method Pairwise Contrasts\n")
+        tbls.append(contrasts)
+
+    return "\n".join(core), "\n".join(tbls)
 
 
 # ---------------------------------------------------------------------------
@@ -875,7 +962,10 @@ def parse_args():
                              "(e.g. 2024-07-01/homo_sapiens_main_branch/100/dataset_id/SCT/gap_false). "
                              "Overrides --base_dir.")
     parser.add_argument("--outfile", default="summary.md",
-                        help="Output markdown file path.")
+                        help="Output markdown file path (concise summary).")
+    parser.add_argument("--tables_outfile", default=None,
+                        help="Optional output path for bulky raw tables. "
+                             "Defaults to <outfile_dir>/summary_tables.md.")
     return parser.parse_args()
 
 
@@ -915,24 +1005,45 @@ def main():
         title = "# Cell-Type Annotation Benchmarking: Results Summary\n"
         warning = ""
 
-    lines = [
+    tables_outfile = args.tables_outfile or os.path.join(
+        os.path.dirname(args.outfile) or ".", "summary_tables.md"
+    )
+
+    core_lines = [
         title,
         warning,
         f"Generated from: `{args.results_dir or args.base_dir}/`\n",
+        f"Bulky raw tables: see `{os.path.basename(tables_outfile)}`.\n",
+        "---\n",
+    ]
+    table_lines = [
+        "# Cell-Type Annotation Benchmarking: Raw Tables\n",
+        f"Companion to `{os.path.basename(args.outfile)}`. Full per-cell-type "
+        "matrices, Pareto configs, reference coverage, pairwise contrasts.\n",
         "---\n",
     ]
 
     for name, base in datasets:
         print(f"  Processing {name} ...")
         pipeline = detect_pipeline(base)
-        lines.append(dataset_section(name, base, pipeline=pipeline))
-        lines.append("\n---\n")
+        core_md, tables_md = dataset_section(name, base, pipeline=pipeline)
+        core_lines.append(core_md)
+        core_lines.append("\n---\n")
+        if tables_md:
+            table_lines.append(f"# {name}\n")
+            table_lines.append(tables_md)
+            table_lines.append("\n---\n")
 
     os.makedirs(os.path.dirname(args.outfile) or ".", exist_ok=True)
     with open(args.outfile, "w") as fh:
-        fh.write("\n".join(lines))
-
+        fh.write("\n".join(core_lines))
     print(f"Wrote {args.outfile}")
+
+    if len(table_lines) > 3:
+        os.makedirs(os.path.dirname(tables_outfile) or ".", exist_ok=True)
+        with open(tables_outfile, "w") as fh:
+            fh.write("\n".join(table_lines))
+        print(f"Wrote {tables_outfile}")
 
 
 if __name__ == "__main__":
