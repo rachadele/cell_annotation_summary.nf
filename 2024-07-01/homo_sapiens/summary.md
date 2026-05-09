@@ -618,44 +618,7 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 
 ### Study Variance / Between-Study Heterogeneity
 
-**family — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| family | Immune | 1281 | 0.626 | 0.345 | 0.706 | 0.73 | Study variance |
-| family | Vascular | 9513 | 0.88 | 0.231 | 0.987 | 0.877 | Study variance |
-
-**class — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| class | Immune | 1281 | 0.621 | 0.344 | 0.691 | 0.73 | Study variance |
-| class | SNCG | 4473 | 0.723 | 0.366 | 0.831 | 0.77 | Study variance |
-| class | deep layer non-IT | 16527 | 0.79 | 0.23 | 0.798 | 0.908 | Study variance |
-| class | LAMP5 | 13566 | 0.847 | 0.301 | 0.989 | 0.826 | Study variance |
-| class | Vascular | 9513 | 0.876 | 0.234 | 0.98 | 0.877 | Study variance |
-| class | SST | 13839 | 0.889 | 0.256 | 0.939 | 0.909 | Study variance |
-| class | PAX6 | 2310 | 0.892 | 0.241 | 0.933 | 0.926 | Study variance |
-| class | VIP | 15309 | 0.896 | 0.218 | 0.956 | 0.904 | Study variance |
-
-**subclass — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| subclass | L5 ET | 3297 | 0.404 | 0.457 | 0.957 | 0.388 | Label escape; Study variance |
-| subclass | VLMC | 798 | 0.681 | 0.259 | 0.755 | 0.761 | Study variance |
-| subclass | Pericyte | 2373 | 0.717 | 0.353 | 0.954 | 0.727 | Study variance |
-| subclass | SNCG | 4473 | 0.723 | 0.366 | 0.831 | 0.77 | Study variance |
-| subclass | Endothelial | 6069 | 0.735 | 0.371 | 0.984 | 0.726 | Study variance |
-| subclass | SMC | 861 | 0.765 | 0.352 | 0.983 | 0.772 | Study variance |
-| subclass | T Cell | 567 | 0.786 | 0.289 | 1.0 | 0.781 | Study variance |
-| subclass | L5/6 NP | 7182 | 0.803 | 0.382 | 0.957 | 0.798 | Study variance |
-| subclass | LAMP5 | 13566 | 0.846 | 0.301 | 0.988 | 0.826 | Study variance |
-| subclass | L6b | 8484 | 0.855 | 0.298 | 0.959 | 0.862 | Study variance |
-| subclass | L6 CT | 8715 | 0.864 | 0.309 | 0.962 | 0.87 | Study variance |
-| subclass | SST | 13839 | 0.888 | 0.256 | 0.939 | 0.909 | Study variance |
-| subclass | PAX6 | 2310 | 0.892 | 0.241 | 0.933 | 0.926 | Study variance |
-| subclass | VIP | 15309 | 0.896 | 0.218 | 0.956 | 0.904 | Study variance |
+_Not provided — `study_variance/study_variance_summary.tsv` not yet generated for this run. Re-run the pipeline with the STUDY_VARIANCE module enabled to populate this section._
 
 ### Failure Modes (cell-type-level, cutoff=0)
 

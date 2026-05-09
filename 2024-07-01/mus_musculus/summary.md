@@ -482,46 +482,7 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 
 ### Study Variance / Between-Study Heterogeneity
 
-**global — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| global | Neural stem cell | 744 | 0.385 | 0.248 | 0.382 | 0.557 | Study variance |
-| global | Neuron | 1608 | 0.712 | 0.255 | 0.639 | 0.944 | Study variance |
-
-**family — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| family | OPC | 1488 | 0.134 | 0.186 | 0.717 | 0.115 | — |
-| family | Neural stem cell | 744 | 0.385 | 0.248 | 0.382 | 0.557 | Study variance |
-| family | Glutamatergic | 888 | 0.789 | 0.317 | 0.762 | 0.955 | Study variance |
-| family | Astrocyte | 1536 | 0.855 | 0.202 | 0.926 | 0.839 | Study variance |
-
-**class — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| class | OPC | 1488 | 0.134 | 0.186 | 0.717 | 0.115 | — |
-| class | Microglia | 1536 | 0.155 | 0.11 | 0.971 | 0.148 | Label escape |
-| class | Macrophage | 816 | 0.211 | 0.134 | 0.136 | 0.736 | Over-prediction |
-| class | Neural stem cell | 744 | 0.385 | 0.248 | 0.382 | 0.557 | Study variance |
-| class | Cajal-Retzius cell | 264 | 0.461 | 0.34 | 0.978 | 0.437 | Label escape; Study variance |
-| class | Astrocyte | 1536 | 0.855 | 0.202 | 0.926 | 0.839 | Study variance |
-
-**subclass — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
-
-| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| subclass | OPC | 1488 | 0.134 | 0.186 | 0.717 | 0.115 | — |
-| subclass | Microglia | 1536 | 0.155 | 0.11 | 0.971 | 0.148 | Label escape |
-| subclass | Macrophage | 816 | 0.208 | 0.132 | 0.134 | 0.736 | Over-prediction |
-| subclass | Neural stem cell | 744 | 0.385 | 0.248 | 0.382 | 0.557 | Study variance |
-| subclass | Cajal-Retzius cell | 264 | 0.456 | 0.338 | 0.907 | 0.437 | Label escape; Study variance |
-| subclass | Pericyte | 72 | 0.637 | 0.33 | 1.0 | 0.593 | Study variance |
-| subclass | CA1-ProS | 96 | 0.679 | 0.062 | 0.935 | 0.571 | — |
-| subclass | CA3 | 96 | 0.686 | 0.09 | 0.802 | 0.663 | — |
-| subclass | Astrocyte | 1536 | 0.855 | 0.202 | 0.926 | 0.839 | Study variance |
+_Not provided — `study_variance/study_variance_summary.tsv` not yet generated for this run. Re-run the pipeline with the STUDY_VARIANCE module enabled to populate this section._
 
 ### Failure Modes (cell-type-level, cutoff=0)
 
