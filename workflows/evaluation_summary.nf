@@ -16,6 +16,7 @@ include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadat
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
 include { PLOT_ASSAY_EXPLORATION  } from "$projectDir/modules/local/plot_assay_exploration/main"
 include { PLOT_METHOD_STUDY_COMPARISON    } from "$projectDir/modules/local/plot_method_study_comparison/main"
+include { STUDY_VARIANCE          } from "$projectDir/modules/local/study_variance/main"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,6 +115,11 @@ workflow EVALUATION_SUMMARY {
     // MODULE: Plot F1 score distributions (macro and per-label)
     //
     PLOT_F1_DISTRIBUTIONS(ch_sample_results, ch_label_results)
+
+    //
+    // MODULE: Compute between-study variance per cell type
+    //
+    STUDY_VARIANCE(ch_label_results)
 
     //
     // MODULE: Plot computation time (walks trace files in parallel and plots in one Python step)
