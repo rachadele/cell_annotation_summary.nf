@@ -323,7 +323,11 @@ def section_covariates(models_dir):
     return "\n".join(lines)
 
 
-def section_study_variance(sv_path):
+def section_study_variance(sv_path, base=None):
+    """Reads the dedicated study_variance_summary.tsv produced by the
+    STUDY_VARIANCE pipeline module. Single source on every branch — no
+    fallback. Returns None if the TSV is missing so dataset_section can
+    emit a "Not available" placeholder."""
     df = load_optional(sv_path)
     if df is None:
         return None
@@ -339,54 +343,127 @@ def section_study_variance(sv_path):
     for key in keys_present:
         sub = df_cut[df_cut["key"] == key].copy()
 
-        well = sub[sub["mean_f1"] >= 0.85].sort_values("mean_f1", ascending=False)
         hard = sub[(sub["mean_f1"] < 0.75) | (sub["std_f1"] > 0.20)].sort_values("mean_f1")
-
-        for label, subset in [("Well-classified (mean F1 ≥ 0.85)", well),
-                               ("Hard / high-variance (mean F1 < 0.75 or std > 0.20)", hard)]:
-            if subset.empty:
-                continue
-            cols = ["label", "n_studies", "mean_f1", "std_f1"]
-            if has_prec_rec:
-                cols += ["mean_precision", "mean_recall"]
-            tbl = subset[cols].copy()
-            tbl.insert(0, "key", key)
-            for c in ["mean_f1", "std_f1", "mean_precision", "mean_recall"]:
-                if c in tbl.columns:
-                    tbl[c] = tbl[c].round(3)
-            if has_prec_rec and label.startswith("Hard"):
-                tbl["failure_mode"] = [
-                    classify_failure_mode(r["mean_precision"], r["mean_recall"], r["std_f1"])
-                    for _, r in subset.iterrows()
-                ]
-            lines.append(f"**{key}, {label}**\n")
-            lines.append(df_to_md_table(tbl) + "\n")
+        if hard.empty:
+            continue
+        cols = ["label", "n_studies", "mean_f1", "std_f1"]
+        if has_prec_rec:
+            cols += ["mean_precision", "mean_recall"]
+        tbl = hard[cols].copy()
+        tbl.insert(0, "key", key)
+        for c in ["mean_f1", "std_f1", "mean_precision", "mean_recall"]:
+            if c in tbl.columns:
+                tbl[c] = tbl[c].round(3)
+        if has_prec_rec:
+            tbl["failure_mode"] = [
+                classify_failure_mode(r["mean_precision"], r["mean_recall"], r["std_f1"])
+                for _, r in hard.iterrows()
+            ]
+        lines.append(f"**{key} — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**\n")
+        lines.append(df_to_md_table(tbl) + "\n")
 
     return "\n".join(lines)
 
 
-def section_celltype_rankings(rankings_path):
-    df = load_optional(rankings_path)
-    if df is None:
+def section_macro_vs_label_conflict(base, models_dir):
+    """Compare per-query macro F1 (sample_results_summary) against the mean of
+    per-label F1 means (label_cutoff_summary). Flag method-ordering disagreements."""
+    sr = load_optional(os.path.join(base, "aggregated_results", "files",
+                                     "sample_results_summary.tsv.gz"))
+    lcs = load_optional(os.path.join(base, "cutoff_plots", "label_f1_plots",
+                                      "label_cutoff_summary.tsv"))
+    if sr is None or lcs is None:
         return ""
 
-    df["ref_short"] = df["reference"].apply(shorten_ref)
-    keys_present = [k for k in KEY_ORDER if k in df["key"].values]
-    chunks = []
-    for key in keys_present:
-        sub = df[df["key"] == key].copy()
-        cols = ["label", "method", "ref_short", "subsample_ref",
-                "mean_f1_across_studies", "win_fraction", "n_studies"]
-        if "mean_support" in sub.columns:
-            cols.append("mean_support")
-        tbl = sub[cols].copy()
-        tbl.insert(0, "key", key)
-        tbl["mean_f1_across_studies"] = tbl["mean_f1_across_studies"].round(3)
-        tbl["win_fraction"] = tbl["win_fraction"].round(3)
-        chunks.append(tbl)
+    sr_c = sr[sr["cutoff"] == 0.0]
+    lcs_c = lcs[lcs["cutoff"] == 0.0]
+    if sr_c.empty or lcs_c.empty:
+        return ""
 
-    return df_to_md_table(pd.concat(chunks, ignore_index=True)
-                          .rename(columns={"ref_short": "reference"})) + "\n"
+    rows = []
+    for key in KEY_ORDER:
+        sr_k = sr_c[sr_c["key"] == key]
+        lcs_k = lcs_c[lcs_c["key"] == key]
+        if sr_k.empty or lcs_k.empty:
+            continue
+        per_query = (sr_k.groupby("method")["macro_f1_mean"]
+                     .mean().reset_index()
+                     .rename(columns={"macro_f1_mean": "per_query_macro"}))
+        per_label = (lcs_k.groupby(["method", "label"])["f1_score_mean"]
+                     .mean().reset_index()
+                     .groupby("method")["f1_score_mean"]
+                     .mean().reset_index()
+                     .rename(columns={"f1_score_mean": "mean_of_label_means"}))
+        merged = per_query.merge(per_label, on="method")
+        merged.insert(0, "key", key)
+        for c in ["per_query_macro", "mean_of_label_means"]:
+            merged[c] = merged[c].round(3)
+        merged["delta"] = (merged["per_query_macro"] - merged["mean_of_label_means"]).round(3)
+        rows.append(merged)
+
+    if not rows:
+        return ""
+    out = pd.concat(rows, ignore_index=True)
+
+    # Flag ordering disagreements per key
+    flags = []
+    for key in out["key"].unique():
+        k = out[out["key"] == key]
+        order_pq = list(k.sort_values("per_query_macro", ascending=False)["method"])
+        order_lm = list(k.sort_values("mean_of_label_means", ascending=False)["method"])
+        if order_pq != order_lm:
+            flags.append(f"- **{key}**: per-query ranks {order_pq} vs per-label-mean ranks {order_lm}.")
+
+    md = df_to_md_table(out) + "\n"
+    md += ("_Per-query macro F1 implicitly weights labels by their query abundance; "
+           "mean of per-label means weights all labels equally. Disagreement on method "
+           "ordering signals that one method dominates on abundant labels while another "
+           "wins on rarer ones._\n")
+    if flags:
+        md += "\n**Method-ordering disagreements:**\n" + "\n".join(flags) + "\n"
+    else:
+        md += "\nNo method-ordering disagreements detected.\n"
+    return md
+
+
+def section_label_failure_modes(base):
+    """Per-key failure-mode classification of cell types using mean precision /
+    recall at cutoff=0 from label_cutoff_summary.tsv (averaged over methods,
+    references, subsample_ref). Categories: Label escape (high P, low R),
+    Over-prediction (low P, high R), Coverage failure (both low)."""
+    lcs = load_optional(os.path.join(base, "cutoff_plots", "label_f1_plots",
+                                      "label_cutoff_summary.tsv"))
+    if lcs is None:
+        return ""
+    if not {"precision_mean", "recall_mean", "f1_score_mean"}.issubset(lcs.columns):
+        return ""
+
+    sub = lcs[lcs["cutoff"] == 0.0].copy()
+    if sub.empty:
+        return ""
+
+    agg = (sub.groupby(["key", "label"])
+           [["f1_score_mean", "precision_mean", "recall_mean"]]
+           .mean().reset_index())
+
+    rows = []
+    for _, r in agg.iterrows():
+        mode = classify_failure_mode(r["precision_mean"], r["recall_mean"], 0.0)
+        if mode == "—":
+            continue
+        rows.append({
+            "key": r["key"], "label": r["label"], "mode": mode,
+            "F1": round(r["f1_score_mean"], 3),
+            "precision": round(r["precision_mean"], 3),
+            "recall": round(r["recall_mean"], 3),
+        })
+    if not rows:
+        return "No failure modes detected at cutoff=0.\n"
+
+    df = pd.DataFrame(rows)
+    df["key_order"] = df["key"].map({k: i for i, k in enumerate(KEY_ORDER)})
+    df = df.sort_values(["key_order", "mode", "F1"]).drop(columns=["key_order"])
+    return df_to_md_table(df) + "\n"
 
 
 def section_pareto(pareto_path):
@@ -599,11 +676,9 @@ def section_label_cutoff_sensitivity(base):
 
 
 def section_cutoff_selection(base):
-    """Per-method comparison of cutoff=0 vs cutoff=0.25 at the recommended
-    (subclass) level: change in macro precision and recall, hippocampal
-    contamination delta if available. The question this answers: does raising
-    cutoff to 0.25 buy meaningful precision (or contamination reduction) at
-    acceptable recall cost?"""
+    """Per-key sweep of macro-averaged F1 / precision / recall across all
+    cutoffs, with deltas vs cutoff=0 to surface the precision-vs-recall
+    inflection point. Averaged over labels, references, and subsample_ref."""
     path = os.path.join(base, "cutoff_plots", "label_f1_plots", "label_cutoff_summary.tsv")
     df = load_optional(path)
     if df is None:
@@ -612,30 +687,43 @@ def section_cutoff_selection(base):
     if not {"precision_mean", "recall_mean"}.issubset(df.columns):
         return ""
 
-    rows = []
+    chunks = []
     for key in KEY_ORDER:
-        sub = df[(df["key"] == key) & df["cutoff"].isin([0.0, 0.25])]
+        sub = df[df["key"] == key]
         if sub.empty:
             continue
         agg = (sub.groupby(["method", "cutoff"])
                [["f1_score_mean", "precision_mean", "recall_mean"]]
                .mean().reset_index())
-        for method in sorted(agg["method"].unique()):
-            am = agg[agg["method"] == method]
-            r0  = am[am["cutoff"] == 0.0]
-            r25 = am[am["cutoff"] == 0.25]
-            if r0.empty or r25.empty:
-                continue
-            rows.append({
-                "key": key, "method": method,
-                "F1(0)": round(float(r0["f1_score_mean"].iloc[0]), 3),
-                "F1(0.25)": round(float(r25["f1_score_mean"].iloc[0]), 3),
-                "ΔPrecision": round(float(r25["precision_mean"].iloc[0] - r0["precision_mean"].iloc[0]), 3),
-                "ΔRecall":    round(float(r25["recall_mean"].iloc[0] - r0["recall_mean"].iloc[0]), 3),
-            })
-    if not rows:
+        # Anchor at cutoff=0 per method for the deltas
+        baselines = (agg[agg["cutoff"] == 0.0]
+                     .set_index("method")[["precision_mean", "recall_mean"]])
+        for c in ["f1_score_mean", "precision_mean", "recall_mean"]:
+            agg[c] = agg[c].round(3)
+        agg["ΔPrecision_vs_0"] = agg.apply(
+            lambda r: round(r["precision_mean"] - baselines.loc[r["method"], "precision_mean"], 3)
+            if r["method"] in baselines.index else float("nan"), axis=1)
+        agg["ΔRecall_vs_0"] = agg.apply(
+            lambda r: round(r["recall_mean"] - baselines.loc[r["method"], "recall_mean"], 3)
+            if r["method"] in baselines.index else float("nan"), axis=1)
+        agg = agg.sort_values(["method", "cutoff"])
+        agg = agg.rename(columns={
+            "f1_score_mean": "F1",
+            "precision_mean": "precision",
+            "recall_mean": "recall",
+        })
+        cols = ["method", "cutoff", "F1", "precision", "recall",
+                "ΔPrecision_vs_0", "ΔRecall_vs_0"]
+        chunks.append((key, agg[cols]))
+
+    if not chunks:
         return ""
-    return df_to_md_table(pd.DataFrame(rows)) + "\n"
+
+    out = []
+    for key, tbl in chunks:
+        out.append(f"**{key}**\n")
+        out.append(df_to_md_table(tbl) + "\n")
+    return "\n".join(out)
 
 
 def _normalize_ref_name(name):
@@ -662,7 +750,10 @@ def section_reference_intersection_comparison(
         reference | macro_F1_emm | n_labels_evaluated | macro_F1_intersection | n_unannotatable
     """
     if pipeline != "new":
-        return ""
+        return ("_Not applicable — old pipeline used NaN → 0 for cell types "
+                "absent from a reference, so per-reference macro F1 EMMs are "
+                "directly comparable across references; no intersection "
+                "restriction needed._\n")
 
     lcs_path = os.path.join(base, "cutoff_plots", "label_f1_plots",
                             "label_cutoff_summary.tsv")
@@ -861,6 +952,11 @@ def dataset_section(name, base, pipeline=None):
         core.append("### Method Performance (model-adjusted marginal means)\n")
         core.append(mc)
 
+    contrasts = section_method_contrasts(models_dir)
+    if contrasts:
+        core.append("### Method Pairwise Contrasts\n")
+        core.append(contrasts)
+
     cutoff = section_cutoff_sensitivity(models_dir)
     if cutoff:
         core.append("### Cutoff Sensitivity (method × cutoff EMMs)\n")
@@ -888,26 +984,54 @@ def dataset_section(name, base, pipeline=None):
         core.append("### Biological Covariates\n")
         core.append(cov)
 
-    if pipeline == "new":
-        cutoff_sel = section_cutoff_selection(base)
-        if cutoff_sel:
-            core.append("### Cutoff Selection (cutoff=0 vs 0.25)\n")
-            core.append(cutoff_sel)
+    cutoff_sel = section_cutoff_selection(base)
+    if cutoff_sel:
+        core.append("### Cutoff Selection (full cutoff sweep)\n")
+        core.append(cutoff_sel)
 
-    if pipeline == "new":
-        label_core, label_tbls = section_label_cutoff_sensitivity(base)
-        if label_core:
-            core.append("### Per-Cell-Type Cutoff Sensitivity (summary)\n")
-            core.append(label_core)
-        if label_tbls:
-            tbls.append("## Per-Cell-Type Cutoff Sensitivity (full tables)\n")
-            tbls.append(label_tbls)
+    label_core, label_tbls = section_label_cutoff_sensitivity(base)
+    if label_core:
+        core.append("### Per-Cell-Type Cutoff Sensitivity (summary)\n")
+        core.append(label_core)
+    if label_tbls:
+        tbls.append("## Per-Cell-Type Cutoff Sensitivity (full tables)\n")
+        tbls.append(label_tbls)
 
-    if organism == "mus_musculus" and pipeline == "new":
-        contam = section_hippocampal_contamination(base)
-        if contam:
+    # New STUDY_VARIANCE module writes here; old VARIANCE_SUMMARY had a
+    # study_variance/study_variance/ subdir layout — fall back to that
+    # so legacy main_branch outputs still resolve.
+    sv_path = os.path.join(base, "study_variance", "study_variance_summary.tsv")
+    if not os.path.exists(sv_path):
+        legacy = os.path.join(base, "study_variance", "study_variance",
+                              "study_variance_summary.tsv")
+        if os.path.exists(legacy):
+            sv_path = legacy
+    sv = section_study_variance(sv_path, base=base)
+    SV_NOT_AVAIL = ("_Not available — `study_variance/study_variance_summary.tsv` "
+                    "not present. Re-run the pipeline with the STUDY_VARIANCE module enabled._\n")
+    core.append("### Study Variance / Between-Study Heterogeneity\n")
+    core.append(sv or SV_NOT_AVAIL)
+
+    fm = section_label_failure_modes(base)
+    if fm:
+        core.append("### Failure Modes (cell-type-level, cutoff=0)\n")
+        core.append(fm)
+
+    mvl = section_macro_vs_label_conflict(base, models_dir)
+    if mvl:
+        core.append("### Macro F1 vs Per-Cell-Type Conflict\n")
+        core.append(mvl)
+
+    if organism == "mus_musculus":
+        if pipeline == "new":
+            contam = section_hippocampal_contamination(base)
+            if contam:
+                core.append("### Hippocampal Contamination\n")
+                core.append(contam)
+        else:
             core.append("### Hippocampal Contamination\n")
-            core.append(contam)
+            core.append("_Not available — old pipeline does not write `contamination.tsv`. "
+                        "Re-run on the new pipeline (knn branch) to obtain contamination estimates._\n")
 
     if organism == "mus_musculus":
         assay = section_assay_exploration(base)
@@ -916,6 +1040,12 @@ def dataset_section(name, base, pipeline=None):
             core.append(assay)
 
     pareto_path = os.path.join(base, "config_pareto", "config_pareto_table.tsv")
+    if not os.path.exists(pareto_path):
+        # Fall back to old-pipeline location (main_branch results)
+        legacy = os.path.join(base, "celltype_rankings", "config_pareto",
+                              "config_pareto_table.tsv")
+        if os.path.exists(legacy):
+            pareto_path = legacy
     pareto_narr = section_pareto_narrative(pareto_path)
     if pareto_narr:
         core.append("### F1 vs Compute Trade-off (per taxonomy level)\n")
@@ -937,11 +1067,6 @@ def dataset_section(name, base, pipeline=None):
     if coverage:
         tbls.append("## Reference Cell-Type Coverage\n")
         tbls.append(coverage)
-
-    contrasts = section_method_contrasts(models_dir)
-    if contrasts:
-        tbls.append("## Method Pairwise Contrasts\n")
-        tbls.append(contrasts)
 
     return "\n".join(core), "\n".join(tbls)
 
