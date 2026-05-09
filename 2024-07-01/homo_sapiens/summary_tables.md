@@ -432,22 +432,5 @@ Companion to `summary.md`. Full per-cell-type matrices, Pareto configs, referenc
 | VIP | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
 | VLMC | 89 | 100 | 3 | 86 | 100 | 92 | 11 | 100 | 100 | 100 | 100 |
 
-## Method Pairwise Contrasts
-
-| key | contrast | odds.ratio | p.value |
-| --- | --- | --- | --- |
-| global | seurat / scvi_rf | 0.671 | < 1e-300 |
-| global | seurat / scvi_knn | 2.589 | < 1e-300 |
-| global | scvi_rf / scvi_knn | 3.86 | < 1e-300 |
-| family | seurat / scvi_rf | 0.745 | < 1e-300 |
-| family | seurat / scvi_knn | 1.579 | < 1e-300 |
-| family | scvi_rf / scvi_knn | 2.12 | < 1e-300 |
-| class | seurat / scvi_rf | 0.764 | < 1e-300 |
-| class | seurat / scvi_knn | 1.323 | < 1e-300 |
-| class | scvi_rf / scvi_knn | 1.733 | < 1e-300 |
-| subclass | seurat / scvi_rf | 0.788 | < 1e-300 |
-| subclass | seurat / scvi_knn | 1.178 | < 1e-300 |
-| subclass | scvi_rf / scvi_knn | 1.494 | < 1e-300 |
-
 
 ---

@@ -581,22 +581,5 @@ Companion to `summary.md`. Full per-cell-type matrices, Pareto configs, referenc
 | VIP | 0 | 15961 | 43684 | 5735 | 65380 |
 | VLMC | 0 | 2404 | 152 | 116 | 2672 |
 
-## Method Pairwise Contrasts
-
-| key | contrast | odds.ratio | p.value |
-| --- | --- | --- | --- |
-| global | seurat / scvi_rf | 0.686 | < 1e-300 |
-| global | seurat / scvi_knn | 0.867 | < 1e-13 |
-| global | scvi_rf / scvi_knn | 1.263 | < 1e-300 |
-| family | seurat / scvi_rf | 0.797 | < 1e-300 |
-| family | seurat / scvi_knn | 0.86 | < 1e-13 |
-| family | scvi_rf / scvi_knn | 1.079 | < 1e-4 |
-| class | seurat / scvi_rf | 0.974 | 0.197 |
-| class | seurat / scvi_knn | 1.062 | < 1e-3 |
-| class | scvi_rf / scvi_knn | 1.091 | < 1e-7 |
-| subclass | seurat / scvi_rf | 1.035 | 0.055 |
-| subclass | seurat / scvi_knn | 1.093 | < 1e-8 |
-| subclass | scvi_rf / scvi_knn | 1.056 | < 1e-3 |
-
 
 ---

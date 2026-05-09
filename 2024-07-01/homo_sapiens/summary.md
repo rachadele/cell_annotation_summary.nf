@@ -3,8 +3,6 @@
 
 Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/`
 
-> *AI-generated report — 2026-05-08*
-
 Bulky raw tables: see `summary_tables.md`.
 
 ---
@@ -44,6 +42,23 @@ Bulky raw tables: see `summary_tables.md`.
 | family | 0.885 [0.839–0.919] | 0.912 [0.875–0.939] | 0.830 [0.768–0.878] |
 | class | 0.881 [0.837–0.915] | 0.907 [0.871–0.933] | 0.849 [0.796–0.890] |
 | subclass | 0.867 [0.811–0.908] | 0.892 [0.845–0.926] | 0.847 [0.784–0.893] |
+
+### Method Pairwise Contrasts
+
+| key | contrast | odds.ratio | p.value |
+| --- | --- | --- | --- |
+| global | seurat / scvi_rf | 0.671 | < 1e-300 |
+| global | seurat / scvi_knn | 2.589 | < 1e-300 |
+| global | scvi_rf / scvi_knn | 3.86 | < 1e-300 |
+| family | seurat / scvi_rf | 0.745 | < 1e-300 |
+| family | seurat / scvi_knn | 1.579 | < 1e-300 |
+| family | scvi_rf / scvi_knn | 2.12 | < 1e-300 |
+| class | seurat / scvi_rf | 0.764 | < 1e-300 |
+| class | seurat / scvi_knn | 1.323 | < 1e-300 |
+| class | scvi_rf / scvi_knn | 1.733 | < 1e-300 |
+| subclass | seurat / scvi_rf | 0.788 | < 1e-300 |
+| subclass | seurat / scvi_knn | 1.178 | < 1e-300 |
+| subclass | scvi_rf / scvi_knn | 1.494 | < 1e-300 |
 
 ### Cutoff Sensitivity (method × cutoff EMMs)
 
@@ -389,22 +404,123 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 | subclass | False | 0.881 [0.830–0.918] |
 | subclass | True | 0.857 [0.798–0.901] |
 
-### Cutoff Selection (cutoff=0 vs 0.25)
+### Cutoff Selection (full cutoff sweep)
 
-| key | method | F1(0) | F1(0.25) | ΔPrecision | ΔRecall |
-| --- | --- | --- | --- | --- | --- |
-| global | scvi_knn | 0.95 | 0.957 | 0.007 | 0.005 |
-| global | scvi_rf | 0.983 | 0.98 | 0.005 | -0.009 |
-| global | seurat | 0.983 | 0.981 | -0.001 | -0.001 |
-| family | scvi_knn | 0.933 | 0.932 | 0.0 | -0.0 |
-| family | scvi_rf | 0.954 | 0.946 | 0.003 | -0.012 |
-| family | seurat | 0.939 | 0.932 | -0.005 | -0.006 |
-| class | scvi_knn | 0.873 | 0.883 | 0.011 | 0.004 |
-| class | scvi_rf | 0.907 | 0.906 | 0.006 | -0.006 |
-| class | seurat | 0.894 | 0.903 | 0.002 | 0.007 |
-| subclass | scvi_knn | 0.83 | 0.833 | 0.003 | 0.002 |
-| subclass | scvi_rf | 0.847 | 0.844 | 0.003 | -0.006 |
-| subclass | seurat | 0.844 | 0.851 | 0.002 | 0.006 |
+**global**
+
+| method | cutoff | F1 | precision | recall | ΔPrecision_vs_0 | ΔRecall_vs_0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| scvi_knn | 0.0 | 0.95 | 0.951 | 0.962 | -0.0 | 0.0 |
+| scvi_knn | 0.05 | 0.95 | 0.951 | 0.962 | -0.0 | 0.0 |
+| scvi_knn | 0.1 | 0.95 | 0.951 | 0.962 | -0.0 | 0.0 |
+| scvi_knn | 0.15 | 0.95 | 0.951 | 0.962 | -0.0 | 0.0 |
+| scvi_knn | 0.2 | 0.951 | 0.953 | 0.962 | 0.002 | 0.0 |
+| scvi_knn | 0.25 | 0.957 | 0.958 | 0.967 | 0.007 | 0.005 |
+| scvi_knn | 0.5 | 0.946 | 0.968 | 0.939 | 0.017 | -0.023 |
+| scvi_knn | 0.75 | 0.884 | 0.986 | 0.836 | 0.035 | -0.126 |
+| scvi_rf | 0.0 | 0.983 | 0.985 | 0.986 | 0.0 | -0.0 |
+| scvi_rf | 0.05 | 0.983 | 0.985 | 0.986 | 0.0 | -0.0 |
+| scvi_rf | 0.1 | 0.983 | 0.985 | 0.986 | 0.0 | -0.0 |
+| scvi_rf | 0.15 | 0.983 | 0.985 | 0.986 | 0.0 | -0.0 |
+| scvi_rf | 0.2 | 0.981 | 0.986 | 0.981 | 0.001 | -0.005 |
+| scvi_rf | 0.25 | 0.98 | 0.99 | 0.977 | 0.005 | -0.009 |
+| scvi_rf | 0.5 | 0.916 | 0.996 | 0.872 | 0.011 | -0.114 |
+| scvi_rf | 0.75 | 0.7 | 0.998 | 0.605 | 0.013 | -0.381 |
+| seurat | 0.0 | 0.983 | 0.985 | 0.986 | 0.0 | 0.0 |
+| seurat | 0.05 | 0.983 | 0.985 | 0.986 | 0.0 | 0.0 |
+| seurat | 0.1 | 0.983 | 0.985 | 0.986 | 0.0 | 0.0 |
+| seurat | 0.15 | 0.983 | 0.985 | 0.986 | 0.0 | 0.0 |
+| seurat | 0.2 | 0.982 | 0.984 | 0.985 | -0.001 | -0.001 |
+| seurat | 0.25 | 0.981 | 0.983 | 0.985 | -0.002 | -0.001 |
+| seurat | 0.5 | 0.977 | 0.986 | 0.975 | 0.001 | -0.011 |
+| seurat | 0.75 | 0.945 | 0.99 | 0.92 | 0.005 | -0.066 |
+
+**family**
+
+| method | cutoff | F1 | precision | recall | ΔPrecision_vs_0 | ΔRecall_vs_0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| scvi_knn | 0.0 | 0.933 | 0.978 | 0.934 | 0.0 | 0.0 |
+| scvi_knn | 0.05 | 0.933 | 0.978 | 0.934 | 0.0 | 0.0 |
+| scvi_knn | 0.1 | 0.933 | 0.978 | 0.934 | 0.0 | 0.0 |
+| scvi_knn | 0.15 | 0.933 | 0.978 | 0.934 | 0.0 | 0.0 |
+| scvi_knn | 0.2 | 0.933 | 0.978 | 0.933 | 0.0 | -0.001 |
+| scvi_knn | 0.25 | 0.932 | 0.978 | 0.934 | 0.0 | 0.0 |
+| scvi_knn | 0.5 | 0.917 | 0.983 | 0.912 | 0.005 | -0.022 |
+| scvi_knn | 0.75 | 0.844 | 0.991 | 0.82 | 0.013 | -0.114 |
+| scvi_rf | 0.0 | 0.954 | 0.981 | 0.957 | 0.0 | 0.0 |
+| scvi_rf | 0.05 | 0.954 | 0.981 | 0.957 | 0.0 | 0.0 |
+| scvi_rf | 0.1 | 0.954 | 0.981 | 0.957 | 0.0 | 0.0 |
+| scvi_rf | 0.15 | 0.954 | 0.981 | 0.957 | 0.0 | 0.0 |
+| scvi_rf | 0.2 | 0.951 | 0.982 | 0.952 | 0.001 | -0.005 |
+| scvi_rf | 0.25 | 0.946 | 0.984 | 0.945 | 0.003 | -0.012 |
+| scvi_rf | 0.5 | 0.867 | 0.991 | 0.842 | 0.01 | -0.115 |
+| scvi_rf | 0.75 | 0.667 | 0.996 | 0.615 | 0.015 | -0.342 |
+| seurat | 0.0 | 0.939 | 0.972 | 0.945 | -0.0 | 0.0 |
+| seurat | 0.05 | 0.939 | 0.972 | 0.945 | -0.0 | 0.0 |
+| seurat | 0.1 | 0.939 | 0.972 | 0.945 | -0.0 | 0.0 |
+| seurat | 0.15 | 0.939 | 0.972 | 0.945 | -0.0 | 0.0 |
+| seurat | 0.2 | 0.94 | 0.972 | 0.945 | -0.0 | 0.0 |
+| seurat | 0.25 | 0.932 | 0.967 | 0.938 | -0.005 | -0.007 |
+| seurat | 0.5 | 0.917 | 0.967 | 0.92 | -0.005 | -0.025 |
+| seurat | 0.75 | 0.865 | 0.97 | 0.855 | -0.002 | -0.09 |
+
+**class**
+
+| method | cutoff | F1 | precision | recall | ΔPrecision_vs_0 | ΔRecall_vs_0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| scvi_knn | 0.0 | 0.873 | 0.927 | 0.9 | 0.0 | 0.0 |
+| scvi_knn | 0.05 | 0.873 | 0.927 | 0.9 | 0.0 | 0.0 |
+| scvi_knn | 0.1 | 0.873 | 0.927 | 0.9 | 0.0 | 0.0 |
+| scvi_knn | 0.15 | 0.873 | 0.927 | 0.9 | 0.0 | 0.0 |
+| scvi_knn | 0.2 | 0.879 | 0.93 | 0.903 | 0.003 | 0.003 |
+| scvi_knn | 0.25 | 0.883 | 0.937 | 0.903 | 0.01 | 0.003 |
+| scvi_knn | 0.5 | 0.876 | 0.944 | 0.89 | 0.017 | -0.01 |
+| scvi_knn | 0.75 | 0.826 | 0.968 | 0.815 | 0.041 | -0.085 |
+| scvi_rf | 0.0 | 0.907 | 0.958 | 0.916 | -0.0 | 0.0 |
+| scvi_rf | 0.05 | 0.907 | 0.958 | 0.916 | -0.0 | 0.0 |
+| scvi_rf | 0.1 | 0.907 | 0.958 | 0.916 | -0.0 | 0.0 |
+| scvi_rf | 0.15 | 0.907 | 0.958 | 0.916 | -0.0 | 0.0 |
+| scvi_rf | 0.2 | 0.91 | 0.961 | 0.918 | 0.003 | 0.002 |
+| scvi_rf | 0.25 | 0.906 | 0.965 | 0.91 | 0.007 | -0.006 |
+| scvi_rf | 0.5 | 0.833 | 0.98 | 0.818 | 0.022 | -0.098 |
+| scvi_rf | 0.75 | 0.644 | 0.99 | 0.609 | 0.032 | -0.307 |
+| seurat | 0.0 | 0.894 | 0.949 | 0.909 | -0.0 | 0.0 |
+| seurat | 0.05 | 0.894 | 0.949 | 0.909 | -0.0 | 0.0 |
+| seurat | 0.1 | 0.894 | 0.949 | 0.909 | -0.0 | 0.0 |
+| seurat | 0.15 | 0.894 | 0.949 | 0.909 | -0.0 | 0.0 |
+| seurat | 0.2 | 0.898 | 0.952 | 0.912 | 0.003 | 0.003 |
+| seurat | 0.25 | 0.903 | 0.951 | 0.915 | 0.002 | 0.006 |
+| seurat | 0.5 | 0.894 | 0.952 | 0.905 | 0.003 | -0.004 |
+| seurat | 0.75 | 0.852 | 0.96 | 0.852 | 0.011 | -0.057 |
+
+**subclass**
+
+| method | cutoff | F1 | precision | recall | ΔPrecision_vs_0 | ΔRecall_vs_0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| scvi_knn | 0.0 | 0.83 | 0.942 | 0.839 | 0.0 | -0.0 |
+| scvi_knn | 0.05 | 0.83 | 0.942 | 0.839 | 0.0 | -0.0 |
+| scvi_knn | 0.1 | 0.83 | 0.942 | 0.839 | 0.0 | -0.0 |
+| scvi_knn | 0.15 | 0.83 | 0.942 | 0.839 | 0.0 | -0.0 |
+| scvi_knn | 0.2 | 0.83 | 0.941 | 0.84 | -0.001 | 0.001 |
+| scvi_knn | 0.25 | 0.833 | 0.945 | 0.842 | 0.003 | 0.003 |
+| scvi_knn | 0.5 | 0.824 | 0.954 | 0.829 | 0.012 | -0.01 |
+| scvi_knn | 0.75 | 0.762 | 0.963 | 0.754 | 0.021 | -0.085 |
+| scvi_rf | 0.0 | 0.847 | 0.953 | 0.854 | -0.0 | -0.0 |
+| scvi_rf | 0.05 | 0.847 | 0.953 | 0.854 | -0.0 | -0.0 |
+| scvi_rf | 0.1 | 0.847 | 0.953 | 0.854 | -0.0 | -0.0 |
+| scvi_rf | 0.15 | 0.847 | 0.954 | 0.854 | 0.001 | -0.0 |
+| scvi_rf | 0.2 | 0.846 | 0.953 | 0.854 | -0.0 | -0.0 |
+| scvi_rf | 0.25 | 0.844 | 0.956 | 0.849 | 0.003 | -0.005 |
+| scvi_rf | 0.5 | 0.759 | 0.955 | 0.748 | 0.002 | -0.106 |
+| scvi_rf | 0.75 | 0.582 | 0.958 | 0.555 | 0.005 | -0.299 |
+| seurat | 0.0 | 0.844 | 0.953 | 0.854 | 0.0 | 0.0 |
+| seurat | 0.05 | 0.844 | 0.953 | 0.854 | 0.0 | 0.0 |
+| seurat | 0.1 | 0.844 | 0.953 | 0.854 | 0.0 | 0.0 |
+| seurat | 0.15 | 0.844 | 0.953 | 0.854 | 0.0 | 0.0 |
+| seurat | 0.2 | 0.848 | 0.955 | 0.858 | 0.002 | 0.004 |
+| seurat | 0.25 | 0.851 | 0.954 | 0.86 | 0.001 | 0.006 |
+| seurat | 0.5 | 0.844 | 0.96 | 0.852 | 0.007 | -0.002 |
+| seurat | 0.75 | 0.803 | 0.966 | 0.803 | 0.013 | -0.051 |
 
 ### Per-Cell-Type Cutoff Sensitivity (summary)
 
@@ -500,6 +616,75 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 | --- | --- |
 | L5 ET | scvi_knn, scvi_rf, seurat |
 
+### Study Variance / Between-Study Heterogeneity
+
+**family — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
+
+| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| family | Immune | 1281 | 0.626 | 0.345 | 0.706 | 0.73 | Study variance |
+| family | Vascular | 9513 | 0.88 | 0.231 | 0.987 | 0.877 | Study variance |
+
+**class — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
+
+| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| class | Immune | 1281 | 0.621 | 0.344 | 0.691 | 0.73 | Study variance |
+| class | SNCG | 4473 | 0.723 | 0.366 | 0.831 | 0.77 | Study variance |
+| class | deep layer non-IT | 16527 | 0.79 | 0.23 | 0.798 | 0.908 | Study variance |
+| class | LAMP5 | 13566 | 0.847 | 0.301 | 0.989 | 0.826 | Study variance |
+| class | Vascular | 9513 | 0.876 | 0.234 | 0.98 | 0.877 | Study variance |
+| class | SST | 13839 | 0.889 | 0.256 | 0.939 | 0.909 | Study variance |
+| class | PAX6 | 2310 | 0.892 | 0.241 | 0.933 | 0.926 | Study variance |
+| class | VIP | 15309 | 0.896 | 0.218 | 0.956 | 0.904 | Study variance |
+
+**subclass — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**
+
+| key | label | n_studies | mean_f1 | std_f1 | mean_precision | mean_recall | failure_mode |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| subclass | L5 ET | 3297 | 0.404 | 0.457 | 0.957 | 0.388 | Label escape; Study variance |
+| subclass | VLMC | 798 | 0.681 | 0.259 | 0.755 | 0.761 | Study variance |
+| subclass | Pericyte | 2373 | 0.717 | 0.353 | 0.954 | 0.727 | Study variance |
+| subclass | SNCG | 4473 | 0.723 | 0.366 | 0.831 | 0.77 | Study variance |
+| subclass | Endothelial | 6069 | 0.735 | 0.371 | 0.984 | 0.726 | Study variance |
+| subclass | SMC | 861 | 0.765 | 0.352 | 0.983 | 0.772 | Study variance |
+| subclass | T Cell | 567 | 0.786 | 0.289 | 1.0 | 0.781 | Study variance |
+| subclass | L5/6 NP | 7182 | 0.803 | 0.382 | 0.957 | 0.798 | Study variance |
+| subclass | LAMP5 | 13566 | 0.846 | 0.301 | 0.988 | 0.826 | Study variance |
+| subclass | L6b | 8484 | 0.855 | 0.298 | 0.959 | 0.862 | Study variance |
+| subclass | L6 CT | 8715 | 0.864 | 0.309 | 0.962 | 0.87 | Study variance |
+| subclass | SST | 13839 | 0.888 | 0.256 | 0.939 | 0.909 | Study variance |
+| subclass | PAX6 | 2310 | 0.892 | 0.241 | 0.933 | 0.926 | Study variance |
+| subclass | VIP | 15309 | 0.896 | 0.218 | 0.956 | 0.904 | Study variance |
+
+### Failure Modes (cell-type-level, cutoff=0)
+
+| key | label | mode | F1 | precision | recall |
+| --- | --- | --- | --- | --- | --- |
+| subclass | L5 ET | Label escape | 0.404 | 0.957 | 0.388 |
+
+### Macro F1 vs Per-Cell-Type Conflict
+
+| key | method | per_query_macro | mean_of_label_means | delta |
+| --- | --- | --- | --- | --- |
+| global | scvi_knn | 0.95 | 0.95 | 0.0 |
+| global | scvi_rf | 0.983 | 0.983 | 0.0 |
+| global | seurat | 0.983 | 0.983 | 0.0 |
+| family | scvi_knn | 0.949 | 0.91 | 0.039 |
+| family | scvi_rf | 0.967 | 0.928 | 0.039 |
+| family | seurat | 0.958 | 0.891 | 0.067 |
+| class | scvi_knn | 0.881 | 0.863 | 0.018 |
+| class | scvi_rf | 0.922 | 0.894 | 0.028 |
+| class | seurat | 0.91 | 0.869 | 0.041 |
+| subclass | scvi_knn | 0.879 | 0.825 | 0.054 |
+| subclass | scvi_rf | 0.905 | 0.845 | 0.06 |
+| subclass | seurat | 0.898 | 0.823 | 0.075 |
+_Per-query macro F1 implicitly weights labels by their query abundance; mean of per-label means weights all labels equally. Disagreement on method ordering signals that one method dominates on abundant labels while another wins on rarer ones._
+
+**Method-ordering disagreements:**
+- **family**: per-query ranks ['scvi_rf', 'seurat', 'scvi_knn'] vs per-label-mean ranks ['scvi_rf', 'scvi_knn', 'seurat'].
+- **subclass**: per-query ranks ['scvi_rf', 'seurat', 'scvi_knn'] vs per-label-mean ranks ['scvi_rf', 'scvi_knn', 'seurat'].
+
 ### F1 vs Compute Trade-off (per taxonomy level)
 
 - **global**: 23 Pareto-optimal configs span F1 0.906–0.990 and 0.06–0.10 hours. Cheapest: **scVI kNN / Dissection DFC / ss=500** (F1=0.906, 0.06 h). Best F1: **Seurat / Dissection V1 / ss=100** (F1=0.990, 0.10 h) — +0.084 F1 costs +0.03 h.
@@ -526,14 +711,5 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 | Seurat | Prediction | 500 | 0.034 | 2.629 |
 | Seurat | Query Processing | 100 | 0.024 | 0.672 |
 
-### Recommended Configurations
-
-Taxonomy ceiling is **subclass**: only one systematic failure across all methods (**L5 ET**, F1 ~0.40 — collapses into deep layer non-IT at class). Other low-F1 labels are method-specific (e.g. seurat fails Immune at 0.467 but scVI methods don't).
-
-**Cutoff = 0.** At 0.25, ΔPrecision is ≤+0.011 across all methods at every key — no meaningful precision lift. scvi_rf trades small recall for small precision; the others are essentially flat. No reason to raise cutoff.
-
-**Recommended (subclass, cutoff=0, ss=500):**
-- **Broad coverage / currently deployed:** scvi_rf / Whole cortex — raw F1 **0.904**, 0.064 h, 1.84 GB. Highest raw F1 among full-coverage references; this IS the production config and remains the right baseline.
-- **High F1 (7 missing labels: B Cell, Erythroid, Macrophage, Myeloid, Pericyte, SMC, T Cell):** seurat / SEA-AD MTG — raw F1 **0.929**, 0.058 h, 2.63 GB (cached refs; +0.075 h cold). +0.025 F1 over production at comparable wall time but ~40% higher peak memory.
 
 ---
