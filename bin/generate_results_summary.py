@@ -326,20 +326,23 @@ def section_covariates(models_dir):
 def section_study_variance(sv_path, base=None):
     """Reads the dedicated study_variance_summary.tsv produced by the
     STUDY_VARIANCE pipeline module. Single source on every branch — no
-    fallback. Returns None if the TSV is missing so dataset_section can
-    emit a "Not available" placeholder."""
+    fallback. Returns (core_md, tables_md) tuple. Core has a per-key
+    summary (count of hard labels + worst examples); tables has the full
+    per-config table. Returns (None, None) if the TSV is missing so
+    dataset_section can emit a "Not available" placeholder."""
     df = load_optional(sv_path)
     if df is None:
-        return None
+        return None, None
 
     df_cut = df[df["cutoff"] == 0.0].copy()
     if df_cut.empty:
-        return ""
+        return "", ""
 
     keys_present = [k for k in KEY_ORDER if k in df_cut["key"].values]
     has_prec_rec = "mean_precision" in df_cut.columns and "mean_recall" in df_cut.columns
 
-    lines = []
+    core_lines = []
+    table_lines = []
     for key in keys_present:
         sub = df_cut[df_cut["key"] == key].copy()
 
@@ -359,10 +362,36 @@ def section_study_variance(sv_path, base=None):
                 classify_failure_mode(r["mean_precision"], r["mean_recall"], r["std_f1"])
                 for _, r in hard.iterrows()
             ]
-        lines.append(f"**{key} — hard / high-variance labels (mean F1 < 0.75 or std > 0.20):**\n")
-        lines.append(df_to_md_table(tbl) + "\n")
 
-    return "\n".join(lines)
+        # Core: aggregate to one row per label (worst-case across configs)
+        # and show top 10. Full per-config table goes to summary_tables.md.
+        per_label = (hard.groupby("label", observed=True)
+                         .agg(n_configs=("label", "size"),
+                              n_studies=("n_studies", "max"),
+                              worst_mean_f1=("mean_f1", "min"),
+                              worst_std_f1=("std_f1", "max"))
+                         .reset_index()
+                         .sort_values("worst_mean_f1"))
+        for c in ["worst_mean_f1", "worst_std_f1"]:
+            per_label[c] = per_label[c].round(3)
+        n_hard_labels = per_label.shape[0]
+        n_hard_rows = hard.shape[0]
+        core_lines.append(
+            f"**{key} — {n_hard_labels} label(s) flagged "
+            f"(mean F1 < 0.75 or std > 0.20) across {n_hard_rows} config(s); "
+            f"worst case per label, top 10:**\n"
+        )
+        core_lines.append(df_to_md_table(per_label.head(10)) + "\n")
+
+        table_lines.append(f"**{key} — full hard-label table (one row per config):**\n")
+        table_lines.append(df_to_md_table(tbl) + "\n")
+
+    core_md = "\n".join(core_lines)
+    tables_md = "\n".join(table_lines)
+    if tables_md:
+        tables_md = ("_See summary.md → Study Variance for the per-label worst-case "
+                     "summary._\n\n") + tables_md
+    return core_md, tables_md
 
 
 def section_macro_vs_label_conflict(base, models_dir):
@@ -1006,11 +1035,17 @@ def dataset_section(name, base, pipeline=None):
                               "study_variance_summary.tsv")
         if os.path.exists(legacy):
             sv_path = legacy
-    sv = section_study_variance(sv_path, base=base)
+    sv_core, sv_tables = section_study_variance(sv_path, base=base)
     SV_NOT_AVAIL = ("_Not available — `study_variance/study_variance_summary.tsv` "
                     "not present. Re-run the pipeline with the STUDY_VARIANCE module enabled._\n")
     core.append("### Study Variance / Between-Study Heterogeneity\n")
-    core.append(sv or SV_NOT_AVAIL)
+    if sv_core:
+        core.append(sv_core)
+    else:
+        core.append(SV_NOT_AVAIL)
+    if sv_tables:
+        tbls.append("## Study Variance — Full Hard-Label Tables\n")
+        tbls.append(sv_tables)
 
     fm = section_label_failure_modes(base)
     if fm:
