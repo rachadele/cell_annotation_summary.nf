@@ -28,6 +28,9 @@ def parse_args():
                    help="Path to label_results.tsv.gz")
     p.add_argument("--outdir", default="study_variance",
                    help="Output directory")
+    p.add_argument("--cutoff", type=float, default=0.0,
+                   help="Confidence cutoff to compute variance at "
+                        "(default 0.0). Pass 'all' to keep all cutoffs.")
     return p.parse_args()
 
 
@@ -38,6 +41,10 @@ def main():
     df = pd.read_csv(args.label_results, sep="\t", usecols=USECOLS,
                      na_values=["None", ""])
     df["f1_score"] = pd.to_numeric(df["f1_score"], errors="coerce")
+    df["cutoff"] = pd.to_numeric(df["cutoff"], errors="coerce")
+    df = df[df["cutoff"] == args.cutoff]
+    if df.empty:
+        raise SystemExit(f"No rows at cutoff={args.cutoff}")
     df["study"] = df["study"].astype(str).str.split().str[0]
 
     group_cols = ["label", "key", "method", "reference",
