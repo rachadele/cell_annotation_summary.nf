@@ -10,6 +10,7 @@ process STUDY_VARIANCE {
     """
     python ${projectDir}/bin/study_variance.py \\
         --label_results ${label_results_aggregated} \\
-        --outdir study_variance
+        --outdir study_variance \\
+        --cutoff ${params.study_variance_cutoff}
     """
 }
