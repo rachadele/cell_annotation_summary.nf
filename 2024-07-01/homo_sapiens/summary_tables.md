@@ -256,6 +256,1045 @@ Companion to `summary.md`. Full per-cell-type matrices, Pareto configs, referenc
 | L5 ET | seurat | 0.5 | 0.409 | 0.959 | 0.395 |
 | L5 ET | seurat | 0.75 | 0.385 | 0.958 | 0.373 |
 
+## Study Variance — Full Hard-Label Tables
+
+_See summary.md → Study Variance for the per-label worst-case summary._
+
+**family — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| family | Vascular | 15 | 0.032 | 0.048 |
+| family | Immune | 9 | 0.047 | 0.077 |
+| family | Immune | 9 | 0.05 | 0.091 |
+| family | Vascular | 15 | 0.07 | 0.09 |
+| family | Vascular | 15 | 0.191 | 0.127 |
+| family | Vascular | 15 | 0.228 | 0.199 |
+| family | Vascular | 15 | 0.248 | 0.196 |
+| family | OPC | 15 | 0.354 | 0.191 |
+| family | OPC | 15 | 0.381 | 0.166 |
+| family | Vascular | 15 | 0.431 | 0.217 |
+| family | Microglia | 16 | 0.447 | 0.111 |
+| family | OPC | 15 | 0.47 | 0.261 |
+| family | OPC | 15 | 0.51 | 0.21 |
+| family | Immune | 9 | 0.535 | 0.411 |
+| family | Vascular | 15 | 0.54 | 0.276 |
+| family | OPC | 15 | 0.569 | 0.205 |
+| family | OPC | 15 | 0.59 | 0.177 |
+| family | Astrocyte | 16 | 0.612 | 0.217 |
+| family | Microglia | 16 | 0.612 | 0.228 |
+| family | Microglia | 16 | 0.619 | 0.23 |
+| family | Vascular | 15 | 0.626 | 0.242 |
+| family | Microglia | 16 | 0.631 | 0.175 |
+| family | Microglia | 16 | 0.635 | 0.252 |
+| family | Oligodendrocyte | 16 | 0.649 | 0.201 |
+| family | Immune | 9 | 0.656 | 0.203 |
+| family | Immune | 9 | 0.658 | 0.252 |
+| family | Immune | 9 | 0.664 | 0.181 |
+| family | Microglia | 16 | 0.666 | 0.165 |
+| family | Immune | 9 | 0.67 | 0.216 |
+| family | Immune | 9 | 0.672 | 0.234 |
+| family | Immune | 9 | 0.673 | 0.224 |
+| family | Microglia | 16 | 0.684 | 0.167 |
+| family | Immune | 9 | 0.685 | 0.216 |
+| family | Vascular | 15 | 0.692 | 0.238 |
+| family | Immune | 9 | 0.694 | 0.207 |
+| family | Microglia | 16 | 0.703 | 0.247 |
+| family | Microglia | 16 | 0.703 | 0.214 |
+| family | Microglia | 16 | 0.704 | 0.182 |
+| family | Immune | 9 | 0.705 | 0.244 |
+| family | Vascular | 15 | 0.706 | 0.235 |
+| family | Microglia | 16 | 0.709 | 0.189 |
+| family | Immune | 9 | 0.712 | 0.272 |
+| family | Immune | 9 | 0.716 | 0.263 |
+| family | Microglia | 16 | 0.716 | 0.183 |
+| family | Immune | 9 | 0.72 | 0.231 |
+| family | Immune | 9 | 0.725 | 0.233 |
+| family | Vascular | 15 | 0.737 | 0.234 |
+| family | Immune | 9 | 0.76 | 0.235 |
+| family | Immune | 9 | 0.765 | 0.202 |
+| family | Vascular | 15 | 0.774 | 0.239 |
+| family | Vascular | 15 | 0.778 | 0.235 |
+| family | OPC | 15 | 0.805 | 0.258 |
+| family | Vascular | 15 | 0.811 | 0.247 |
+| family | Vascular | 15 | 0.815 | 0.255 |
+| family | Vascular | 15 | 0.818 | 0.246 |
+| family | Microglia | 16 | 0.83 | 0.22 |
+| family | Vascular | 15 | 0.846 | 0.246 |
+| family | Vascular | 15 | 0.851 | 0.249 |
+| family | OPC | 15 | 0.859 | 0.245 |
+| family | Vascular | 15 | 0.861 | 0.24 |
+| family | Vascular | 15 | 0.863 | 0.257 |
+| family | Vascular | 15 | 0.864 | 0.244 |
+| family | Vascular | 15 | 0.867 | 0.246 |
+| family | Vascular | 15 | 0.867 | 0.24 |
+| family | Vascular | 15 | 0.869 | 0.227 |
+| family | Vascular | 15 | 0.878 | 0.248 |
+| family | Vascular | 15 | 0.88 | 0.25 |
+| family | Vascular | 15 | 0.888 | 0.242 |
+| family | Vascular | 15 | 0.89 | 0.243 |
+| family | Vascular | 15 | 0.892 | 0.241 |
+| family | Vascular | 15 | 0.893 | 0.243 |
+| family | Vascular | 15 | 0.893 | 0.244 |
+| family | Vascular | 15 | 0.895 | 0.24 |
+| family | Vascular | 15 | 0.895 | 0.24 |
+| family | Vascular | 15 | 0.897 | 0.24 |
+| family | Vascular | 15 | 0.898 | 0.247 |
+| family | Vascular | 15 | 0.898 | 0.248 |
+| family | Vascular | 15 | 0.899 | 0.241 |
+| family | Vascular | 15 | 0.899 | 0.234 |
+| family | Vascular | 15 | 0.9 | 0.245 |
+| family | Vascular | 15 | 0.9 | 0.235 |
+| family | Vascular | 15 | 0.901 | 0.241 |
+| family | Vascular | 15 | 0.901 | 0.238 |
+| family | Vascular | 15 | 0.901 | 0.232 |
+| family | Vascular | 15 | 0.901 | 0.246 |
+| family | Vascular | 15 | 0.902 | 0.248 |
+| family | Vascular | 15 | 0.902 | 0.241 |
+| family | Vascular | 15 | 0.904 | 0.237 |
+| family | Vascular | 15 | 0.905 | 0.243 |
+| family | Vascular | 15 | 0.905 | 0.239 |
+| family | Vascular | 15 | 0.905 | 0.247 |
+| family | Vascular | 15 | 0.906 | 0.242 |
+| family | Vascular | 15 | 0.906 | 0.242 |
+| family | Vascular | 15 | 0.906 | 0.242 |
+| family | Vascular | 15 | 0.906 | 0.233 |
+| family | Vascular | 15 | 0.907 | 0.245 |
+| family | Vascular | 15 | 0.907 | 0.242 |
+| family | Vascular | 15 | 0.907 | 0.245 |
+| family | Vascular | 15 | 0.907 | 0.243 |
+| family | Vascular | 15 | 0.907 | 0.242 |
+| family | Vascular | 15 | 0.907 | 0.226 |
+| family | Vascular | 15 | 0.907 | 0.243 |
+| family | Vascular | 15 | 0.908 | 0.242 |
+| family | Vascular | 15 | 0.908 | 0.244 |
+| family | Vascular | 15 | 0.908 | 0.243 |
+| family | Vascular | 15 | 0.908 | 0.244 |
+| family | Vascular | 15 | 0.908 | 0.236 |
+| family | Vascular | 15 | 0.909 | 0.243 |
+| family | Vascular | 15 | 0.909 | 0.243 |
+| family | Vascular | 15 | 0.909 | 0.247 |
+| family | Vascular | 15 | 0.91 | 0.241 |
+| family | Vascular | 15 | 0.91 | 0.243 |
+| family | Vascular | 15 | 0.91 | 0.245 |
+| family | Vascular | 15 | 0.91 | 0.243 |
+| family | Vascular | 15 | 0.91 | 0.238 |
+| family | Vascular | 15 | 0.91 | 0.243 |
+| family | Vascular | 15 | 0.91 | 0.237 |
+| family | Vascular | 15 | 0.911 | 0.248 |
+| family | Vascular | 15 | 0.912 | 0.246 |
+| family | Vascular | 15 | 0.913 | 0.249 |
+| family | Vascular | 15 | 0.913 | 0.221 |
+| family | Vascular | 15 | 0.914 | 0.225 |
+| family | Vascular | 15 | 0.914 | 0.249 |
+| family | Vascular | 15 | 0.914 | 0.248 |
+| family | Vascular | 15 | 0.914 | 0.227 |
+| family | Vascular | 15 | 0.915 | 0.25 |
+| family | Vascular | 15 | 0.915 | 0.249 |
+| family | Vascular | 15 | 0.915 | 0.25 |
+| family | Vascular | 15 | 0.915 | 0.25 |
+| family | Vascular | 15 | 0.916 | 0.25 |
+| family | Vascular | 15 | 0.916 | 0.247 |
+| family | Vascular | 15 | 0.916 | 0.221 |
+| family | Vascular | 15 | 0.917 | 0.24 |
+| family | Vascular | 15 | 0.917 | 0.247 |
+| family | Vascular | 15 | 0.918 | 0.245 |
+| family | Vascular | 15 | 0.918 | 0.249 |
+| family | Vascular | 15 | 0.919 | 0.247 |
+| family | Vascular | 15 | 0.921 | 0.242 |
+| family | Vascular | 15 | 0.923 | 0.224 |
+| family | Vascular | 15 | 0.924 | 0.22 |
+
+**class — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| class | PAX6 | 8 | 0.0 | 0.0 |
+| class | SNCG | 9 | 0.0 | 0.0 |
+| class | Chandelier | 10 | 0.028 | 0.055 |
+| class | Vascular | 15 | 0.032 | 0.048 |
+| class | Immune | 9 | 0.042 | 0.067 |
+| class | Immune | 9 | 0.05 | 0.091 |
+| class | Vascular | 15 | 0.07 | 0.09 |
+| class | Vascular | 15 | 0.191 | 0.127 |
+| class | Vascular | 15 | 0.228 | 0.199 |
+| class | Vascular | 15 | 0.248 | 0.196 |
+| class | OPC | 15 | 0.354 | 0.191 |
+| class | deep layer non-IT | 13 | 0.359 | 0.101 |
+| class | deep layer non-IT | 13 | 0.367 | 0.089 |
+| class | L2/3-6 IT | 13 | 0.368 | 0.124 |
+| class | deep layer non-IT | 13 | 0.38 | 0.162 |
+| class | OPC | 15 | 0.381 | 0.166 |
+| class | deep layer non-IT | 13 | 0.383 | 0.112 |
+| class | deep layer non-IT | 13 | 0.41 | 0.1 |
+| class | VIP | 12 | 0.422 | 0.104 |
+| class | Vascular | 15 | 0.431 | 0.217 |
+| class | Microglia | 16 | 0.441 | 0.117 |
+| class | deep layer non-IT | 13 | 0.443 | 0.09 |
+| class | OPC | 15 | 0.47 | 0.261 |
+| class | deep layer non-IT | 13 | 0.484 | 0.117 |
+| class | L2/3-6 IT | 13 | 0.488 | 0.118 |
+| class | deep layer non-IT | 13 | 0.506 | 0.097 |
+| class | OPC | 15 | 0.51 | 0.21 |
+| class | Immune | 9 | 0.535 | 0.411 |
+| class | deep layer non-IT | 13 | 0.537 | 0.101 |
+| class | Vascular | 15 | 0.54 | 0.276 |
+| class | deep layer non-IT | 13 | 0.55 | 0.089 |
+| class | deep layer non-IT | 13 | 0.553 | 0.105 |
+| class | deep layer non-IT | 13 | 0.558 | 0.108 |
+| class | OPC | 15 | 0.569 | 0.205 |
+| class | deep layer non-IT | 13 | 0.578 | 0.086 |
+| class | OPC | 15 | 0.59 | 0.177 |
+| class | deep layer non-IT | 13 | 0.593 | 0.132 |
+| class | deep layer non-IT | 13 | 0.601 | 0.117 |
+| class | deep layer non-IT | 13 | 0.604 | 0.115 |
+| class | deep layer non-IT | 13 | 0.604 | 0.112 |
+| class | deep layer non-IT | 13 | 0.61 | 0.081 |
+| class | deep layer non-IT | 13 | 0.611 | 0.122 |
+| class | Astrocyte | 16 | 0.612 | 0.217 |
+| class | Microglia | 16 | 0.612 | 0.228 |
+| class | Microglia | 16 | 0.618 | 0.229 |
+| class | Immune | 9 | 0.621 | 0.218 |
+| class | Vascular | 15 | 0.626 | 0.242 |
+| class | L2/3-6 IT | 13 | 0.63 | 0.084 |
+| class | L2/3-6 IT | 13 | 0.631 | 0.054 |
+| class | Microglia | 16 | 0.631 | 0.175 |
+| class | deep layer non-IT | 13 | 0.632 | 0.089 |
+| class | Microglia | 16 | 0.635 | 0.252 |
+| class | Immune | 9 | 0.635 | 0.19 |
+| class | deep layer non-IT | 13 | 0.637 | 0.091 |
+| class | Oligodendrocyte | 16 | 0.649 | 0.201 |
+| class | SNCG | 9 | 0.651 | 0.223 |
+| class | Immune | 9 | 0.653 | 0.207 |
+| class | Immune | 9 | 0.664 | 0.181 |
+| class | Microglia | 16 | 0.665 | 0.165 |
+| class | deep layer non-IT | 13 | 0.665 | 0.132 |
+| class | L2/3-6 IT | 13 | 0.667 | 0.101 |
+| class | Immune | 9 | 0.668 | 0.228 |
+| class | Immune | 9 | 0.668 | 0.217 |
+| class | Immune | 9 | 0.672 | 0.234 |
+| class | deep layer non-IT | 13 | 0.675 | 0.149 |
+| class | Immune | 9 | 0.676 | 0.225 |
+| class | deep layer non-IT | 13 | 0.679 | 0.178 |
+| class | Microglia | 16 | 0.684 | 0.167 |
+| class | deep layer non-IT | 13 | 0.688 | 0.108 |
+| class | Vascular | 15 | 0.692 | 0.238 |
+| class | deep layer non-IT | 13 | 0.694 | 0.143 |
+| class | PAX6 | 8 | 0.698 | 0.134 |
+| class | L2/3-6 IT | 13 | 0.702 | 0.049 |
+| class | Microglia | 16 | 0.703 | 0.247 |
+| class | Microglia | 16 | 0.703 | 0.214 |
+| class | Microglia | 16 | 0.704 | 0.182 |
+| class | SST | 13 | 0.705 | 0.121 |
+| class | Immune | 9 | 0.705 | 0.244 |
+| class | Vascular | 15 | 0.706 | 0.235 |
+| class | Microglia | 16 | 0.709 | 0.189 |
+| class | Immune | 9 | 0.712 | 0.272 |
+| class | Immune | 9 | 0.715 | 0.237 |
+| class | Microglia | 16 | 0.716 | 0.183 |
+| class | Immune | 9 | 0.716 | 0.263 |
+| class | SNCG | 9 | 0.722 | 0.196 |
+| class | Immune | 9 | 0.722 | 0.237 |
+| class | Immune | 9 | 0.723 | 0.189 |
+| class | deep layer non-IT | 13 | 0.726 | 0.181 |
+| class | PVALB | 13 | 0.73 | 0.248 |
+| class | SNCG | 9 | 0.73 | 0.179 |
+| class | L2/3-6 IT | 13 | 0.731 | 0.06 |
+| class | Vascular | 15 | 0.737 | 0.234 |
+| class | deep layer non-IT | 13 | 0.737 | 0.171 |
+| class | SNCG | 9 | 0.738 | 0.21 |
+| class | SNCG | 9 | 0.739 | 0.195 |
+| class | deep layer non-IT | 13 | 0.739 | 0.21 |
+| class | PVALB | 13 | 0.741 | 0.247 |
+| class | SNCG | 9 | 0.741 | 0.199 |
+| class | SNCG | 9 | 0.744 | 0.208 |
+| class | L2/3-6 IT | 13 | 0.745 | 0.04 |
+| class | deep layer non-IT | 13 | 0.746 | 0.222 |
+| class | L2/3-6 IT | 13 | 0.746 | 0.082 |
+| class | deep layer non-IT | 13 | 0.749 | 0.154 |
+| class | deep layer non-IT | 13 | 0.749 | 0.256 |
+| class | L2/3-6 IT | 13 | 0.75 | 0.063 |
+| class | SNCG | 9 | 0.75 | 0.204 |
+| class | PVALB | 13 | 0.755 | 0.244 |
+| class | Immune | 9 | 0.757 | 0.242 |
+| class | deep layer non-IT | 13 | 0.759 | 0.27 |
+| class | SNCG | 9 | 0.76 | 0.2 |
+| class | deep layer non-IT | 13 | 0.768 | 0.216 |
+| class | deep layer non-IT | 13 | 0.77 | 0.246 |
+| class | deep layer non-IT | 13 | 0.77 | 0.256 |
+| class | deep layer non-IT | 13 | 0.77 | 0.218 |
+| class | Vascular | 15 | 0.772 | 0.249 |
+| class | deep layer non-IT | 13 | 0.773 | 0.237 |
+| class | Vascular | 15 | 0.774 | 0.239 |
+| class | PVALB | 13 | 0.777 | 0.25 |
+| class | Vascular | 15 | 0.778 | 0.235 |
+| class | deep layer non-IT | 13 | 0.778 | 0.203 |
+| class | PVALB | 13 | 0.779 | 0.262 |
+| class | deep layer non-IT | 13 | 0.779 | 0.233 |
+| class | PVALB | 13 | 0.78 | 0.265 |
+| class | deep layer non-IT | 13 | 0.781 | 0.24 |
+| class | PVALB | 13 | 0.783 | 0.256 |
+| class | deep layer non-IT | 13 | 0.784 | 0.23 |
+| class | deep layer non-IT | 13 | 0.786 | 0.238 |
+| class | deep layer non-IT | 13 | 0.786 | 0.24 |
+| class | deep layer non-IT | 13 | 0.788 | 0.239 |
+| class | PVALB | 13 | 0.788 | 0.261 |
+| class | PVALB | 13 | 0.789 | 0.246 |
+| class | PVALB | 13 | 0.791 | 0.266 |
+| class | PVALB | 13 | 0.792 | 0.258 |
+| class | deep layer non-IT | 13 | 0.795 | 0.226 |
+| class | PVALB | 13 | 0.796 | 0.253 |
+| class | deep layer non-IT | 13 | 0.797 | 0.229 |
+| class | deep layer non-IT | 13 | 0.799 | 0.222 |
+| class | PVALB | 13 | 0.8 | 0.261 |
+| class | deep layer non-IT | 13 | 0.8 | 0.222 |
+| class | PVALB | 13 | 0.8 | 0.255 |
+| class | PVALB | 13 | 0.801 | 0.26 |
+| class | PVALB | 13 | 0.802 | 0.259 |
+| class | PVALB | 13 | 0.802 | 0.263 |
+| class | PVALB | 13 | 0.802 | 0.262 |
+| class | PVALB | 13 | 0.803 | 0.252 |
+| class | deep layer non-IT | 13 | 0.803 | 0.221 |
+| class | PVALB | 13 | 0.803 | 0.26 |
+| class | OPC | 15 | 0.805 | 0.258 |
+| class | deep layer non-IT | 13 | 0.806 | 0.235 |
+| class | deep layer non-IT | 13 | 0.806 | 0.23 |
+| class | deep layer non-IT | 13 | 0.807 | 0.23 |
+| class | PVALB | 13 | 0.807 | 0.257 |
+| class | PVALB | 13 | 0.808 | 0.257 |
+| class | PVALB | 13 | 0.808 | 0.263 |
+| class | deep layer non-IT | 13 | 0.808 | 0.231 |
+| class | deep layer non-IT | 13 | 0.808 | 0.21 |
+| class | PVALB | 13 | 0.808 | 0.264 |
+| class | PVALB | 13 | 0.809 | 0.263 |
+| class | PVALB | 13 | 0.809 | 0.262 |
+| class | PVALB | 13 | 0.81 | 0.263 |
+| class | PVALB | 13 | 0.81 | 0.267 |
+| class | PAX6 | 8 | 0.81 | 0.216 |
+| class | Vascular | 15 | 0.811 | 0.247 |
+| class | deep layer non-IT | 13 | 0.811 | 0.223 |
+| class | PVALB | 13 | 0.812 | 0.258 |
+| class | deep layer non-IT | 13 | 0.812 | 0.22 |
+| class | deep layer non-IT | 13 | 0.814 | 0.203 |
+| class | deep layer non-IT | 13 | 0.814 | 0.222 |
+| class | Vascular | 15 | 0.814 | 0.255 |
+| class | PVALB | 13 | 0.816 | 0.265 |
+| class | PVALB | 13 | 0.816 | 0.263 |
+| class | deep layer non-IT | 13 | 0.817 | 0.204 |
+| class | Vascular | 15 | 0.818 | 0.246 |
+| class | PVALB | 13 | 0.819 | 0.265 |
+| class | PAX6 | 8 | 0.82 | 0.218 |
+| class | PVALB | 13 | 0.82 | 0.262 |
+| class | PVALB | 13 | 0.821 | 0.267 |
+| class | PVALB | 13 | 0.822 | 0.263 |
+| class | PVALB | 13 | 0.823 | 0.267 |
+| class | PVALB | 13 | 0.823 | 0.256 |
+| class | PVALB | 13 | 0.824 | 0.265 |
+| class | PVALB | 13 | 0.824 | 0.261 |
+| class | PVALB | 13 | 0.825 | 0.262 |
+| class | deep layer non-IT | 13 | 0.827 | 0.21 |
+| class | Microglia | 16 | 0.829 | 0.22 |
+| class | deep layer non-IT | 13 | 0.829 | 0.208 |
+| class | PVALB | 13 | 0.829 | 0.264 |
+| class | PVALB | 13 | 0.829 | 0.262 |
+| class | PVALB | 13 | 0.829 | 0.266 |
+| class | PVALB | 13 | 0.83 | 0.265 |
+| class | PVALB | 13 | 0.83 | 0.262 |
+| class | PVALB | 13 | 0.831 | 0.263 |
+| class | deep layer non-IT | 13 | 0.832 | 0.202 |
+| class | PVALB | 13 | 0.833 | 0.262 |
+| class | PVALB | 13 | 0.834 | 0.263 |
+| class | PVALB | 13 | 0.835 | 0.264 |
+| class | deep layer non-IT | 13 | 0.836 | 0.208 |
+| class | PVALB | 13 | 0.836 | 0.264 |
+| class | PVALB | 13 | 0.837 | 0.265 |
+| class | Vascular | 15 | 0.838 | 0.237 |
+| class | Vascular | 15 | 0.839 | 0.223 |
+| class | PVALB | 13 | 0.839 | 0.266 |
+| class | Vascular | 15 | 0.846 | 0.246 |
+| class | PVALB | 13 | 0.849 | 0.202 |
+| class | Vascular | 15 | 0.849 | 0.248 |
+| class | Vascular | 15 | 0.849 | 0.229 |
+| class | PVALB | 13 | 0.853 | 0.202 |
+| class | Vascular | 15 | 0.854 | 0.254 |
+| class | OPC | 15 | 0.859 | 0.245 |
+| class | Vascular | 15 | 0.86 | 0.235 |
+| class | Vascular | 15 | 0.861 | 0.24 |
+| class | Vascular | 15 | 0.862 | 0.256 |
+| class | Vascular | 15 | 0.864 | 0.244 |
+| class | Vascular | 15 | 0.867 | 0.246 |
+| class | Vascular | 15 | 0.867 | 0.24 |
+| class | Vascular | 15 | 0.868 | 0.232 |
+| class | Vascular | 15 | 0.869 | 0.235 |
+| class | Vascular | 15 | 0.871 | 0.247 |
+| class | Vascular | 15 | 0.877 | 0.248 |
+| class | Vascular | 15 | 0.88 | 0.235 |
+| class | Vascular | 15 | 0.887 | 0.243 |
+| class | Vascular | 15 | 0.888 | 0.242 |
+| class | Vascular | 15 | 0.888 | 0.239 |
+| class | Vascular | 15 | 0.892 | 0.241 |
+| class | Vascular | 15 | 0.893 | 0.243 |
+| class | Vascular | 15 | 0.893 | 0.244 |
+| class | Vascular | 15 | 0.895 | 0.24 |
+| class | Vascular | 15 | 0.895 | 0.24 |
+| class | Vascular | 15 | 0.896 | 0.24 |
+| class | Vascular | 15 | 0.898 | 0.233 |
+| class | Vascular | 15 | 0.898 | 0.244 |
+| class | Vascular | 15 | 0.898 | 0.247 |
+| class | Vascular | 15 | 0.898 | 0.241 |
+| class | Vascular | 15 | 0.899 | 0.246 |
+| class | Vascular | 15 | 0.901 | 0.238 |
+| class | Vascular | 15 | 0.901 | 0.232 |
+| class | Vascular | 15 | 0.901 | 0.241 |
+| class | Vascular | 15 | 0.901 | 0.241 |
+| class | Vascular | 15 | 0.902 | 0.241 |
+| class | Vascular | 15 | 0.902 | 0.248 |
+| class | Vascular | 15 | 0.902 | 0.241 |
+| class | Vascular | 15 | 0.903 | 0.242 |
+| class | Vascular | 15 | 0.904 | 0.237 |
+| class | Vascular | 15 | 0.904 | 0.243 |
+| class | Vascular | 15 | 0.904 | 0.247 |
+| class | Vascular | 15 | 0.905 | 0.233 |
+| class | Vascular | 15 | 0.906 | 0.242 |
+| class | Vascular | 15 | 0.906 | 0.243 |
+| class | Vascular | 15 | 0.906 | 0.242 |
+| class | Vascular | 15 | 0.906 | 0.242 |
+| class | Vascular | 15 | 0.906 | 0.244 |
+| class | Vascular | 15 | 0.906 | 0.245 |
+| class | Vascular | 15 | 0.907 | 0.243 |
+| class | Vascular | 15 | 0.907 | 0.245 |
+| class | Vascular | 15 | 0.907 | 0.243 |
+| class | Vascular | 15 | 0.908 | 0.242 |
+| class | Vascular | 15 | 0.908 | 0.236 |
+| class | Vascular | 15 | 0.909 | 0.243 |
+| class | Vascular | 15 | 0.909 | 0.243 |
+| class | Vascular | 15 | 0.909 | 0.222 |
+| class | Vascular | 15 | 0.909 | 0.243 |
+| class | Vascular | 15 | 0.909 | 0.247 |
+| class | Vascular | 15 | 0.91 | 0.243 |
+| class | Vascular | 15 | 0.91 | 0.245 |
+| class | Vascular | 15 | 0.91 | 0.238 |
+| class | Vascular | 15 | 0.91 | 0.243 |
+| class | Vascular | 15 | 0.91 | 0.237 |
+| class | Vascular | 15 | 0.911 | 0.248 |
+| class | Vascular | 15 | 0.912 | 0.246 |
+| class | Vascular | 15 | 0.913 | 0.249 |
+| class | Vascular | 15 | 0.914 | 0.249 |
+| class | Vascular | 15 | 0.914 | 0.248 |
+| class | Vascular | 15 | 0.915 | 0.248 |
+| class | Vascular | 15 | 0.915 | 0.25 |
+| class | Vascular | 15 | 0.915 | 0.25 |
+| class | Vascular | 15 | 0.915 | 0.25 |
+| class | Vascular | 15 | 0.916 | 0.223 |
+| class | Vascular | 15 | 0.916 | 0.25 |
+| class | Vascular | 15 | 0.916 | 0.247 |
+| class | Vascular | 15 | 0.917 | 0.24 |
+| class | Vascular | 15 | 0.917 | 0.247 |
+| class | Vascular | 15 | 0.917 | 0.245 |
+| class | Vascular | 15 | 0.918 | 0.249 |
+| class | Vascular | 15 | 0.919 | 0.247 |
+| class | Vascular | 15 | 0.921 | 0.242 |
+
+**subclass — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| subclass | L5 ET | 11 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | T Cell | 2 | 0.0 | 0.0 |
+| subclass | PAX6 | 8 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | Endothelial | 14 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | SNCG | 9 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | VLMC | 6 | 0.0 | 0.0 |
+| subclass | SMC | 7 | 0.006 | 0.016 |
+| subclass | Endothelial | 14 | 0.017 | 0.03 |
+| subclass | VLMC | 6 | 0.019 | 0.045 |
+| subclass | VLMC | 6 | 0.019 | 0.045 |
+| subclass | VLMC | 6 | 0.019 | 0.045 |
+| subclass | T Cell | 2 | 0.022 | 0.031 |
+| subclass | Chandelier | 10 | 0.028 | 0.055 |
+| subclass | VLMC | 6 | 0.031 | 0.054 |
+| subclass | VLMC | 6 | 0.082 | 0.131 |
+| subclass | Pericyte | 9 | 0.11 | 0.111 |
+| subclass | VLMC | 6 | 0.129 | 0.125 |
+| subclass | L5/6 NP | 12 | 0.148 | 0.139 |
+| subclass | VLMC | 6 | 0.156 | 0.152 |
+| subclass | VLMC | 6 | 0.167 | 0.408 |
+| subclass | Pericyte | 9 | 0.184 | 0.151 |
+| subclass | Endothelial | 14 | 0.187 | 0.282 |
+| subclass | Endothelial | 14 | 0.211 | 0.283 |
+| subclass | Endothelial | 14 | 0.249 | 0.184 |
+| subclass | Pericyte | 9 | 0.272 | 0.224 |
+| subclass | OPC | 15 | 0.354 | 0.191 |
+| subclass | L2/3-6 IT | 13 | 0.368 | 0.124 |
+| subclass | OPC | 15 | 0.381 | 0.166 |
+| subclass | Pericyte | 9 | 0.414 | 0.224 |
+| subclass | VIP | 12 | 0.422 | 0.104 |
+| subclass | Microglia | 16 | 0.441 | 0.117 |
+| subclass | L5 ET | 11 | 0.443 | 0.442 |
+| subclass | Endothelial | 14 | 0.446 | 0.331 |
+| subclass | L5 ET | 11 | 0.448 | 0.434 |
+| subclass | Pericyte | 9 | 0.448 | 0.332 |
+| subclass | Endothelial | 14 | 0.451 | 0.305 |
+| subclass | L5 ET | 11 | 0.458 | 0.445 |
+| subclass | L5 ET | 11 | 0.463 | 0.455 |
+| subclass | L5 ET | 11 | 0.464 | 0.452 |
+| subclass | L5 ET | 11 | 0.469 | 0.458 |
+| subclass | L5 ET | 11 | 0.47 | 0.456 |
+| subclass | L5 ET | 11 | 0.47 | 0.456 |
+| subclass | L5 ET | 11 | 0.47 | 0.458 |
+| subclass | OPC | 15 | 0.47 | 0.261 |
+| subclass | Endothelial | 14 | 0.473 | 0.346 |
+| subclass | L5 ET | 11 | 0.473 | 0.461 |
+| subclass | L5 ET | 11 | 0.473 | 0.461 |
+| subclass | L5 ET | 11 | 0.473 | 0.461 |
+| subclass | L5 ET | 11 | 0.473 | 0.462 |
+| subclass | L5 ET | 11 | 0.474 | 0.454 |
+| subclass | L5 ET | 11 | 0.476 | 0.458 |
+| subclass | L5 ET | 11 | 0.477 | 0.466 |
+| subclass | L5 ET | 11 | 0.477 | 0.464 |
+| subclass | L5 ET | 11 | 0.477 | 0.464 |
+| subclass | L5 ET | 11 | 0.477 | 0.45 |
+| subclass | L5 ET | 11 | 0.478 | 0.463 |
+| subclass | L5 ET | 11 | 0.478 | 0.462 |
+| subclass | L5 ET | 11 | 0.479 | 0.461 |
+| subclass | L5 ET | 11 | 0.479 | 0.463 |
+| subclass | L5 ET | 11 | 0.479 | 0.442 |
+| subclass | L5 ET | 11 | 0.48 | 0.454 |
+| subclass | L5 ET | 11 | 0.48 | 0.452 |
+| subclass | Endothelial | 14 | 0.481 | 0.301 |
+| subclass | L5 ET | 11 | 0.481 | 0.46 |
+| subclass | L5 ET | 11 | 0.481 | 0.466 |
+| subclass | L5 ET | 11 | 0.481 | 0.466 |
+| subclass | L5 ET | 11 | 0.482 | 0.465 |
+| subclass | L5 ET | 11 | 0.482 | 0.465 |
+| subclass | L5 ET | 11 | 0.483 | 0.462 |
+| subclass | L5 ET | 11 | 0.483 | 0.464 |
+| subclass | L5 ET | 11 | 0.484 | 0.463 |
+| subclass | L5 ET | 11 | 0.484 | 0.457 |
+| subclass | L5 ET | 11 | 0.484 | 0.448 |
+| subclass | L5 ET | 11 | 0.487 | 0.474 |
+| subclass | L2/3-6 IT | 13 | 0.487 | 0.118 |
+| subclass | L5 ET | 11 | 0.489 | 0.458 |
+| subclass | L5 ET | 11 | 0.491 | 0.47 |
+| subclass | L5 ET | 11 | 0.491 | 0.45 |
+| subclass | L5 ET | 11 | 0.493 | 0.481 |
+| subclass | L5 ET | 11 | 0.495 | 0.473 |
+| subclass | L5 ET | 11 | 0.498 | 0.475 |
+| subclass | L5 ET | 11 | 0.499 | 0.449 |
+| subclass | L5 ET | 11 | 0.5 | 0.449 |
+| subclass | L5 ET | 11 | 0.5 | 0.473 |
+| subclass | VLMC | 6 | 0.502 | 0.282 |
+| subclass | L5 ET | 11 | 0.503 | 0.47 |
+| subclass | L5 ET | 11 | 0.505 | 0.468 |
+| subclass | L5 ET | 11 | 0.505 | 0.468 |
+| subclass | L5 ET | 11 | 0.508 | 0.465 |
+| subclass | L5 ET | 11 | 0.509 | 0.464 |
+| subclass | OPC | 15 | 0.51 | 0.21 |
+| subclass | L5 ET | 11 | 0.51 | 0.438 |
+| subclass | Pericyte | 9 | 0.511 | 0.278 |
+| subclass | L5 ET | 11 | 0.512 | 0.462 |
+| subclass | L5 ET | 11 | 0.512 | 0.441 |
+| subclass | L5 ET | 11 | 0.513 | 0.464 |
+| subclass | L5 ET | 11 | 0.515 | 0.443 |
+| subclass | L5 ET | 11 | 0.516 | 0.458 |
+| subclass | L5 ET | 11 | 0.516 | 0.458 |
+| subclass | L5 ET | 11 | 0.517 | 0.459 |
+| subclass | L5 ET | 11 | 0.518 | 0.447 |
+| subclass | L5 ET | 11 | 0.518 | 0.454 |
+| subclass | L5 ET | 11 | 0.519 | 0.456 |
+| subclass | L5 ET | 11 | 0.519 | 0.455 |
+| subclass | L5 ET | 11 | 0.52 | 0.464 |
+| subclass | L5 ET | 11 | 0.521 | 0.455 |
+| subclass | L5 ET | 11 | 0.522 | 0.449 |
+| subclass | L5 ET | 11 | 0.523 | 0.448 |
+| subclass | VLMC | 6 | 0.523 | 0.269 |
+| subclass | L5 ET | 11 | 0.525 | 0.467 |
+| subclass | L5 ET | 11 | 0.526 | 0.456 |
+| subclass | L5 ET | 11 | 0.527 | 0.448 |
+| subclass | L5 ET | 11 | 0.53 | 0.445 |
+| subclass | L5 ET | 11 | 0.531 | 0.45 |
+| subclass | L5 ET | 11 | 0.536 | 0.45 |
+| subclass | L5 ET | 11 | 0.537 | 0.445 |
+| subclass | L5 ET | 11 | 0.54 | 0.447 |
+| subclass | SMC | 7 | 0.541 | 0.334 |
+| subclass | L5 ET | 11 | 0.549 | 0.443 |
+| subclass | L5 ET | 11 | 0.549 | 0.444 |
+| subclass | L5 ET | 11 | 0.556 | 0.448 |
+| subclass | L5 ET | 11 | 0.559 | 0.43 |
+| subclass | L5 ET | 11 | 0.559 | 0.441 |
+| subclass | Endothelial | 14 | 0.563 | 0.367 |
+| subclass | Endothelial | 14 | 0.563 | 0.351 |
+| subclass | Endothelial | 14 | 0.563 | 0.336 |
+| subclass | SMC | 7 | 0.565 | 0.329 |
+| subclass | OPC | 15 | 0.569 | 0.205 |
+| subclass | L5 ET | 11 | 0.572 | 0.406 |
+| subclass | VLMC | 6 | 0.572 | 0.24 |
+| subclass | L5 ET | 11 | 0.575 | 0.457 |
+| subclass | L6b | 11 | 0.585 | 0.167 |
+| subclass | SMC | 7 | 0.586 | 0.434 |
+| subclass | VLMC | 6 | 0.586 | 0.323 |
+| subclass | Endothelial | 14 | 0.589 | 0.371 |
+| subclass | L5 ET | 11 | 0.589 | 0.46 |
+| subclass | OPC | 15 | 0.59 | 0.177 |
+| subclass | L6b | 11 | 0.59 | 0.105 |
+| subclass | L5 ET | 11 | 0.593 | 0.455 |
+| subclass | L5 ET | 11 | 0.595 | 0.451 |
+| subclass | VLMC | 6 | 0.597 | 0.377 |
+| subclass | L5 ET | 11 | 0.598 | 0.399 |
+| subclass | L5 ET | 11 | 0.601 | 0.407 |
+| subclass | L5 ET | 11 | 0.603 | 0.439 |
+| subclass | L5 ET | 11 | 0.604 | 0.398 |
+| subclass | SMC | 7 | 0.604 | 0.369 |
+| subclass | Astrocyte | 16 | 0.612 | 0.217 |
+| subclass | Microglia | 16 | 0.612 | 0.228 |
+| subclass | VLMC | 6 | 0.615 | 0.236 |
+| subclass | Endothelial | 14 | 0.617 | 0.408 |
+| subclass | Microglia | 16 | 0.618 | 0.229 |
+| subclass | L5 ET | 11 | 0.622 | 0.435 |
+| subclass | L6 CT | 11 | 0.623 | 0.254 |
+| subclass | L5 ET | 11 | 0.626 | 0.438 |
+| subclass | L6b | 11 | 0.628 | 0.194 |
+| subclass | Endothelial | 14 | 0.628 | 0.4 |
+| subclass | L2/3-6 IT | 13 | 0.63 | 0.084 |
+| subclass | L2/3-6 IT | 13 | 0.631 | 0.054 |
+| subclass | L6 CT | 11 | 0.631 | 0.253 |
+| subclass | Endothelial | 14 | 0.631 | 0.338 |
+| subclass | Microglia | 16 | 0.631 | 0.175 |
+| subclass | L6b | 11 | 0.634 | 0.227 |
+| subclass | Microglia | 16 | 0.635 | 0.252 |
+| subclass | Endothelial | 14 | 0.635 | 0.406 |
+| subclass | L5 ET | 11 | 0.636 | 0.422 |
+| subclass | L6b | 11 | 0.636 | 0.194 |
+| subclass | Endothelial | 14 | 0.639 | 0.402 |
+| subclass | L5 ET | 11 | 0.64 | 0.427 |
+| subclass | L5 ET | 11 | 0.645 | 0.417 |
+| subclass | L6b | 11 | 0.646 | 0.203 |
+| subclass | Oligodendrocyte | 16 | 0.649 | 0.201 |
+| subclass | L6 CT | 11 | 0.649 | 0.241 |
+| subclass | SNCG | 9 | 0.651 | 0.223 |
+| subclass | L5 ET | 11 | 0.652 | 0.419 |
+| subclass | Pericyte | 9 | 0.654 | 0.228 |
+| subclass | Endothelial | 14 | 0.654 | 0.393 |
+| subclass | L6b | 11 | 0.655 | 0.235 |
+| subclass | L6b | 11 | 0.657 | 0.177 |
+| subclass | Endothelial | 14 | 0.659 | 0.338 |
+| subclass | SMC | 7 | 0.66 | 0.376 |
+| subclass | VLMC | 6 | 0.662 | 0.294 |
+| subclass | L5 ET | 11 | 0.665 | 0.39 |
+| subclass | Microglia | 16 | 0.665 | 0.165 |
+| subclass | L2/3-6 IT | 13 | 0.666 | 0.102 |
+| subclass | L6b | 11 | 0.667 | 0.225 |
+| subclass | L6 CT | 11 | 0.668 | 0.252 |
+| subclass | L6 CT | 11 | 0.671 | 0.262 |
+| subclass | Endothelial | 14 | 0.671 | 0.415 |
+| subclass | L6 CT | 11 | 0.673 | 0.254 |
+| subclass | L5 ET | 11 | 0.673 | 0.4 |
+| subclass | L6 CT | 11 | 0.673 | 0.283 |
+| subclass | L5 ET | 11 | 0.675 | 0.407 |
+| subclass | L6 CT | 11 | 0.68 | 0.263 |
+| subclass | L6b | 11 | 0.682 | 0.173 |
+| subclass | Endothelial | 14 | 0.682 | 0.371 |
+| subclass | Endothelial | 14 | 0.684 | 0.373 |
+| subclass | Microglia | 16 | 0.684 | 0.167 |
+| subclass | L6 CT | 11 | 0.686 | 0.253 |
+| subclass | Endothelial | 14 | 0.688 | 0.355 |
+| subclass | L6 CT | 11 | 0.688 | 0.261 |
+| subclass | L6 CT | 11 | 0.689 | 0.267 |
+| subclass | L6b | 11 | 0.69 | 0.204 |
+| subclass | Endothelial | 14 | 0.69 | 0.357 |
+| subclass | Endothelial | 14 | 0.692 | 0.375 |
+| subclass | L6 CT | 11 | 0.693 | 0.261 |
+| subclass | L6 CT | 11 | 0.693 | 0.271 |
+| subclass | Endothelial | 14 | 0.694 | 0.366 |
+| subclass | L6 CT | 11 | 0.694 | 0.264 |
+| subclass | Endothelial | 14 | 0.694 | 0.383 |
+| subclass | Endothelial | 14 | 0.695 | 0.366 |
+| subclass | L6b | 11 | 0.697 | 0.098 |
+| subclass | PAX6 | 8 | 0.698 | 0.134 |
+| subclass | L6 CT | 11 | 0.698 | 0.263 |
+| subclass | L6 CT | 11 | 0.699 | 0.258 |
+| subclass | L6 CT | 11 | 0.699 | 0.267 |
+| subclass | L2/3-6 IT | 13 | 0.702 | 0.049 |
+| subclass | Endothelial | 14 | 0.703 | 0.359 |
+| subclass | Microglia | 16 | 0.703 | 0.247 |
+| subclass | Pericyte | 9 | 0.703 | 0.232 |
+| subclass | Microglia | 16 | 0.703 | 0.214 |
+| subclass | Microglia | 16 | 0.704 | 0.182 |
+| subclass | SST | 13 | 0.705 | 0.122 |
+| subclass | L6 CT | 11 | 0.706 | 0.264 |
+| subclass | Microglia | 16 | 0.709 | 0.189 |
+| subclass | L6 CT | 11 | 0.71 | 0.264 |
+| subclass | SMC | 7 | 0.71 | 0.247 |
+| subclass | Endothelial | 14 | 0.712 | 0.371 |
+| subclass | L6 CT | 11 | 0.713 | 0.258 |
+| subclass | Endothelial | 14 | 0.714 | 0.351 |
+| subclass | L6b | 11 | 0.715 | 0.221 |
+| subclass | Microglia | 16 | 0.716 | 0.183 |
+| subclass | L6 CT | 11 | 0.717 | 0.262 |
+| subclass | L6 CT | 11 | 0.72 | 0.26 |
+| subclass | L6 CT | 11 | 0.721 | 0.267 |
+| subclass | SNCG | 9 | 0.722 | 0.196 |
+| subclass | Pericyte | 9 | 0.722 | 0.179 |
+| subclass | L6 CT | 11 | 0.722 | 0.263 |
+| subclass | L6 CT | 11 | 0.723 | 0.262 |
+| subclass | L6b | 11 | 0.723 | 0.132 |
+| subclass | Endothelial | 14 | 0.724 | 0.346 |
+| subclass | Endothelial | 14 | 0.725 | 0.369 |
+| subclass | Pericyte | 9 | 0.726 | 0.211 |
+| subclass | L6 CT | 11 | 0.726 | 0.257 |
+| subclass | L6 CT | 11 | 0.727 | 0.252 |
+| subclass | L6 CT | 11 | 0.728 | 0.26 |
+| subclass | L6b | 11 | 0.729 | 0.159 |
+| subclass | PVALB | 13 | 0.73 | 0.248 |
+| subclass | SNCG | 9 | 0.73 | 0.179 |
+| subclass | Endothelial | 14 | 0.731 | 0.372 |
+| subclass | L2/3-6 IT | 13 | 0.731 | 0.06 |
+| subclass | Endothelial | 14 | 0.732 | 0.377 |
+| subclass | Endothelial | 14 | 0.733 | 0.373 |
+| subclass | SMC | 7 | 0.733 | 0.406 |
+| subclass | L6 CT | 11 | 0.736 | 0.269 |
+| subclass | SNCG | 9 | 0.738 | 0.21 |
+| subclass | Endothelial | 14 | 0.738 | 0.378 |
+| subclass | SNCG | 9 | 0.739 | 0.195 |
+| subclass | Endothelial | 14 | 0.739 | 0.366 |
+| subclass | Endothelial | 14 | 0.741 | 0.378 |
+| subclass | PVALB | 13 | 0.741 | 0.247 |
+| subclass | SNCG | 9 | 0.741 | 0.199 |
+| subclass | Endothelial | 14 | 0.742 | 0.364 |
+| subclass | Endothelial | 14 | 0.742 | 0.362 |
+| subclass | L6b | 11 | 0.743 | 0.234 |
+| subclass | SNCG | 9 | 0.744 | 0.208 |
+| subclass | L6b | 11 | 0.744 | 0.143 |
+| subclass | Endothelial | 14 | 0.744 | 0.357 |
+| subclass | Endothelial | 14 | 0.744 | 0.369 |
+| subclass | L2/3-6 IT | 13 | 0.745 | 0.04 |
+| subclass | Endothelial | 14 | 0.745 | 0.375 |
+| subclass | Endothelial | 14 | 0.745 | 0.354 |
+| subclass | Endothelial | 14 | 0.745 | 0.346 |
+| subclass | L6 CT | 11 | 0.745 | 0.274 |
+| subclass | L6 CT | 11 | 0.745 | 0.267 |
+| subclass | L2/3-6 IT | 13 | 0.746 | 0.082 |
+| subclass | Endothelial | 14 | 0.746 | 0.363 |
+| subclass | Endothelial | 14 | 0.746 | 0.375 |
+| subclass | Endothelial | 14 | 0.747 | 0.365 |
+| subclass | L6 CT | 11 | 0.747 | 0.237 |
+| subclass | Endothelial | 14 | 0.748 | 0.346 |
+| subclass | L2/3-6 IT | 13 | 0.748 | 0.062 |
+| subclass | SMC | 7 | 0.748 | 0.251 |
+| subclass | Endothelial | 14 | 0.75 | 0.366 |
+| subclass | Endothelial | 14 | 0.75 | 0.375 |
+| subclass | SNCG | 9 | 0.75 | 0.204 |
+| subclass | Endothelial | 14 | 0.751 | 0.361 |
+| subclass | L6 CT | 11 | 0.751 | 0.271 |
+| subclass | Endothelial | 14 | 0.751 | 0.375 |
+| subclass | Endothelial | 14 | 0.754 | 0.367 |
+| subclass | Pericyte | 9 | 0.754 | 0.21 |
+| subclass | Endothelial | 14 | 0.754 | 0.358 |
+| subclass | PVALB | 13 | 0.755 | 0.244 |
+| subclass | Endothelial | 14 | 0.756 | 0.358 |
+| subclass | L6 CT | 11 | 0.757 | 0.263 |
+| subclass | VLMC | 6 | 0.757 | 0.303 |
+| subclass | L6 CT | 11 | 0.757 | 0.265 |
+| subclass | Endothelial | 14 | 0.757 | 0.365 |
+| subclass | Endothelial | 14 | 0.757 | 0.359 |
+| subclass | Endothelial | 14 | 0.758 | 0.365 |
+| subclass | Endothelial | 14 | 0.758 | 0.353 |
+| subclass | SMC | 7 | 0.758 | 0.252 |
+| subclass | L6 CT | 11 | 0.759 | 0.265 |
+| subclass | Endothelial | 14 | 0.759 | 0.346 |
+| subclass | SNCG | 9 | 0.76 | 0.2 |
+| subclass | Endothelial | 14 | 0.76 | 0.342 |
+| subclass | Pericyte | 9 | 0.76 | 0.217 |
+| subclass | Endothelial | 14 | 0.761 | 0.355 |
+| subclass | Endothelial | 14 | 0.761 | 0.33 |
+| subclass | SMC | 7 | 0.763 | 0.247 |
+| subclass | Endothelial | 14 | 0.764 | 0.354 |
+| subclass | Endothelial | 14 | 0.764 | 0.343 |
+| subclass | Endothelial | 14 | 0.765 | 0.351 |
+| subclass | Endothelial | 14 | 0.766 | 0.354 |
+| subclass | Endothelial | 14 | 0.766 | 0.354 |
+| subclass | Endothelial | 14 | 0.767 | 0.353 |
+| subclass | Endothelial | 14 | 0.767 | 0.346 |
+| subclass | Endothelial | 14 | 0.768 | 0.346 |
+| subclass | L6 CT | 11 | 0.768 | 0.267 |
+| subclass | L6 CT | 11 | 0.768 | 0.265 |
+| subclass | VLMC | 6 | 0.768 | 0.259 |
+| subclass | L6 CT | 11 | 0.768 | 0.264 |
+| subclass | L5/6 NP | 12 | 0.769 | 0.323 |
+| subclass | L5/6 NP | 12 | 0.769 | 0.327 |
+| subclass | L6 CT | 11 | 0.769 | 0.27 |
+| subclass | Endothelial | 14 | 0.769 | 0.334 |
+| subclass | L6 CT | 11 | 0.771 | 0.226 |
+| subclass | Endothelial | 14 | 0.771 | 0.345 |
+| subclass | L6 CT | 11 | 0.772 | 0.274 |
+| subclass | L6 CT | 11 | 0.772 | 0.274 |
+| subclass | Endothelial | 14 | 0.774 | 0.345 |
+| subclass | L5/6 NP | 12 | 0.775 | 0.325 |
+| subclass | L5/6 NP | 12 | 0.775 | 0.325 |
+| subclass | L6 CT | 11 | 0.775 | 0.241 |
+| subclass | SMC | 7 | 0.776 | 0.266 |
+| subclass | L6 CT | 11 | 0.777 | 0.272 |
+| subclass | PVALB | 13 | 0.777 | 0.25 |
+| subclass | Endothelial | 14 | 0.779 | 0.339 |
+| subclass | PVALB | 13 | 0.779 | 0.262 |
+| subclass | PVALB | 13 | 0.78 | 0.265 |
+| subclass | L6 CT | 11 | 0.78 | 0.245 |
+| subclass | L6 CT | 11 | 0.781 | 0.269 |
+| subclass | Endothelial | 14 | 0.781 | 0.334 |
+| subclass | VLMC | 6 | 0.781 | 0.272 |
+| subclass | Endothelial | 14 | 0.781 | 0.343 |
+| subclass | PVALB | 13 | 0.783 | 0.256 |
+| subclass | L6 CT | 11 | 0.784 | 0.274 |
+| subclass | Endothelial | 14 | 0.784 | 0.339 |
+| subclass | Endothelial | 14 | 0.784 | 0.337 |
+| subclass | L6 CT | 11 | 0.784 | 0.268 |
+| subclass | L6 CT | 11 | 0.784 | 0.274 |
+| subclass | Endothelial | 14 | 0.784 | 0.341 |
+| subclass | Endothelial | 14 | 0.784 | 0.339 |
+| subclass | Endothelial | 14 | 0.784 | 0.344 |
+| subclass | L6 CT | 11 | 0.785 | 0.283 |
+| subclass | Endothelial | 14 | 0.786 | 0.335 |
+| subclass | Endothelial | 14 | 0.786 | 0.343 |
+| subclass | L6 CT | 11 | 0.786 | 0.249 |
+| subclass | L6 CT | 11 | 0.787 | 0.271 |
+| subclass | VLMC | 6 | 0.787 | 0.252 |
+| subclass | Endothelial | 14 | 0.787 | 0.338 |
+| subclass | L6 CT | 11 | 0.787 | 0.275 |
+| subclass | PVALB | 13 | 0.788 | 0.261 |
+| subclass | PVALB | 13 | 0.789 | 0.246 |
+| subclass | L6 CT | 11 | 0.789 | 0.279 |
+| subclass | L6 CT | 11 | 0.789 | 0.274 |
+| subclass | L6 CT | 11 | 0.79 | 0.275 |
+| subclass | L5/6 NP | 12 | 0.79 | 0.332 |
+| subclass | PVALB | 13 | 0.791 | 0.266 |
+| subclass | L5/6 NP | 12 | 0.792 | 0.333 |
+| subclass | VLMC | 6 | 0.792 | 0.267 |
+| subclass | L6 CT | 11 | 0.792 | 0.278 |
+| subclass | L5/6 NP | 12 | 0.792 | 0.333 |
+| subclass | PVALB | 13 | 0.792 | 0.258 |
+| subclass | L6 CT | 11 | 0.792 | 0.271 |
+| subclass | L6 CT | 11 | 0.792 | 0.279 |
+| subclass | VLMC | 6 | 0.793 | 0.266 |
+| subclass | L6 CT | 11 | 0.793 | 0.278 |
+| subclass | L6 CT | 11 | 0.793 | 0.272 |
+| subclass | L6 CT | 11 | 0.794 | 0.273 |
+| subclass | L6 CT | 11 | 0.795 | 0.278 |
+| subclass | L6 CT | 11 | 0.795 | 0.278 |
+| subclass | L5/6 NP | 12 | 0.795 | 0.335 |
+| subclass | L6 CT | 11 | 0.796 | 0.276 |
+| subclass | L6 CT | 11 | 0.796 | 0.274 |
+| subclass | L6 CT | 11 | 0.796 | 0.278 |
+| subclass | PVALB | 13 | 0.796 | 0.253 |
+| subclass | L6 CT | 11 | 0.796 | 0.275 |
+| subclass | L6 CT | 11 | 0.797 | 0.278 |
+| subclass | L6 CT | 11 | 0.797 | 0.278 |
+| subclass | L6 CT | 11 | 0.797 | 0.28 |
+| subclass | L6 CT | 11 | 0.798 | 0.278 |
+| subclass | L6 CT | 11 | 0.798 | 0.262 |
+| subclass | L6 CT | 11 | 0.798 | 0.282 |
+| subclass | L6 CT | 11 | 0.799 | 0.262 |
+| subclass | VLMC | 6 | 0.8 | 0.221 |
+| subclass | L6 CT | 11 | 0.8 | 0.275 |
+| subclass | PVALB | 13 | 0.8 | 0.261 |
+| subclass | PVALB | 13 | 0.8 | 0.255 |
+| subclass | PVALB | 13 | 0.801 | 0.26 |
+| subclass | VLMC | 6 | 0.801 | 0.225 |
+| subclass | PVALB | 13 | 0.802 | 0.259 |
+| subclass | SMC | 7 | 0.802 | 0.244 |
+| subclass | PVALB | 13 | 0.802 | 0.263 |
+| subclass | VLMC | 6 | 0.802 | 0.222 |
+| subclass | L6 CT | 11 | 0.802 | 0.256 |
+| subclass | L5/6 NP | 12 | 0.802 | 0.334 |
+| subclass | L5/6 NP | 12 | 0.802 | 0.334 |
+| subclass | L6 CT | 11 | 0.802 | 0.251 |
+| subclass | L5/6 NP | 12 | 0.802 | 0.334 |
+| subclass | L5/6 NP | 12 | 0.802 | 0.334 |
+| subclass | PVALB | 13 | 0.802 | 0.262 |
+| subclass | PVALB | 13 | 0.803 | 0.252 |
+| subclass | PVALB | 13 | 0.803 | 0.26 |
+| subclass | VLMC | 6 | 0.803 | 0.243 |
+| subclass | L5/6 NP | 12 | 0.803 | 0.334 |
+| subclass | L5/6 NP | 12 | 0.803 | 0.334 |
+| subclass | L6 CT | 11 | 0.803 | 0.237 |
+| subclass | L6 CT | 11 | 0.804 | 0.238 |
+| subclass | L6 CT | 11 | 0.804 | 0.236 |
+| subclass | L5/6 NP | 12 | 0.804 | 0.335 |
+| subclass | L6 CT | 11 | 0.804 | 0.239 |
+| subclass | L6 CT | 11 | 0.804 | 0.282 |
+| subclass | OPC | 15 | 0.805 | 0.258 |
+| subclass | L5/6 NP | 12 | 0.805 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.805 | 0.335 |
+| subclass | L6 CT | 11 | 0.805 | 0.236 |
+| subclass | L6 CT | 11 | 0.806 | 0.212 |
+| subclass | L5/6 NP | 12 | 0.806 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.806 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.806 | 0.336 |
+| subclass | L6 CT | 11 | 0.806 | 0.279 |
+| subclass | L5/6 NP | 12 | 0.806 | 0.336 |
+| subclass | PVALB | 13 | 0.807 | 0.257 |
+| subclass | L6 CT | 11 | 0.807 | 0.276 |
+| subclass | L6 CT | 11 | 0.807 | 0.224 |
+| subclass | PVALB | 13 | 0.807 | 0.256 |
+| subclass | PVALB | 13 | 0.808 | 0.263 |
+| subclass | PVALB | 13 | 0.808 | 0.264 |
+| subclass | L6 CT | 11 | 0.809 | 0.28 |
+| subclass | PVALB | 13 | 0.809 | 0.263 |
+| subclass | PVALB | 13 | 0.809 | 0.262 |
+| subclass | PVALB | 13 | 0.81 | 0.263 |
+| subclass | PVALB | 13 | 0.81 | 0.267 |
+| subclass | PAX6 | 8 | 0.81 | 0.216 |
+| subclass | L6 CT | 11 | 0.81 | 0.28 |
+| subclass | VLMC | 6 | 0.81 | 0.229 |
+| subclass | L5/6 NP | 12 | 0.811 | 0.336 |
+| subclass | PVALB | 13 | 0.812 | 0.258 |
+| subclass | L6 CT | 11 | 0.812 | 0.285 |
+| subclass | VLMC | 6 | 0.813 | 0.225 |
+| subclass | L6 CT | 11 | 0.813 | 0.275 |
+| subclass | L6 CT | 11 | 0.813 | 0.215 |
+| subclass | L5/6 NP | 12 | 0.813 | 0.337 |
+| subclass | L6 CT | 11 | 0.813 | 0.263 |
+| subclass | L5/6 NP | 12 | 0.814 | 0.337 |
+| subclass | L5/6 NP | 12 | 0.814 | 0.337 |
+| subclass | L5/6 NP | 12 | 0.814 | 0.337 |
+| subclass | L5/6 NP | 12 | 0.814 | 0.337 |
+| subclass | VLMC | 6 | 0.816 | 0.236 |
+| subclass | PVALB | 13 | 0.816 | 0.265 |
+| subclass | VLMC | 6 | 0.816 | 0.233 |
+| subclass | PVALB | 13 | 0.816 | 0.263 |
+| subclass | VLMC | 6 | 0.818 | 0.25 |
+| subclass | L6 CT | 11 | 0.818 | 0.277 |
+| subclass | L6 CT | 11 | 0.819 | 0.235 |
+| subclass | VLMC | 6 | 0.819 | 0.238 |
+| subclass | PVALB | 13 | 0.819 | 0.265 |
+| subclass | L5/6 NP | 12 | 0.819 | 0.344 |
+| subclass | VLMC | 6 | 0.82 | 0.205 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.344 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | L5/6 NP | 12 | 0.82 | 0.343 |
+| subclass | PVALB | 13 | 0.82 | 0.262 |
+| subclass | PAX6 | 8 | 0.82 | 0.218 |
+| subclass | VLMC | 6 | 0.82 | 0.218 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | Pericyte | 9 | 0.821 | 0.232 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.341 |
+| subclass | PVALB | 13 | 0.821 | 0.267 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.821 | 0.34 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | PVALB | 13 | 0.822 | 0.263 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | L5/6 NP | 12 | 0.822 | 0.341 |
+| subclass | PVALB | 13 | 0.823 | 0.267 |
+| subclass | L5/6 NP | 12 | 0.823 | 0.337 |
+| subclass | PVALB | 13 | 0.823 | 0.256 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.337 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.337 |
+| subclass | PVALB | 13 | 0.824 | 0.265 |
+| subclass | PVALB | 13 | 0.824 | 0.261 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | L5/6 NP | 12 | 0.824 | 0.338 |
+| subclass | Pericyte | 9 | 0.825 | 0.209 |
+| subclass | PVALB | 13 | 0.825 | 0.262 |
+| subclass | L5/6 NP | 12 | 0.827 | 0.341 |
+| subclass | VLMC | 6 | 0.828 | 0.214 |
+| subclass | Microglia | 16 | 0.829 | 0.22 |
+| subclass | L5/6 NP | 12 | 0.829 | 0.339 |
+| subclass | L5/6 NP | 12 | 0.829 | 0.337 |
+| subclass | PVALB | 13 | 0.829 | 0.264 |
+| subclass | PVALB | 13 | 0.829 | 0.262 |
+| subclass | PVALB | 13 | 0.829 | 0.266 |
+| subclass | PVALB | 13 | 0.83 | 0.265 |
+| subclass | L5/6 NP | 12 | 0.83 | 0.336 |
+| subclass | PVALB | 13 | 0.83 | 0.262 |
+| subclass | L5/6 NP | 12 | 0.83 | 0.336 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.336 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.336 |
+| subclass | VLMC | 6 | 0.831 | 0.225 |
+| subclass | VLMC | 6 | 0.831 | 0.205 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.335 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.335 |
+| subclass | PVALB | 13 | 0.831 | 0.263 |
+| subclass | L5/6 NP | 12 | 0.831 | 0.335 |
+| subclass | L6 CT | 11 | 0.833 | 0.234 |
+| subclass | VLMC | 6 | 0.833 | 0.216 |
+| subclass | PVALB | 13 | 0.833 | 0.262 |
+| subclass | PVALB | 13 | 0.834 | 0.263 |
+| subclass | VLMC | 6 | 0.834 | 0.219 |
+| subclass | VLMC | 6 | 0.834 | 0.209 |
+| subclass | PVALB | 13 | 0.835 | 0.264 |
+| subclass | PVALB | 13 | 0.836 | 0.264 |
+| subclass | VLMC | 6 | 0.836 | 0.215 |
+| subclass | PVALB | 13 | 0.837 | 0.265 |
+| subclass | Endothelial | 14 | 0.838 | 0.243 |
+| subclass | VLMC | 6 | 0.839 | 0.201 |
+| subclass | PVALB | 13 | 0.839 | 0.266 |
+| subclass | Endothelial | 14 | 0.84 | 0.246 |
+| subclass | Endothelial | 14 | 0.84 | 0.256 |
+| subclass | L6 CT | 11 | 0.841 | 0.217 |
+| subclass | Endothelial | 14 | 0.847 | 0.252 |
+| subclass | PVALB | 13 | 0.849 | 0.202 |
+| subclass | Endothelial | 14 | 0.849 | 0.258 |
+| subclass | Endothelial | 14 | 0.851 | 0.252 |
+| subclass | Endothelial | 14 | 0.852 | 0.251 |
+| subclass | PVALB | 13 | 0.853 | 0.202 |
+| subclass | Endothelial | 14 | 0.854 | 0.258 |
+| subclass | VLMC | 6 | 0.857 | 0.234 |
+| subclass | OPC | 15 | 0.859 | 0.245 |
+| subclass | Endothelial | 14 | 0.861 | 0.247 |
+| subclass | Endothelial | 14 | 0.867 | 0.253 |
+| subclass | Endothelial | 14 | 0.869 | 0.247 |
+
 ## Pareto-Optimal Configurations (full table)
 
 | key | method | method_display | reference | subsample_ref | mean_f1 | total_duration_hrs | total_memory_gb |

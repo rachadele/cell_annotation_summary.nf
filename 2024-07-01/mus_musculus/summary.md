@@ -1,7 +1,7 @@
 # Cell-Type Annotation Benchmarking: Results Summary
 
 
-Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/`
+Generated from: `2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/`
 
 Bulky raw tables: see `summary_tables.md`.
 
@@ -482,7 +482,53 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 
 ### Study Variance / Between-Study Heterogeneity
 
-_Not provided — `study_variance/study_variance_summary.tsv` not yet generated for this run. Re-run the pipeline with the STUDY_VARIANCE module enabled to populate this section._
+**global — 3 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 38 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| Neural stem cell | 18 | 2 | 0.072 | 0.196 |
+| Neuron | 19 | 6 | 0.672 | 0.404 |
+| Non-neuron | 1 | 7 | 0.834 | 0.235 |
+
+**family — 7 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 73 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| OPC | 9 | 6 | 0.0 | 0.294 |
+| Neural stem cell | 18 | 2 | 0.072 | 0.196 |
+| Oligodendrocyte | 5 | 6 | 0.522 | 0.256 |
+| GABAergic | 5 | 4 | 0.628 | 0.307 |
+| Glutamatergic | 34 | 6 | 0.628 | 0.478 |
+| Vascular | 1 | 6 | 0.698 | 0.296 |
+| CNS macrophage | 1 | 6 | 0.772 | 0.333 |
+
+**class — 8 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 115 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| Cajal-Retzius cell | 27 | 2 | 0.0 | 0.655 |
+| Microglia | 18 | 6 | 0.0 | 0.489 |
+| OPC | 9 | 6 | 0.0 | 0.294 |
+| Macrophage | 36 | 2 | 0.006 | 0.116 |
+| Hippocampal neuron | 1 | 1 | 0.007 | 0.0 |
+| Neural stem cell | 18 | 2 | 0.072 | 0.196 |
+| Oligodendrocyte | 5 | 6 | 0.522 | 0.256 |
+| Vascular | 1 | 6 | 0.698 | 0.296 |
+
+**subclass — 11 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 166 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| CA1-ProS | 18 | 1 | 0.0 | 0.0 |
+| CA3 | 18 | 1 | 0.0 | 0.0 |
+| Cajal-Retzius cell | 28 | 2 | 0.0 | 0.655 |
+| DG | 2 | 1 | 0.0 | 0.0 |
+| Microglia | 18 | 6 | 0.0 | 0.489 |
+| OPC | 9 | 6 | 0.0 | 0.294 |
+| Pericyte | 13 | 1 | 0.0 | 0.0 |
+| Macrophage | 36 | 2 | 0.006 | 0.116 |
+| Neural stem cell | 18 | 2 | 0.072 | 0.196 |
+| Oligodendrocyte | 5 | 6 | 0.522 | 0.256 |
 
 ### Failure Modes (cell-type-level, cutoff=0)
 

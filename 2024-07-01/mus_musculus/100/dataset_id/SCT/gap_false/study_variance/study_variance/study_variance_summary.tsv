@@ -1,0 +1,910 @@
+label	key	method	reference	cutoff	subsample_ref	mean_f1	std_f1	n_studies	systematic_failure
+Astrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9324660393045558	0.05648931995349317	6	False
+Astrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8911046332188982	0.09134579188065367	6	False
+Astrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9123588919602019	0.07743310339491853	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917286356628058	0.06300532550373732	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9227715572589726	0.05548913038374506	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9368308777592036	0.052167343958130885	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8367183754628097	0.160631880725903	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8723327276052558	0.0946133522231965	6	False
+Astrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8898869250317792	0.08246100975692591	6	False
+Astrocyte	class	scvi_knn	whole cortex	0.0	50	0.9227055906480026	0.052242725680783315	6	False
+Astrocyte	class	scvi_knn	whole cortex	0.0	100	0.9278019434352016	0.04921978323846053	6	False
+Astrocyte	class	scvi_knn	whole cortex	0.0	500	0.9306646707731584	0.044288458528080624	6	False
+Astrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7632333001274084	0.10911930928307718	6	False
+Astrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8690343019826868	0.08643116674319014	6	False
+Astrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9122339347509447	0.05427771899299903	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.918082075292615	0.056430170158777083	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9274491095191437	0.05371724970299645	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9197842630661528	0.04919318405230758	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8122888364463803	0.16565866868376145	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8126708337362957	0.1286650292100485	6	False
+Astrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8907875148994782	0.07524568877319478	6	False
+Astrocyte	class	scvi_rf	whole cortex	0.0	50	0.913778332773899	0.061870195112680486	6	False
+Astrocyte	class	scvi_rf	whole cortex	0.0	100	0.9236269030842376	0.055254102178166585	6	False
+Astrocyte	class	scvi_rf	whole cortex	0.0	500	0.8953333473510829	0.07936363514745089	6	False
+Astrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8901888573252017	0.0641727452438002	6	False
+Astrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7951748554282854	0.16518314153047495	6	False
+Astrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8015964305139192	0.1583666379619322	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917060393617093	0.04339989301934787	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9301045520078789	0.04921964729703129	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9431755346038777	0.05863041124838037	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9391116360344807	0.050020144674850844	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8889294353419008	0.11145582510370762	6	False
+Astrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8747417182806118	0.13638311665253647	6	False
+Astrocyte	class	seurat	whole cortex	0.0	50	0.8468138992285085	0.06151901502386615	6	False
+Astrocyte	class	seurat	whole cortex	0.0	100	0.9382088425060305	0.057061635957926064	6	False
+Astrocyte	class	seurat	whole cortex	0.0	500	0.9279892200148523	0.06523670557744107	6	False
+Astrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9324660393045558	0.05648931995349317	6	False
+Astrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8911046332188982	0.09134579188065367	6	False
+Astrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9123588919602019	0.07743310339491853	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917286356628058	0.06300532550373732	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9227715572589726	0.05548913038374506	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9368308777592036	0.052167343958130885	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8367183754628097	0.160631880725903	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8723327276052558	0.0946133522231965	6	False
+Astrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8898869250317792	0.08246100975692591	6	False
+Astrocyte	family	scvi_knn	whole cortex	0.0	50	0.9227055906480026	0.052242725680783315	6	False
+Astrocyte	family	scvi_knn	whole cortex	0.0	100	0.9278019434352016	0.04921978323846053	6	False
+Astrocyte	family	scvi_knn	whole cortex	0.0	500	0.9306646707731584	0.044288458528080624	6	False
+Astrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7632333001274084	0.10911930928307718	6	False
+Astrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8690343019826868	0.08643116674319014	6	False
+Astrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9122339347509447	0.05427771899299903	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.918082075292615	0.056430170158777083	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9274491095191437	0.05371724970299645	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9197842630661528	0.04919318405230758	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8122888364463803	0.16565866868376145	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8126708337362957	0.1286650292100485	6	False
+Astrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8907875148994782	0.07524568877319478	6	False
+Astrocyte	family	scvi_rf	whole cortex	0.0	50	0.913778332773899	0.061870195112680486	6	False
+Astrocyte	family	scvi_rf	whole cortex	0.0	100	0.9236269030842376	0.055254102178166585	6	False
+Astrocyte	family	scvi_rf	whole cortex	0.0	500	0.8953333473510829	0.07936363514745089	6	False
+Astrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8901888573252017	0.0641727452438002	6	False
+Astrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7951748554282854	0.16518314153047495	6	False
+Astrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8015964305139192	0.1583666379619322	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917060393617093	0.04339989301934787	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9301045520078789	0.04921964729703129	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9431755346038777	0.05863041124838037	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9391116360344807	0.050020144674850844	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8889294353419008	0.11145582510370762	6	False
+Astrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8747417182806118	0.13638311665253647	6	False
+Astrocyte	family	seurat	whole cortex	0.0	50	0.8468138992285085	0.06151901502386615	6	False
+Astrocyte	family	seurat	whole cortex	0.0	100	0.9382088425060305	0.057061635957926064	6	False
+Astrocyte	family	seurat	whole cortex	0.0	500	0.9279892200148523	0.06523670557744107	6	False
+Astrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9324660393045558	0.05648931995349317	6	False
+Astrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8911046332188982	0.09134579188065367	6	False
+Astrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9123588919602019	0.07743310339491853	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917286356628058	0.06300532550373732	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9227715572589726	0.05548913038374506	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9368308777592036	0.052167343958130885	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8367183754628097	0.160631880725903	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8723327276052558	0.0946133522231965	6	False
+Astrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8898869250317792	0.08246100975692591	6	False
+Astrocyte	subclass	scvi_knn	whole cortex	0.0	50	0.9227055906480026	0.052242725680783315	6	False
+Astrocyte	subclass	scvi_knn	whole cortex	0.0	100	0.9278019434352016	0.04921978323846053	6	False
+Astrocyte	subclass	scvi_knn	whole cortex	0.0	500	0.9306646707731584	0.044288458528080624	6	False
+Astrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7632333001274084	0.10911930928307718	6	False
+Astrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8690343019826868	0.08643116674319014	6	False
+Astrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9122339347509447	0.05427771899299903	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.918082075292615	0.056430170158777083	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9274491095191437	0.05371724970299645	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9197842630661528	0.04919318405230758	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8122888364463803	0.16565866868376145	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8126708337362957	0.1286650292100485	6	False
+Astrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8907875148994782	0.07524568877319478	6	False
+Astrocyte	subclass	scvi_rf	whole cortex	0.0	50	0.913778332773899	0.061870195112680486	6	False
+Astrocyte	subclass	scvi_rf	whole cortex	0.0	100	0.9236269030842376	0.055254102178166585	6	False
+Astrocyte	subclass	scvi_rf	whole cortex	0.0	500	0.8953333473510829	0.07936363514745089	6	False
+Astrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8901888573252017	0.0641727452438002	6	False
+Astrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7951748554282854	0.16518314153047495	6	False
+Astrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8015964305139192	0.1583666379619322	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.917060393617093	0.04339989301934787	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9301045520078789	0.04921964729703129	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9431755346038777	0.05863041124838037	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9391116360344807	0.050020144674850844	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8889294353419008	0.11145582510370762	6	False
+Astrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8747417182806118	0.13638311665253647	6	False
+Astrocyte	subclass	seurat	whole cortex	0.0	50	0.8468138992285085	0.06151901502386615	6	False
+Astrocyte	subclass	seurat	whole cortex	0.0	100	0.9382088425060305	0.057061635957926064	6	False
+Astrocyte	subclass	seurat	whole cortex	0.0	500	0.9279892200148523	0.06523670557744107	6	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7449552534657041	0.0	1	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.5823009344748475	0.0	1	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.6398702850315753	0.0	1	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7365832918533267	0.0	1	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.7533607696651176	0.0	1	False
+CA1-ProS	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7056867649406632	0.0	1	False
+CA1-ProS	subclass	scvi_knn	whole cortex	0.0	50	0.7405099971022892	0.0	1	False
+CA1-ProS	subclass	scvi_knn	whole cortex	0.0	100	0.6703846703846703	0.0	1	False
+CA1-ProS	subclass	scvi_knn	whole cortex	0.0	500	0.6599680037180037	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7414634657281716	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.6766000203500203	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.6686575309240844	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8305144467935165	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8342744212309429	0.0	1	False
+CA1-ProS	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8191472802539362	0.0	1	False
+CA1-ProS	subclass	scvi_rf	whole cortex	0.0	50	0.7468122031421265	0.0	1	False
+CA1-ProS	subclass	scvi_rf	whole cortex	0.0	100	0.6167521994134898	0.0	1	False
+CA1-ProS	subclass	scvi_rf	whole cortex	0.0	500	0.6099048800661704	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9207902684080033	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9272760336590123	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9218273157102944	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.472229244615229	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.11283224784368945	0.0	1	False
+CA1-ProS	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.32861480624638517	0.0	1	False
+CA1-ProS	subclass	seurat	whole cortex	0.0	50	0.0	0.0	1	False
+CA1-ProS	subclass	seurat	whole cortex	0.0	100	0.9329853903592228	0.0	1	False
+CA1-ProS	subclass	seurat	whole cortex	0.0	500	0.9293013749535488	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.4728284906640001	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.5516267942583731	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.580685618729097	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.5497394762100645	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8402791691711747	0.0	1	False
+CA3	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8262007389162561	0.0	1	False
+CA3	subclass	scvi_knn	whole cortex	0.0	50	0.5491285030758715	0.0	1	False
+CA3	subclass	scvi_knn	whole cortex	0.0	100	0.574733237776716	0.0	1	False
+CA3	subclass	scvi_knn	whole cortex	0.0	500	0.5715488215488215	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.6262599469496022	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.6836904128580871	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.6766004962779156	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7599537037037037	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.7322753396029258	0.0	1	False
+CA3	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7300903119868637	0.0	1	False
+CA3	subclass	scvi_rf	whole cortex	0.0	50	0.6296137645462982	0.0	1	False
+CA3	subclass	scvi_rf	whole cortex	0.0	100	0.6426409121642388	0.0	1	False
+CA3	subclass	scvi_rf	whole cortex	0.0	500	0.6507030603804798	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9139983579638752	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9270935960591133	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9032840722495895	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9270935960591133	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.731336012665936	0.0	1	False
+CA3	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7402777777777777	0.0	1	False
+CA3	subclass	seurat	whole cortex	0.0	50	0.0	0.0	1	False
+CA3	subclass	seurat	whole cortex	0.0	100	0.9427489177489178	0.0	1	False
+CA3	subclass	seurat	whole cortex	0.0	500	0.801002506265664	0.0	1	False
+CNS macrophage	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.961889412633326	0.03944899660814582	6	False
+CNS macrophage	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9652365433068985	0.034608957301309626	6	False
+CNS macrophage	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9724135498849149	0.027528328513200605	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9765759770632817	0.024112849688650212	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9826180748479582	0.016084142040991695	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9799384325098718	0.02145234883826341	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.97657994039819	0.026041427282713445	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.974722580017587	0.026348595062926788	6	False
+CNS macrophage	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9720898679969361	0.030206628772621535	6	False
+CNS macrophage	family	scvi_knn	whole cortex	0.0	50	0.9643993471085907	0.03927508923595322	6	False
+CNS macrophage	family	scvi_knn	whole cortex	0.0	100	0.9674615839843302	0.03482096049396653	6	False
+CNS macrophage	family	scvi_knn	whole cortex	0.0	500	0.9796214264020087	0.018729743859737764	6	False
+CNS macrophage	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9556149135439259	0.05643263510170682	6	False
+CNS macrophage	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9755597297628126	0.029014701024004115	6	False
+CNS macrophage	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9677480203718712	0.05103580019262338	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9674856628173645	0.03335179538336368	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9720101450707771	0.025688103001561994	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9659624097317686	0.028740816390945553	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8762865845065647	0.09322374506587726	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9078330208760357	0.08731055544140394	6	False
+CNS macrophage	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9380692416433217	0.05073807451927338	6	False
+CNS macrophage	family	scvi_rf	whole cortex	0.0	50	0.9060767833238725	0.06997850786293704	6	False
+CNS macrophage	family	scvi_rf	whole cortex	0.0	100	0.9558279465856822	0.04680143225861888	6	False
+CNS macrophage	family	scvi_rf	whole cortex	0.0	500	0.9751236776464532	0.031740410690671066	6	False
+CNS macrophage	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9869099851847224	0.013663807843468382	6	False
+CNS macrophage	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9878505774277975	0.012355897402918413	6	False
+CNS macrophage	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9876277766346444	0.012619651068158152	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9667860913107331	0.015154370773972302	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9827529402872742	0.014115332772373798	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9851678806223827	0.010158561926475683	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9689725729867331	0.027946751400393873	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9575746704940786	0.04857899820654759	6	False
+CNS macrophage	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7718259470228231	0.3330030937326096	6	False
+CNS macrophage	family	seurat	whole cortex	0.0	50	0.9062422484650594	0.059807316150086755	6	False
+CNS macrophage	family	seurat	whole cortex	0.0	100	0.9760309635999023	0.01788052896390093	6	False
+CNS macrophage	family	seurat	whole cortex	0.0	500	0.9697673814844562	0.016293362853886256	6	False
+Cajal-Retzius cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7481481481481481	0.35617230459766835	2	False
+Cajal-Retzius cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.42592592592592593	0.10475656017578482	2	False
+Cajal-Retzius cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.25	0.3535533905932738	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8703703703703703	0.18332398030762345	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8592592592592592	0.19903746433399125	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8407407407407408	0.22522660437793732	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.6759259259259259	0.45830995076905856	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.6203703703703703	0.5368773709008972	2	False
+Cajal-Retzius cell	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.537037037037037	0.6547285010986551	2	False
+Cajal-Retzius cell	class	scvi_knn	whole cortex	0.0	50	0.8407407407407408	0.22522660437793732	2	False
+Cajal-Retzius cell	class	scvi_knn	whole cortex	0.0	100	0.8870370370370371	0.15975375426807184	2	False
+Cajal-Retzius cell	class	scvi_knn	whole cortex	0.0	500	0.8592592592592592	0.19903746433399125	2	False
+Cajal-Retzius cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.37037037037037035	0.18332398030762345	2	False
+Cajal-Retzius cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7666666666666666	0.32998316455372223	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.7481481481481481	0.35617230459766835	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.6925925925925926	0.43473972472950695	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.5648148148148148	0.6154447910327359	2	False
+Cajal-Retzius cell	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.25	0.3535533905932738	2	False
+Cajal-Retzius cell	class	scvi_rf	whole cortex	0.0	50	0.6370370370370371	0.5133071448613455	2	False
+Cajal-Retzius cell	class	scvi_rf	whole cortex	0.0	100	0.7685185185185186	0.3273642505493275	2	False
+Cajal-Retzius cell	class	scvi_rf	whole cortex	0.0	500	0.712962962962963	0.40593167068116615	2	False
+Cajal-Retzius cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.38703703703703707	0.1597537542680718	2	False
+Cajal-Retzius cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.37037037037037035	0.18332398030762345	2	False
+Cajal-Retzius cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.027777777777777776	0.039283710065919304	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9920634920634921	0.011223917161691192	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9861111111111112	0.01964185503295962	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8902116402116402	0.15526418740339537	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.037037037037037035	0.05237828008789241	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.3314814814814815	0.23832117439991043	2	False
+Cajal-Retzius cell	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.05555555555555555	0.07856742013183861	2	False
+Cajal-Retzius cell	class	seurat	whole cortex	0.0	50	0.0	0.0	2	False
+Cajal-Retzius cell	class	seurat	whole cortex	0.0	100	0.8796296296296297	0.1702294102856503	2	False
+Cajal-Retzius cell	class	seurat	whole cortex	0.0	500	0.8888888888888888	0.15713484026367724	2	False
+Cajal-Retzius cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7481481481481481	0.35617230459766835	2	False
+Cajal-Retzius cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.42592592592592593	0.10475656017578482	2	False
+Cajal-Retzius cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.25	0.3535533905932738	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8703703703703703	0.18332398030762345	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8481481481481481	0.2147509483603589	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8407407407407408	0.22522660437793732	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.6759259259259259	0.45830995076905856	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.6203703703703703	0.5368773709008972	2	False
+Cajal-Retzius cell	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.537037037037037	0.6547285010986551	2	False
+Cajal-Retzius cell	subclass	scvi_knn	whole cortex	0.0	50	0.8407407407407408	0.22522660437793732	2	False
+Cajal-Retzius cell	subclass	scvi_knn	whole cortex	0.0	100	0.875925925925926	0.1754672382944395	2	False
+Cajal-Retzius cell	subclass	scvi_knn	whole cortex	0.0	500	0.8592592592592592	0.19903746433399125	2	False
+Cajal-Retzius cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.37037037037037035	0.18332398030762345	2	False
+Cajal-Retzius cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7666666666666666	0.32998316455372223	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.7481481481481481	0.35617230459766835	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.6833333333333333	0.44783429475148007	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.28703703703703703	0.30117511050538137	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.5648148148148148	0.6154447910327359	2	False
+Cajal-Retzius cell	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.25	0.3535533905932738	2	False
+Cajal-Retzius cell	subclass	scvi_rf	whole cortex	0.0	50	0.6370370370370371	0.5133071448613455	2	False
+Cajal-Retzius cell	subclass	scvi_rf	whole cortex	0.0	100	0.7296296296296296	0.3823614446416146	2	False
+Cajal-Retzius cell	subclass	scvi_rf	whole cortex	0.0	500	0.6851851851851851	0.44521538074708555	2	False
+Cajal-Retzius cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.38703703703703707	0.1597537542680718	2	False
+Cajal-Retzius cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.37037037037037035	0.18332398030762345	2	False
+Cajal-Retzius cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.027777777777777776	0.039283710065919304	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9920634920634921	0.011223917161691192	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9861111111111112	0.01964185503295962	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8902116402116402	0.15526418740339537	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.037037037037037035	0.05237828008789241	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.3314814814814815	0.23832117439991043	2	False
+Cajal-Retzius cell	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.05555555555555555	0.07856742013183861	2	False
+Cajal-Retzius cell	subclass	seurat	whole cortex	0.0	50	0.0	0.0	2	False
+Cajal-Retzius cell	subclass	seurat	whole cortex	0.0	100	0.8796296296296297	0.1702294102856503	2	False
+Cajal-Retzius cell	subclass	seurat	whole cortex	0.0	500	0.8888888888888888	0.15713484026367724	2	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9447944704404599	0.0	1	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9535327138985675	0.0	1	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9447682179128405	0.0	1	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9772546419098144	0.0	1	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9840885936329115	0.0	1	False
+DG	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9708779951318639	0.0	1	False
+DG	subclass	scvi_knn	whole cortex	0.0	50	0.9414822150956842	0.0	1	False
+DG	subclass	scvi_knn	whole cortex	0.0	100	0.9556665732055817	0.0	1	False
+DG	subclass	scvi_knn	whole cortex	0.0	500	0.9530710262156489	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.842240217492332	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8731148753108826	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.917585218822705	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.6774880241951853	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8700744917850182	0.0	1	False
+DG	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8205010893246186	0.0	1	False
+DG	subclass	scvi_rf	whole cortex	0.0	50	0.8463975108711951	0.0	1	False
+DG	subclass	scvi_rf	whole cortex	0.0	100	0.8516587590569715	0.0	1	False
+DG	subclass	scvi_rf	whole cortex	0.0	500	0.893745463136773	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9922784509384651	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9922784509384651	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9915156744319816	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9956140350877193	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9849107679300086	0.0	1	False
+DG	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9849107679300086	0.0	1	False
+DG	subclass	seurat	whole cortex	0.0	50	0.0	0.0	1	False
+DG	subclass	seurat	whole cortex	0.0	100	0.9922784509384651	0.0	1	False
+DG	subclass	seurat	whole cortex	0.0	500	0.9959016393442623	0.0	1	False
+Endothelial	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9681223711760945	0.021926133448842745	6	False
+Endothelial	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9724569297396282	0.02007533781428538	6	False
+Endothelial	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9707468755627614	0.020327928056970566	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9531912636002923	0.03024091090155232	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9565207558370982	0.03155409344183827	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9488969527846112	0.03542136652042281	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9329529210299091	0.04294047358191435	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9537058255337225	0.030199849495323876	6	False
+Endothelial	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9329594338297577	0.04604656703262944	6	False
+Endothelial	subclass	scvi_knn	whole cortex	0.0	50	0.957239129914707	0.026706101351207427	6	False
+Endothelial	subclass	scvi_knn	whole cortex	0.0	100	0.953396411330594	0.030500945106494252	6	False
+Endothelial	subclass	scvi_knn	whole cortex	0.0	500	0.9541788308228604	0.03269327742390723	6	False
+Endothelial	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9303910262628784	0.04704825270759757	6	False
+Endothelial	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9684291671886439	0.02080929379890341	6	False
+Endothelial	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.96960065391095	0.02062218956897374	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9500948865470814	0.026748958059490485	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9322796192882049	0.025947314598542656	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9551486853190477	0.033777500587576864	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9200109297371736	0.023145229380403472	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9510285258464816	0.028324901382177917	6	False
+Endothelial	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9597032273729864	0.023251459942250988	6	False
+Endothelial	subclass	scvi_rf	whole cortex	0.0	50	0.9576603158420772	0.029747611343054845	6	False
+Endothelial	subclass	scvi_rf	whole cortex	0.0	100	0.9342499283631055	0.03979567640243692	6	False
+Endothelial	subclass	scvi_rf	whole cortex	0.0	500	0.9523080129223344	0.02679778069461606	6	False
+Endothelial	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9814033640263352	0.02353146543497342	6	False
+Endothelial	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9767818340525484	0.021085405492318722	6	False
+Endothelial	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9799306571800596	0.02077170450772134	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9865418003203358	0.017592430968810434	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9842051741448592	0.021556471685152536	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9864013829240655	0.01946988447254576	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9263853236023246	0.06423211760065561	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9180557176003319	0.07129671806875662	6	False
+Endothelial	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7976399691910508	0.2536315449718558	6	False
+Endothelial	subclass	seurat	whole cortex	0.0	50	0.9520163899412509	0.05230543507423328	6	False
+Endothelial	subclass	seurat	whole cortex	0.0	100	0.984844798373127	0.020236687567843768	6	False
+Endothelial	subclass	seurat	whole cortex	0.0	500	0.9846698309709789	0.02274282049902944	6	False
+GABAergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7253515124748354	0.22155503649580072	4	False
+GABAergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7830873991658305	0.1304437105562172	4	False
+GABAergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8367472415021435	0.13667035922611961	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.910510878010878	0.09255514984849943	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9059535399241281	0.08405628746295826	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9438540943442905	0.06483911396215926	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9182818156502367	0.04750092831399841	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9064316570082824	0.025303350602147924	4	False
+GABAergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8621752699055331	0.062114257283100924	4	False
+GABAergic	family	scvi_knn	whole cortex	0.0	50	0.893198976948977	0.08994665364700045	4	False
+GABAergic	family	scvi_knn	whole cortex	0.0	100	0.89621484996485	0.09096681205719245	4	False
+GABAergic	family	scvi_knn	whole cortex	0.0	500	0.9168483223385184	0.08677581900069975	4	False
+GABAergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.6278033710928448	0.2596782862998859	4	False
+GABAergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7455576519669938	0.14094651275036194	4	False
+GABAergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8388199420118925	0.11664172238783348	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8949394019866157	0.09041945593450743	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9396520196159	0.04948551711991977	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9327594944996905	0.05173210217336629	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7373312858666138	0.14285226403313697	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8330821753946221	0.05803626013373735	4	False
+GABAergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7869741130605368	0.06747274820493902	4	False
+GABAergic	family	scvi_rf	whole cortex	0.0	50	0.8620815295815296	0.1496306413035987	4	False
+GABAergic	family	scvi_rf	whole cortex	0.0	100	0.9024400402372539	0.09736066919397383	4	False
+GABAergic	family	scvi_rf	whole cortex	0.0	500	0.8844627027599163	0.11172819900350478	4	False
+GABAergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8960013913961283	0.0516206482855234	4	False
+GABAergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.807232290127027	0.30690207145992293	4	False
+GABAergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9774066025420515	0.025502560521340378	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9595584045584046	0.03415776200118132	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.921417378917379	0.11597227247235752	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8895751633986928	0.15386474673809408	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9896677559912854	0.012369131148787283	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.960255991285403	0.029456371000039474	4	False
+GABAergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8667825819786603	0.12470474547659863	4	False
+GABAergic	family	seurat	whole cortex	0.0	50	0.7936788558663559	0.10732189063600567	4	False
+GABAergic	family	seurat	whole cortex	0.0	100	0.9382141360817831	0.07064676327393016	4	False
+GABAergic	family	seurat	whole cortex	0.0	500	0.97311337355455	0.04173772543609924	4	False
+Glutamatergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8101062972083007	0.26881225365054096	6	False
+Glutamatergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.756893922299589	0.35914399193943963	6	False
+Glutamatergic	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.7599224499119107	0.36665733359000163	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7384881799201707	0.38214637246385613	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.753699730090918	0.3606355035603009	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.7674526717373019	0.3437707654166992	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7073909133800309	0.42685489762870615	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.7206555217599688	0.40401534948699286	6	False
+Glutamatergic	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7226264039451933	0.4030334816455184	6	False
+Glutamatergic	family	scvi_knn	whole cortex	0.0	50	0.7582358837196396	0.3588965627624748	6	False
+Glutamatergic	family	scvi_knn	whole cortex	0.0	100	0.7971708590508572	0.2989109390288252	6	False
+Glutamatergic	family	scvi_knn	whole cortex	0.0	500	0.8031186173563408	0.28960568393631814	6	False
+Glutamatergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7556248784376356	0.3641723388542036	6	False
+Glutamatergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.7590742596805247	0.3678520867107786	6	False
+Glutamatergic	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.7651378309290325	0.36401315912867993	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.7427473214040492	0.3803469487142689	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.7402126333328932	0.37162568778698	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.7381914376754923	0.38318548103928873	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.6989445055433645	0.4176604300171993	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.6860486113163526	0.4139084519945406	6	False
+Glutamatergic	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7051744351409116	0.42186868235165065	6	False
+Glutamatergic	family	scvi_rf	whole cortex	0.0	50	0.7775672717716874	0.3397491115319638	6	False
+Glutamatergic	family	scvi_rf	whole cortex	0.0	100	0.7987848319211467	0.3138283964482984	6	False
+Glutamatergic	family	scvi_rf	whole cortex	0.0	500	0.8515215189596224	0.22156083013487407	6	False
+Glutamatergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.7414348504790644	0.3879068539942331	6	False
+Glutamatergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6964146625234376	0.36689425094208095	6	False
+Glutamatergic	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8020430592245203	0.29989824380678387	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8550059143370451	0.21855652726752592	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8255971352108138	0.26348745098398635	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8453989952264062	0.23518570977314812	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7262892744408224	0.4225014525638745	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.6937162841722477	0.46112845775530675	6	False
+Glutamatergic	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6645973368484374	0.47839814082864346	6	False
+Glutamatergic	family	seurat	whole cortex	0.0	50	0.6280798564836573	0.39229004561768904	6	False
+Glutamatergic	family	seurat	whole cortex	0.0	100	0.942645418332316	0.10132061192180085	6	False
+Glutamatergic	family	seurat	whole cortex	0.0	500	0.8919161076022153	0.15759822705835122	6	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9942860330828417	0.0	1	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9963185534080451	0.0	1	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9883160181187368	0.0	1	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9371528028664087	0.0	1	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9582564009481428	0.0	1	False
+Hippocampal neuron	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9192008707171669	0.0	1	False
+Hippocampal neuron	class	scvi_knn	whole cortex	0.0	50	0.982154583084157	0.0	1	False
+Hippocampal neuron	class	scvi_knn	whole cortex	0.0	100	0.9864840569266798	0.0	1	False
+Hippocampal neuron	class	scvi_knn	whole cortex	0.0	500	0.9822242663989588	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9923960511033681	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9883160181187368	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9769306967758443	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8178703715533523	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9046935967112598	0.0	1	False
+Hippocampal neuron	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8436697280959576	0.0	1	False
+Hippocampal neuron	class	scvi_rf	whole cortex	0.0	50	0.9662092481278491	0.0	1	False
+Hippocampal neuron	class	scvi_rf	whole cortex	0.0	100	0.9664585412211927	0.0	1	False
+Hippocampal neuron	class	scvi_rf	whole cortex	0.0	500	0.9726452151053581	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9961203007518797	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9961203007518797	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9961203007518797	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9318764432448643	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8049129121332593	0.0	1	False
+Hippocampal neuron	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8322778110080306	0.0	1	False
+Hippocampal neuron	class	seurat	whole cortex	0.0	50	0.006944444444444424	0.0	1	False
+Hippocampal neuron	class	seurat	whole cortex	0.0	100	0.9887033805888766	0.0	1	False
+Hippocampal neuron	class	seurat	whole cortex	0.0	500	0.972096331634356	0.0	1	False
+Macrophage	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.1620495631389594	0.07824270366771836	2	False
+Macrophage	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.18026911269558324	0.08013712848841294	2	False
+Macrophage	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.21123623741568756	0.0777581213191767	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.22081776451527452	0.0716665918586983	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.22853823881656443	0.08370330902258598	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.23127280511737397	0.0864522520733487	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.23401292562065235	0.08102333105706172	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.2295048851968805	0.09500057920063709	2	False
+Macrophage	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.22477540081053338	0.08831207823843318	2	False
+Macrophage	class	scvi_knn	whole cortex	0.0	50	0.17419727775377927	0.05425997182099818	2	False
+Macrophage	class	scvi_knn	whole cortex	0.0	100	0.18115533050702654	0.05384198234064713	2	False
+Macrophage	class	scvi_knn	whole cortex	0.0	500	0.22295726614926145	0.08574084754224177	2	False
+Macrophage	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.23697116321102557	0.09831060701143793	2	False
+Macrophage	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.2233667168779846	0.10444626391478543	2	False
+Macrophage	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.24875025202845932	0.09463932561980697	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.24891208617265287	0.09857688602615644	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.2557276212317057	0.08739772626117066	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.2443561416907215	0.09726394995044618	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.2597551448134748	0.08485807492255663	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.26197884409021	0.09077876080043205	2	False
+Macrophage	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.26266265397098393	0.08981170759295688	2	False
+Macrophage	class	scvi_rf	whole cortex	0.0	50	0.17450695842207709	0.10023240748892445	2	False
+Macrophage	class	scvi_rf	whole cortex	0.0	100	0.20754837439821955	0.1031416824113036	2	False
+Macrophage	class	scvi_rf	whole cortex	0.0	500	0.2277929528605932	0.08535380895649994	2	False
+Macrophage	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.006172839506172839	0.008729713347982067	2	False
+Macrophage	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.013888888888888888	0.019641855032959652	2	False
+Macrophage	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.21445001757501758	0.020162007720770526	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.23942288887052787	0.0882532775634123	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.2351778486605754	0.08224988412567837	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.23796984796960258	0.08510377487410443	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.23479443040757508	0.09723652895790592	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.1850441241132353	0.11374837154996272	2	False
+Macrophage	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.10373889228055894	0.04863997220845092	2	False
+Macrophage	class	seurat	whole cortex	0.0	50	0.14597521513478684	0.11584218126494927	2	False
+Macrophage	class	seurat	whole cortex	0.0	100	0.2436977123230774	0.10594876109992876	2	False
+Macrophage	class	seurat	whole cortex	0.0	500	0.2476681826810615	0.10694150862857404	2	False
+Macrophage	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.1620495631389594	0.07824270366771836	2	False
+Macrophage	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.18026911269558324	0.08013712848841294	2	False
+Macrophage	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.21123623741568756	0.0777581213191767	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.22081776451527452	0.0716665918586983	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.22853823881656443	0.08370330902258598	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.23127280511737397	0.0864522520733487	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.23401292562065235	0.08102333105706172	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.2295048851968805	0.09500057920063709	2	False
+Macrophage	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.22477540081053338	0.08831207823843318	2	False
+Macrophage	subclass	scvi_knn	whole cortex	0.0	50	0.17419727775377927	0.05425997182099818	2	False
+Macrophage	subclass	scvi_knn	whole cortex	0.0	100	0.18115533050702654	0.05384198234064713	2	False
+Macrophage	subclass	scvi_knn	whole cortex	0.0	500	0.22295726614926145	0.08574084754224177	2	False
+Macrophage	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.23155952238271804	0.09654994766724143	2	False
+Macrophage	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.22274943292736732	0.10357329257998722	2	False
+Macrophage	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.24696654191141587	0.09211677858094201	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.23624981671600775	0.08717599016209567	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.24561568989313437	0.07926005317005176	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.2394855797000615	0.09164649778566603	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.24339828983511397	0.0765599705708135	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.24724005640651608	0.08001825168835637	2	False
+Macrophage	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.24734802565779201	0.08028678403965953	2	False
+Macrophage	subclass	scvi_rf	whole cortex	0.0	50	0.17450695842207709	0.10023240748892445	2	False
+Macrophage	subclass	scvi_rf	whole cortex	0.0	100	0.20754837439821955	0.1031416824113036	2	False
+Macrophage	subclass	scvi_rf	whole cortex	0.0	500	0.2277929528605932	0.08535380895649994	2	False
+Macrophage	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.006172839506172839	0.008729713347982067	2	False
+Macrophage	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.013888888888888888	0.019641855032959652	2	False
+Macrophage	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.21445001757501758	0.020162007720770526	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.23742428440481816	0.08589202585191415	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.2351778486605754	0.08224988412567837	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.23796984796960258	0.08510377487410443	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.23479443040757508	0.09723652895790592	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.1850441241132353	0.11374837154996272	2	False
+Macrophage	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.10373889228055894	0.04863997220845092	2	False
+Macrophage	subclass	seurat	whole cortex	0.0	50	0.14597521513478684	0.11584218126494927	2	False
+Macrophage	subclass	seurat	whole cortex	0.0	100	0.24017253379789893	0.10096340581983496	2	False
+Macrophage	subclass	seurat	whole cortex	0.0	500	0.24699865849180047	0.10645986026951225	2	False
+Microglia	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.0	0.0	6	True
+Microglia	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.0	0.0	6	True
+Microglia	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.0	0.0	6	True
+Microglia	class	scvi_knn	whole cortex	0.0	50	0.0	0.0	6	True
+Microglia	class	scvi_knn	whole cortex	0.0	100	0.0	0.0	6	True
+Microglia	class	scvi_knn	whole cortex	0.0	500	0.0	0.0	6	True
+Microglia	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.029833553791887124	0.0449976126887183	6	True
+Microglia	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.013227513227513227	0.03240065797332246	6	True
+Microglia	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.0	0.0	6	True
+Microglia	class	scvi_rf	whole cortex	0.0	50	0.0	0.0	6	True
+Microglia	class	scvi_rf	whole cortex	0.0	100	0.009190203859321506	0.022511310087494407	6	True
+Microglia	class	scvi_rf	whole cortex	0.0	500	0.020036764705882355	0.04000010137314145	6	True
+Microglia	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.6278376034172499	0.4889514665738958	6	False
+Microglia	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6143924100578411	0.4801493677065437	6	False
+Microglia	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5742156044024768	0.4598407175172298	6	False
+Microglia	class	seurat	whole cortex	0.0	50	0.25092592592592594	0.40825459054319096	6	True
+Microglia	class	seurat	whole cortex	0.0	100	0.17886650386650385	0.331662390070725	6	True
+Microglia	class	seurat	whole cortex	0.0	500	0.45948826293420114	0.39287174803357655	6	True
+Microglia	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.0	0.0	6	True
+Microglia	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.0	0.0	6	True
+Microglia	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.0	0.0	6	True
+Microglia	subclass	scvi_knn	whole cortex	0.0	50	0.0	0.0	6	True
+Microglia	subclass	scvi_knn	whole cortex	0.0	100	0.0	0.0	6	True
+Microglia	subclass	scvi_knn	whole cortex	0.0	500	0.0	0.0	6	True
+Microglia	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.029833553791887124	0.0449976126887183	6	True
+Microglia	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.013227513227513227	0.03240065797332246	6	True
+Microglia	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.0	0.0	6	True
+Microglia	subclass	scvi_rf	whole cortex	0.0	50	0.0	0.0	6	True
+Microglia	subclass	scvi_rf	whole cortex	0.0	100	0.009190203859321506	0.022511310087494407	6	True
+Microglia	subclass	scvi_rf	whole cortex	0.0	500	0.020036764705882355	0.04000010137314145	6	True
+Microglia	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.6278376034172499	0.4889514665738958	6	False
+Microglia	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6143924100578411	0.4801493677065437	6	False
+Microglia	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5742156044024768	0.4598407175172298	6	False
+Microglia	subclass	seurat	whole cortex	0.0	50	0.25092592592592594	0.40825459054319096	6	True
+Microglia	subclass	seurat	whole cortex	0.0	100	0.17886650386650385	0.331662390070725	6	True
+Microglia	subclass	seurat	whole cortex	0.0	500	0.45948826293420114	0.39287174803357655	6	True
+Neural stem cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.5502857914161201	0.19603903863629546	2	False
+Neural stem cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.5548557237390169	0.15903717936694053	2	False
+Neural stem cell	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5143744629855741	0.09190261686789077	2	False
+Neural stem cell	class	scvi_knn	whole cortex	0.0	50	0.45223767107825075	0.12541890402510603	2	False
+Neural stem cell	class	scvi_knn	whole cortex	0.0	100	0.4408708575375242	0.1696939413550149	2	False
+Neural stem cell	class	scvi_knn	whole cortex	0.0	500	0.47989926739926736	0.09071946890497735	2	False
+Neural stem cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.3366931053805905	0.11012640023328218	2	False
+Neural stem cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.3372925841297708	0.10616852368082091	2	False
+Neural stem cell	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.4524755663958781	0.1634904374023029	2	False
+Neural stem cell	class	scvi_rf	whole cortex	0.0	50	0.37228182922955727	0.13029501885600717	2	False
+Neural stem cell	class	scvi_rf	whole cortex	0.0	100	0.4101531545015975	0.10138725571229613	2	False
+Neural stem cell	class	scvi_rf	whole cortex	0.0	500	0.32487706835922364	0.11041337662898258	2	False
+Neural stem cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.32823090510684777	0.16137489154610465	2	False
+Neural stem cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.4079993778363344	0.1859350027618702	2	False
+Neural stem cell	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.30176886558355487	0.12505258203019334	2	False
+Neural stem cell	class	seurat	whole cortex	0.0	50	0.07193223443223443	0.10172754150586685	2	False
+Neural stem cell	class	seurat	whole cortex	0.0	100	0.0772452855786189	0.06559276375475537	2	False
+Neural stem cell	class	seurat	whole cortex	0.0	500	0.2889012060064691	0.0035224317624174086	2	False
+Neural stem cell	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.5502857914161201	0.19603903863629546	2	False
+Neural stem cell	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.5548557237390169	0.15903717936694053	2	False
+Neural stem cell	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5143744629855741	0.09190261686789077	2	False
+Neural stem cell	family	scvi_knn	whole cortex	0.0	50	0.45223767107825075	0.12541890402510603	2	False
+Neural stem cell	family	scvi_knn	whole cortex	0.0	100	0.4408708575375242	0.1696939413550149	2	False
+Neural stem cell	family	scvi_knn	whole cortex	0.0	500	0.47989926739926736	0.09071946890497735	2	False
+Neural stem cell	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.3366931053805905	0.11012640023328218	2	False
+Neural stem cell	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.3372925841297708	0.10616852368082091	2	False
+Neural stem cell	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.4524755663958781	0.1634904374023029	2	False
+Neural stem cell	family	scvi_rf	whole cortex	0.0	50	0.37228182922955727	0.13029501885600717	2	False
+Neural stem cell	family	scvi_rf	whole cortex	0.0	100	0.4101531545015975	0.10138725571229613	2	False
+Neural stem cell	family	scvi_rf	whole cortex	0.0	500	0.32487706835922364	0.11041337662898258	2	False
+Neural stem cell	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.32823090510684777	0.16137489154610465	2	False
+Neural stem cell	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.4079993778363344	0.1859350027618702	2	False
+Neural stem cell	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.30176886558355487	0.12505258203019334	2	False
+Neural stem cell	family	seurat	whole cortex	0.0	50	0.07193223443223443	0.10172754150586685	2	False
+Neural stem cell	family	seurat	whole cortex	0.0	100	0.0772452855786189	0.06559276375475537	2	False
+Neural stem cell	family	seurat	whole cortex	0.0	500	0.2889012060064691	0.0035224317624174086	2	False
+Neural stem cell	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.5502857914161201	0.19603903863629546	2	False
+Neural stem cell	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.5548557237390169	0.15903717936694053	2	False
+Neural stem cell	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5143744629855741	0.09190261686789077	2	False
+Neural stem cell	global	scvi_knn	whole cortex	0.0	50	0.45223767107825075	0.12541890402510603	2	False
+Neural stem cell	global	scvi_knn	whole cortex	0.0	100	0.4408708575375242	0.1696939413550149	2	False
+Neural stem cell	global	scvi_knn	whole cortex	0.0	500	0.47989926739926736	0.09071946890497735	2	False
+Neural stem cell	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.3366931053805905	0.11012640023328218	2	False
+Neural stem cell	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.3372925841297708	0.10616852368082091	2	False
+Neural stem cell	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.4524755663958781	0.1634904374023029	2	False
+Neural stem cell	global	scvi_rf	whole cortex	0.0	50	0.37228182922955727	0.13029501885600717	2	False
+Neural stem cell	global	scvi_rf	whole cortex	0.0	100	0.4101531545015975	0.10138725571229613	2	False
+Neural stem cell	global	scvi_rf	whole cortex	0.0	500	0.32487706835922364	0.11041337662898258	2	False
+Neural stem cell	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.32823090510684777	0.16137489154610465	2	False
+Neural stem cell	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.4079993778363344	0.1859350027618702	2	False
+Neural stem cell	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.30176886558355487	0.12505258203019334	2	False
+Neural stem cell	global	seurat	whole cortex	0.0	50	0.07193223443223443	0.10172754150586685	2	False
+Neural stem cell	global	seurat	whole cortex	0.0	100	0.0772452855786189	0.06559276375475537	2	False
+Neural stem cell	global	seurat	whole cortex	0.0	500	0.2889012060064691	0.0035224317624174086	2	False
+Neural stem cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.5502857914161201	0.19603903863629546	2	False
+Neural stem cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.5548557237390169	0.15903717936694053	2	False
+Neural stem cell	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.5143744629855741	0.09190261686789077	2	False
+Neural stem cell	subclass	scvi_knn	whole cortex	0.0	50	0.45223767107825075	0.12541890402510603	2	False
+Neural stem cell	subclass	scvi_knn	whole cortex	0.0	100	0.4408708575375242	0.1696939413550149	2	False
+Neural stem cell	subclass	scvi_knn	whole cortex	0.0	500	0.47989926739926736	0.09071946890497735	2	False
+Neural stem cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.3366931053805905	0.11012640023328218	2	False
+Neural stem cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.3372925841297708	0.10616852368082091	2	False
+Neural stem cell	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.4524755663958781	0.1634904374023029	2	False
+Neural stem cell	subclass	scvi_rf	whole cortex	0.0	50	0.37228182922955727	0.13029501885600717	2	False
+Neural stem cell	subclass	scvi_rf	whole cortex	0.0	100	0.4101531545015975	0.10138725571229613	2	False
+Neural stem cell	subclass	scvi_rf	whole cortex	0.0	500	0.32487706835922364	0.11041337662898258	2	False
+Neural stem cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.32823090510684777	0.16137489154610465	2	False
+Neural stem cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.4079993778363344	0.1859350027618702	2	False
+Neural stem cell	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.30176886558355487	0.12505258203019334	2	False
+Neural stem cell	subclass	seurat	whole cortex	0.0	50	0.07193223443223443	0.10172754150586685	2	False
+Neural stem cell	subclass	seurat	whole cortex	0.0	100	0.0772452855786189	0.06559276375475537	2	False
+Neural stem cell	subclass	seurat	whole cortex	0.0	500	0.2889012060064691	0.0035224317624174086	2	False
+Neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.821367556234904	0.19969128247453125	6	False
+Neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8409753095419004	0.1930025557694475	6	False
+Neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8555150193692868	0.19460721539991366	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8357512626596025	0.23787124055443412	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8471502340646447	0.22204444778674087	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8467132044884546	0.22444321995947047	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.7826638433958082	0.30575341115218024	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8032178440877118	0.2765998289592391	6	False
+Neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7925541080211337	0.2880449835847872	6	False
+Neuron	global	scvi_knn	whole cortex	0.0	50	0.8610957540404445	0.19821363931766445	6	False
+Neuron	global	scvi_knn	whole cortex	0.0	100	0.8705011823918255	0.1869749240136283	6	False
+Neuron	global	scvi_knn	whole cortex	0.0	500	0.8763734143565958	0.1755036799624343	6	False
+Neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.798090933695425	0.22635888419498792	6	False
+Neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8609660748479865	0.17766553268071028	6	False
+Neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8610232814447398	0.1888605524469317	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.838151528823094	0.24220143327316557	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.827471027532264	0.24835911423298657	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8278576057513033	0.24906661412628678	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.749530164551531	0.2905627833807708	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.7579129003104478	0.2871531497726343	6	False
+Neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.7679958505387008	0.2943357890753204	6	False
+Neuron	global	scvi_rf	whole cortex	0.0	50	0.866955720327027	0.188137442044782	6	False
+Neuron	global	scvi_rf	whole cortex	0.0	100	0.8837649027452873	0.16994013862986646	6	False
+Neuron	global	scvi_rf	whole cortex	0.0	500	0.8980794559978923	0.14867838544072634	6	False
+Neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.8369966437726344	0.24433173732683014	6	False
+Neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.8425038476983849	0.2270247337164162	6	False
+Neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.8813339490179858	0.1717155375654133	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8901618931755766	0.1760101231688763	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8906077331664579	0.17877969452157835	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8823620748151547	0.19225185815670875	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8038624615231367	0.30911920494052036	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.7693350788310084	0.34997784861123105	6	False
+Neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.719816215768521	0.4038899967809814	6	False
+Neuron	global	seurat	whole cortex	0.0	50	0.6719197753540014	0.33223714267555543	6	False
+Neuron	global	seurat	whole cortex	0.0	100	0.8716165461751455	0.16603160959377541	6	False
+Neuron	global	seurat	whole cortex	0.0	500	0.912946583339286	0.12953892957504554	6	False
+Non-neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9487729609968018	0.03761435351350084	7	False
+Non-neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9546853770214547	0.03250623092114549	7	False
+Non-neuron	global	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9570586031405407	0.03338951169051274	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9709283782435849	0.021423996349488505	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9750660258603595	0.019887962559942806	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9744311728867242	0.021187192562426647	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9431708943115028	0.04995448428490594	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9533262504082877	0.03557369703011925	7	False
+Non-neuron	global	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.948523725517626	0.04005556578918373	7	False
+Non-neuron	global	scvi_knn	whole cortex	0.0	50	0.9700810779417097	0.020342620000260932	7	False
+Non-neuron	global	scvi_knn	whole cortex	0.0	100	0.9787303794576	0.01805198257486666	7	False
+Non-neuron	global	scvi_knn	whole cortex	0.0	500	0.9768448780761431	0.017181098363532158	7	False
+Non-neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9144661840799255	0.04118337971168642	7	False
+Non-neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9308622773105055	0.03960594720671635	7	False
+Non-neuron	global	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9571900932207801	0.022841544322261233	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9737027356543496	0.020518575289351876	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9696443573237931	0.025408506404705447	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9666850637711546	0.02514132600133551	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8918069840456864	0.08487337725357949	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.924177267870174	0.03854618565678506	7	False
+Non-neuron	global	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9307102937349211	0.04097042463230485	7	False
+Non-neuron	global	scvi_rf	whole cortex	0.0	50	0.9598296445135036	0.02774299262154777	7	False
+Non-neuron	global	scvi_rf	whole cortex	0.0	100	0.9716568931434993	0.019189626913410803	7	False
+Non-neuron	global	scvi_rf	whole cortex	0.0	500	0.9525975426055461	0.032852480202875546	7	False
+Non-neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9441269693902979	0.05215454355694035	7	False
+Non-neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9698769497167744	0.030611016540745144	7	False
+Non-neuron	global	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9746172047082414	0.03012305123146995	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9880375438599719	0.014614606775241748	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9897564603869257	0.012151754743435916	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9918830014561246	0.010151940382176669	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.9703207376609305	0.04845614008309804	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9379429117188386	0.08932347107183634	7	False
+Non-neuron	global	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8343895617264254	0.23535373550153568	7	False
+Non-neuron	global	seurat	whole cortex	0.0	50	0.8839689302663374	0.07377707969691097	7	False
+Non-neuron	global	seurat	whole cortex	0.0	100	0.9578540300736165	0.035282692996994394	7	False
+Non-neuron	global	seurat	whole cortex	0.0	500	0.9855369773989979	0.010036394520261095	7	False
+OPC	class	scvi_knn	whole cortex	0.0	50	0.2681685046369055	0.2889911600921388	6	True
+OPC	class	scvi_knn	whole cortex	0.0	100	0.2770114412600383	0.2885671978593911	6	True
+OPC	class	scvi_knn	whole cortex	0.0	500	0.24311413145164193	0.2943653668468229	6	True
+OPC	class	scvi_rf	whole cortex	0.0	50	0.012121212121212121	0.02969078476100822	6	True
+OPC	class	scvi_rf	whole cortex	0.0	100	0.156162229173241	0.21579093722984485	6	True
+OPC	class	scvi_rf	whole cortex	0.0	500	0.02108736171236171	0.045409253879217897	6	True
+OPC	class	seurat	whole cortex	0.0	50	0.19912706441152087	0.167359732361098	6	True
+OPC	class	seurat	whole cortex	0.0	100	0.0	0.0	6	True
+OPC	class	seurat	whole cortex	0.0	500	0.0	0.0	6	True
+OPC	family	scvi_knn	whole cortex	0.0	50	0.2681685046369055	0.2889911600921388	6	True
+OPC	family	scvi_knn	whole cortex	0.0	100	0.2770114412600383	0.2885671978593911	6	True
+OPC	family	scvi_knn	whole cortex	0.0	500	0.24311413145164193	0.2943653668468229	6	True
+OPC	family	scvi_rf	whole cortex	0.0	50	0.012121212121212121	0.02969078476100822	6	True
+OPC	family	scvi_rf	whole cortex	0.0	100	0.156162229173241	0.21579093722984485	6	True
+OPC	family	scvi_rf	whole cortex	0.0	500	0.02108736171236171	0.045409253879217897	6	True
+OPC	family	seurat	whole cortex	0.0	50	0.19912706441152087	0.167359732361098	6	True
+OPC	family	seurat	whole cortex	0.0	100	0.0	0.0	6	True
+OPC	family	seurat	whole cortex	0.0	500	0.0	0.0	6	True
+OPC	subclass	scvi_knn	whole cortex	0.0	50	0.2681685046369055	0.2889911600921388	6	True
+OPC	subclass	scvi_knn	whole cortex	0.0	100	0.2770114412600383	0.2885671978593911	6	True
+OPC	subclass	scvi_knn	whole cortex	0.0	500	0.24311413145164193	0.2943653668468229	6	True
+OPC	subclass	scvi_rf	whole cortex	0.0	50	0.012121212121212121	0.02969078476100822	6	True
+OPC	subclass	scvi_rf	whole cortex	0.0	100	0.156162229173241	0.21579093722984485	6	True
+OPC	subclass	scvi_rf	whole cortex	0.0	500	0.02108736171236171	0.045409253879217897	6	True
+OPC	subclass	seurat	whole cortex	0.0	50	0.19912706441152087	0.167359732361098	6	True
+OPC	subclass	seurat	whole cortex	0.0	100	0.0	0.0	6	True
+OPC	subclass	seurat	whole cortex	0.0	500	0.0	0.0	6	True
+Oligodendrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9451079141822851	0.06719943461719878	6	False
+Oligodendrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9496620345605075	0.06162115379733208	6	False
+Oligodendrocyte	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9345719675974195	0.046905897724848024	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8510997835412554	0.07136541128259351	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8509069937048773	0.07323943380604492	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8440051211634216	0.07607093626815968	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8113515722145381	0.09096850265372339	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8344858912500855	0.08098506180441925	6	False
+Oligodendrocyte	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8278188400004275	0.08161114715004528	6	False
+Oligodendrocyte	class	scvi_knn	whole cortex	0.0	50	0.8948832319610824	0.053792455505287086	6	False
+Oligodendrocyte	class	scvi_knn	whole cortex	0.0	100	0.8746309943959205	0.06436288530572734	6	False
+Oligodendrocyte	class	scvi_knn	whole cortex	0.0	500	0.8821539386890686	0.0672909972519019	6	False
+Oligodendrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9254598890175302	0.06373339484654497	6	False
+Oligodendrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9601081072657792	0.03825035251746318	6	False
+Oligodendrocyte	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9109960104269405	0.053997915574580786	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8330027308665334	0.07967779694289023	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8134941863693949	0.09661215460932057	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8140639665928276	0.08881800436046995	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.5218740490878943	0.2375823920736256	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.5931466578397474	0.16404646310303786	6	False
+Oligodendrocyte	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6888502636456608	0.11666499876470161	6	False
+Oligodendrocyte	class	scvi_rf	whole cortex	0.0	50	0.8702000422194245	0.05647320091215571	6	False
+Oligodendrocyte	class	scvi_rf	whole cortex	0.0	100	0.8865445411450382	0.059538918979022484	6	False
+Oligodendrocyte	class	scvi_rf	whole cortex	0.0	500	0.8853514316234904	0.05888244326981323	6	False
+Oligodendrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9672070297144973	0.01884737772844659	6	False
+Oligodendrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9740733919731775	0.02948514220545841	6	False
+Oligodendrocyte	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9630605533015998	0.028368021747994306	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8372522037927338	0.08403711923985767	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8347073965728767	0.08765288640009	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8335131352351938	0.0812188996587892	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8397152016339128	0.07585437076957766	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8224384163422233	0.07859846059130865	6	False
+Oligodendrocyte	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6343239534508404	0.2564115698184589	6	False
+Oligodendrocyte	class	seurat	whole cortex	0.0	50	0.8438086257130623	0.22924609117072745	6	False
+Oligodendrocyte	class	seurat	whole cortex	0.0	100	0.8493677879066476	0.06880618771922029	6	False
+Oligodendrocyte	class	seurat	whole cortex	0.0	500	0.8124122908425148	0.0919459252112359	6	False
+Oligodendrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9451079141822851	0.06719943461719878	6	False
+Oligodendrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9496620345605075	0.06162115379733208	6	False
+Oligodendrocyte	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9345719675974195	0.046905897724848024	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8510997835412554	0.07136541128259351	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8509069937048773	0.07323943380604492	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8440051211634216	0.07607093626815968	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8113515722145381	0.09096850265372339	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8344858912500855	0.08098506180441925	6	False
+Oligodendrocyte	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8278188400004275	0.08161114715004528	6	False
+Oligodendrocyte	family	scvi_knn	whole cortex	0.0	50	0.8948832319610824	0.053792455505287086	6	False
+Oligodendrocyte	family	scvi_knn	whole cortex	0.0	100	0.8746309943959205	0.06436288530572734	6	False
+Oligodendrocyte	family	scvi_knn	whole cortex	0.0	500	0.8821539386890686	0.0672909972519019	6	False
+Oligodendrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9254598890175302	0.06373339484654497	6	False
+Oligodendrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9601081072657792	0.03825035251746318	6	False
+Oligodendrocyte	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9109960104269405	0.053997915574580786	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8330027308665334	0.07967779694289023	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8134941863693949	0.09661215460932057	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8140639665928276	0.08881800436046995	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.5218740490878943	0.2375823920736256	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.5931466578397474	0.16404646310303786	6	False
+Oligodendrocyte	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6888502636456608	0.11666499876470161	6	False
+Oligodendrocyte	family	scvi_rf	whole cortex	0.0	50	0.8702000422194245	0.05647320091215571	6	False
+Oligodendrocyte	family	scvi_rf	whole cortex	0.0	100	0.8865445411450382	0.059538918979022484	6	False
+Oligodendrocyte	family	scvi_rf	whole cortex	0.0	500	0.8853514316234904	0.05888244326981323	6	False
+Oligodendrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9672070297144973	0.01884737772844659	6	False
+Oligodendrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9740733919731775	0.02948514220545841	6	False
+Oligodendrocyte	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9630605533015998	0.028368021747994306	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8372522037927338	0.08403711923985767	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8347073965728767	0.08765288640009	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8335131352351938	0.0812188996587892	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8397152016339128	0.07585437076957766	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8224384163422233	0.07859846059130865	6	False
+Oligodendrocyte	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6343239534508404	0.2564115698184589	6	False
+Oligodendrocyte	family	seurat	whole cortex	0.0	50	0.8438086257130623	0.22924609117072745	6	False
+Oligodendrocyte	family	seurat	whole cortex	0.0	100	0.8493677879066476	0.06880618771922029	6	False
+Oligodendrocyte	family	seurat	whole cortex	0.0	500	0.8124122908425148	0.0919459252112359	6	False
+Oligodendrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9451079141822851	0.06719943461719878	6	False
+Oligodendrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9496620345605075	0.06162115379733208	6	False
+Oligodendrocyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9345719675974195	0.046905897724848024	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8510997835412554	0.07136541128259351	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8509069937048773	0.07323943380604492	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8440051211634216	0.07607093626815968	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8113515722145381	0.09096850265372339	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8344858912500855	0.08098506180441925	6	False
+Oligodendrocyte	subclass	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8278188400004275	0.08161114715004528	6	False
+Oligodendrocyte	subclass	scvi_knn	whole cortex	0.0	50	0.8948832319610824	0.053792455505287086	6	False
+Oligodendrocyte	subclass	scvi_knn	whole cortex	0.0	100	0.8746309943959205	0.06436288530572734	6	False
+Oligodendrocyte	subclass	scvi_knn	whole cortex	0.0	500	0.8821539386890686	0.0672909972519019	6	False
+Oligodendrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9254598890175302	0.06373339484654497	6	False
+Oligodendrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9601081072657792	0.03825035251746318	6	False
+Oligodendrocyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9109960104269405	0.053997915574580786	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8330027308665334	0.07967779694289023	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8134941863693949	0.09661215460932057	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8140639665928276	0.08881800436046995	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.5218740490878943	0.2375823920736256	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.5931466578397474	0.16404646310303786	6	False
+Oligodendrocyte	subclass	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6888502636456608	0.11666499876470161	6	False
+Oligodendrocyte	subclass	scvi_rf	whole cortex	0.0	50	0.8702000422194245	0.05647320091215571	6	False
+Oligodendrocyte	subclass	scvi_rf	whole cortex	0.0	100	0.8865445411450382	0.059538918979022484	6	False
+Oligodendrocyte	subclass	scvi_rf	whole cortex	0.0	500	0.8853514316234904	0.05888244326981323	6	False
+Oligodendrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9672070297144973	0.01884737772844659	6	False
+Oligodendrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9740733919731775	0.02948514220545841	6	False
+Oligodendrocyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9630605533015998	0.028368021747994306	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8372522037927338	0.08403711923985767	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.8347073965728767	0.08765288640009	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.8335131352351938	0.0812188996587892	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8397152016339128	0.07585437076957766	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8224384163422233	0.07859846059130865	6	False
+Oligodendrocyte	subclass	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6343239534508404	0.2564115698184589	6	False
+Oligodendrocyte	subclass	seurat	whole cortex	0.0	50	0.8438086257130623	0.22924609117072745	6	False
+Oligodendrocyte	subclass	seurat	whole cortex	0.0	100	0.8493677879066476	0.06880618771922029	6	False
+Oligodendrocyte	subclass	seurat	whole cortex	0.0	500	0.8124122908425148	0.0919459252112359	6	False
+Pericyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9333333333333333	0.0	1	False
+Pericyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9333333333333333	0.0	1	False
+Pericyte	subclass	scvi_knn	whole cortex	0.0	50	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_knn	whole cortex	0.0	100	0.8333333333333334	0.0	1	False
+Pericyte	subclass	scvi_knn	whole cortex	0.0	500	0.8333333333333334	0.0	1	False
+Pericyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_rf	whole cortex	0.0	50	0.6000000000000001	0.0	1	False
+Pericyte	subclass	scvi_rf	whole cortex	0.0	100	0.5	0.0	1	False
+Pericyte	subclass	scvi_rf	whole cortex	0.0	500	0.5	0.0	1	False
+Pericyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.6000000000000001	0.0	1	False
+Pericyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.6000000000000001	0.0	1	False
+Pericyte	subclass	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.6000000000000001	0.0	1	False
+Pericyte	subclass	seurat	whole cortex	0.0	50	0.9333333333333333	0.0	1	False
+Pericyte	subclass	seurat	whole cortex	0.0	100	0.6000000000000001	0.0	1	False
+Pericyte	subclass	seurat	whole cortex	0.0	500	0.0	0.0	1	False
+Vascular	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9695267525183225	0.024872464999775603	6	False
+Vascular	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9709974555364417	0.022579522041750906	6	False
+Vascular	class	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9692113305285202	0.027244350447995506	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8970214345011405	0.11712080266213863	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9569768715903239	0.03613524038747313	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.949658962014154	0.04076091127836385	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8639953266466742	0.12810688493266958	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.885267371621786	0.11416854383166665	6	False
+Vascular	class	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8678680516488416	0.110978691000903	6	False
+Vascular	class	scvi_knn	whole cortex	0.0	50	0.9088980304848917	0.12046444039507855	6	False
+Vascular	class	scvi_knn	whole cortex	0.0	100	0.9589516724981423	0.0338763103203882	6	False
+Vascular	class	scvi_knn	whole cortex	0.0	500	0.9582053352459768	0.03159909184541613	6	False
+Vascular	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9496610310584752	0.050919660327992146	6	False
+Vascular	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9671979731447765	0.022707631044836987	6	False
+Vascular	class	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9704695998845839	0.024029400492309883	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9019463525393471	0.1204031420800264	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9547523376499969	0.03625630854618033	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9564939077424278	0.038649244976758444	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.945301421179896	0.05108102703394379	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9601407938611156	0.022725251589057416	6	False
+Vascular	class	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9601651587110331	0.03198384388239383	6	False
+Vascular	class	scvi_rf	whole cortex	0.0	50	0.9670493099660832	0.02837220307452031	6	False
+Vascular	class	scvi_rf	whole cortex	0.0	100	0.9017033586561675	0.11938380175141534	6	False
+Vascular	class	scvi_rf	whole cortex	0.0	500	0.9004671656396428	0.11793793979162416	6	False
+Vascular	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9589028212551133	0.024141838923871353	6	False
+Vascular	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9692322027861916	0.03349839101878228	6	False
+Vascular	class	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9704570635510789	0.032125348935548456	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9063256986429385	0.15928375704260128	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9755017762173508	0.020819188081206964	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9769827329327686	0.020409181075428207	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8696440943942659	0.12893560445607455	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8307893916085778	0.1877888845124026	6	False
+Vascular	class	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6977185790284492	0.296326790424343	6	False
+Vascular	class	seurat	whole cortex	0.0	50	0.865001389943354	0.09694302334187103	6	False
+Vascular	class	seurat	whole cortex	0.0	100	0.9718311954248978	0.018398104648668805	6	False
+Vascular	class	seurat	whole cortex	0.0	500	0.9198572985828348	0.12543698577573825	6	False
+Vascular	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9695267525183225	0.024872464999775603	6	False
+Vascular	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9709974555364417	0.022579522041750906	6	False
+Vascular	family	scvi_knn	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9692113305285202	0.027244350447995506	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.8970214345011405	0.11712080266213863	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9569768715903239	0.03613524038747313	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.949658962014154	0.04076091127836385	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8639953266466742	0.12810688493266958	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.885267371621786	0.11416854383166665	6	False
+Vascular	family	scvi_knn	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.8678680516488416	0.110978691000903	6	False
+Vascular	family	scvi_knn	whole cortex	0.0	50	0.9088980304848917	0.12046444039507855	6	False
+Vascular	family	scvi_knn	whole cortex	0.0	100	0.9589516724981423	0.0338763103203882	6	False
+Vascular	family	scvi_knn	whole cortex	0.0	500	0.9582053352459768	0.03159909184541613	6	False
+Vascular	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9496610310584752	0.050919660327992146	6	False
+Vascular	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9671979731447765	0.022707631044836987	6	False
+Vascular	family	scvi_rf	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9704695998845839	0.024029400492309883	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9019463525393471	0.1204031420800264	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9547523376499969	0.03625630854618033	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9564939077424278	0.038649244976758444	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.945301421179896	0.05108102703394379	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.9601407938611156	0.022725251589057416	6	False
+Vascular	family	scvi_rf	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.9601651587110331	0.03198384388239383	6	False
+Vascular	family	scvi_rf	whole cortex	0.0	50	0.9670493099660832	0.02837220307452031	6	False
+Vascular	family	scvi_rf	whole cortex	0.0	100	0.9017033586561675	0.11938380175141534	6	False
+Vascular	family	scvi_rf	whole cortex	0.0	500	0.9004671656396428	0.11793793979162416	6	False
+Vascular	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	50	0.9589028212551133	0.024141838923871353	6	False
+Vascular	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	100	0.9692322027861916	0.03349839101878228	6	False
+Vascular	family	seurat	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	0.0	500	0.9704570635510789	0.032125348935548456	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	50	0.9063256986429385	0.15928375704260128	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	100	0.9755017762173508	0.020819188081206964	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	0.0	500	0.9769827329327686	0.020409181075428207	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	50	0.8696440943942659	0.12893560445607455	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	100	0.8307893916085778	0.1877888845124026	6	False
+Vascular	family	seurat	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	0.0	500	0.6977185790284492	0.296326790424343	6	False
+Vascular	family	seurat	whole cortex	0.0	50	0.865001389943354	0.09694302334187103	6	False
+Vascular	family	seurat	whole cortex	0.0	100	0.9718311954248978	0.018398104648668805	6	False
+Vascular	family	seurat	whole cortex	0.0	500	0.9198572985828348	0.12543698577573825	6	False

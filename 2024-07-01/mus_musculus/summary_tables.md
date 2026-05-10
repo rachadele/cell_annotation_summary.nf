@@ -456,6 +456,422 @@ Companion to `summary.md`. Full per-cell-type matrices, Pareto configs, referenc
 | OPC | seurat | 0.5 | 0.062 | 0.275 | 0.065 |
 | OPC | seurat | 0.75 | 0.038 | 0.809 | 0.034 |
 
+## Study Variance — Full Hard-Label Tables
+
+_See summary.md → Study Variance for the per-label worst-case summary._
+
+**global — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| global | Neural stem cell | 2 | 0.072 | 0.102 |
+| global | Neural stem cell | 2 | 0.077 | 0.066 |
+| global | Neural stem cell | 2 | 0.289 | 0.004 |
+| global | Neural stem cell | 2 | 0.302 | 0.125 |
+| global | Neural stem cell | 2 | 0.325 | 0.11 |
+| global | Neural stem cell | 2 | 0.328 | 0.161 |
+| global | Neural stem cell | 2 | 0.337 | 0.11 |
+| global | Neural stem cell | 2 | 0.337 | 0.106 |
+| global | Neural stem cell | 2 | 0.372 | 0.13 |
+| global | Neural stem cell | 2 | 0.408 | 0.186 |
+| global | Neural stem cell | 2 | 0.41 | 0.101 |
+| global | Neural stem cell | 2 | 0.441 | 0.17 |
+| global | Neural stem cell | 2 | 0.452 | 0.125 |
+| global | Neural stem cell | 2 | 0.452 | 0.163 |
+| global | Neural stem cell | 2 | 0.48 | 0.091 |
+| global | Neural stem cell | 2 | 0.514 | 0.092 |
+| global | Neural stem cell | 2 | 0.55 | 0.196 |
+| global | Neural stem cell | 2 | 0.555 | 0.159 |
+| global | Neuron | 6 | 0.672 | 0.332 |
+| global | Neuron | 6 | 0.72 | 0.404 |
+| global | Neuron | 6 | 0.75 | 0.291 |
+| global | Neuron | 6 | 0.758 | 0.287 |
+| global | Neuron | 6 | 0.768 | 0.294 |
+| global | Neuron | 6 | 0.769 | 0.35 |
+| global | Neuron | 6 | 0.783 | 0.306 |
+| global | Neuron | 6 | 0.793 | 0.288 |
+| global | Neuron | 6 | 0.798 | 0.226 |
+| global | Neuron | 6 | 0.803 | 0.277 |
+| global | Neuron | 6 | 0.804 | 0.309 |
+| global | Neuron | 6 | 0.827 | 0.248 |
+| global | Neuron | 6 | 0.828 | 0.249 |
+| global | Non-neuron | 7 | 0.834 | 0.235 |
+| global | Neuron | 6 | 0.836 | 0.238 |
+| global | Neuron | 6 | 0.837 | 0.244 |
+| global | Neuron | 6 | 0.838 | 0.242 |
+| global | Neuron | 6 | 0.843 | 0.227 |
+| global | Neuron | 6 | 0.847 | 0.224 |
+| global | Neuron | 6 | 0.847 | 0.222 |
+
+**family — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| family | OPC | 6 | 0.0 | 0.0 |
+| family | OPC | 6 | 0.0 | 0.0 |
+| family | OPC | 6 | 0.012 | 0.03 |
+| family | OPC | 6 | 0.021 | 0.045 |
+| family | Neural stem cell | 2 | 0.072 | 0.102 |
+| family | Neural stem cell | 2 | 0.077 | 0.066 |
+| family | OPC | 6 | 0.156 | 0.216 |
+| family | OPC | 6 | 0.199 | 0.167 |
+| family | OPC | 6 | 0.243 | 0.294 |
+| family | OPC | 6 | 0.268 | 0.289 |
+| family | OPC | 6 | 0.277 | 0.289 |
+| family | Neural stem cell | 2 | 0.289 | 0.004 |
+| family | Neural stem cell | 2 | 0.302 | 0.125 |
+| family | Neural stem cell | 2 | 0.325 | 0.11 |
+| family | Neural stem cell | 2 | 0.328 | 0.161 |
+| family | Neural stem cell | 2 | 0.337 | 0.11 |
+| family | Neural stem cell | 2 | 0.337 | 0.106 |
+| family | Neural stem cell | 2 | 0.372 | 0.13 |
+| family | Neural stem cell | 2 | 0.408 | 0.186 |
+| family | Neural stem cell | 2 | 0.41 | 0.101 |
+| family | Neural stem cell | 2 | 0.441 | 0.17 |
+| family | Neural stem cell | 2 | 0.452 | 0.125 |
+| family | Neural stem cell | 2 | 0.452 | 0.163 |
+| family | Neural stem cell | 2 | 0.48 | 0.091 |
+| family | Neural stem cell | 2 | 0.514 | 0.092 |
+| family | Oligodendrocyte | 6 | 0.522 | 0.238 |
+| family | Neural stem cell | 2 | 0.55 | 0.196 |
+| family | Neural stem cell | 2 | 0.555 | 0.159 |
+| family | Oligodendrocyte | 6 | 0.593 | 0.164 |
+| family | GABAergic | 4 | 0.628 | 0.26 |
+| family | Glutamatergic | 6 | 0.628 | 0.392 |
+| family | Oligodendrocyte | 6 | 0.634 | 0.256 |
+| family | Glutamatergic | 6 | 0.665 | 0.478 |
+| family | Glutamatergic | 6 | 0.686 | 0.414 |
+| family | Oligodendrocyte | 6 | 0.689 | 0.117 |
+| family | Glutamatergic | 6 | 0.694 | 0.461 |
+| family | Glutamatergic | 6 | 0.696 | 0.367 |
+| family | Vascular | 6 | 0.698 | 0.296 |
+| family | Glutamatergic | 6 | 0.699 | 0.418 |
+| family | Glutamatergic | 6 | 0.705 | 0.422 |
+| family | Glutamatergic | 6 | 0.707 | 0.427 |
+| family | Glutamatergic | 6 | 0.721 | 0.404 |
+| family | Glutamatergic | 6 | 0.723 | 0.403 |
+| family | GABAergic | 4 | 0.725 | 0.222 |
+| family | Glutamatergic | 6 | 0.726 | 0.423 |
+| family | GABAergic | 4 | 0.737 | 0.143 |
+| family | Glutamatergic | 6 | 0.738 | 0.383 |
+| family | Glutamatergic | 6 | 0.738 | 0.382 |
+| family | Glutamatergic | 6 | 0.74 | 0.372 |
+| family | Glutamatergic | 6 | 0.741 | 0.388 |
+| family | Glutamatergic | 6 | 0.743 | 0.38 |
+| family | GABAergic | 4 | 0.746 | 0.141 |
+| family | Glutamatergic | 6 | 0.754 | 0.361 |
+| family | Glutamatergic | 6 | 0.756 | 0.364 |
+| family | Glutamatergic | 6 | 0.757 | 0.359 |
+| family | Glutamatergic | 6 | 0.758 | 0.359 |
+| family | Glutamatergic | 6 | 0.759 | 0.368 |
+| family | Glutamatergic | 6 | 0.76 | 0.367 |
+| family | Glutamatergic | 6 | 0.765 | 0.364 |
+| family | Glutamatergic | 6 | 0.767 | 0.344 |
+| family | CNS macrophage | 6 | 0.772 | 0.333 |
+| family | Glutamatergic | 6 | 0.778 | 0.34 |
+| family | Glutamatergic | 6 | 0.797 | 0.299 |
+| family | Glutamatergic | 6 | 0.799 | 0.314 |
+| family | Glutamatergic | 6 | 0.802 | 0.3 |
+| family | Glutamatergic | 6 | 0.803 | 0.29 |
+| family | GABAergic | 4 | 0.807 | 0.307 |
+| family | Glutamatergic | 6 | 0.81 | 0.269 |
+| family | Glutamatergic | 6 | 0.826 | 0.263 |
+| family | Oligodendrocyte | 6 | 0.844 | 0.229 |
+| family | Glutamatergic | 6 | 0.845 | 0.235 |
+| family | Glutamatergic | 6 | 0.852 | 0.222 |
+| family | Glutamatergic | 6 | 0.855 | 0.219 |
+
+**class — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Cajal-Retzius cell | 2 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | OPC | 6 | 0.0 | 0.0 |
+| class | OPC | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Microglia | 6 | 0.0 | 0.0 |
+| class | Macrophage | 2 | 0.006 | 0.009 |
+| class | Hippocampal neuron | 1 | 0.007 | 0.0 |
+| class | Microglia | 6 | 0.009 | 0.023 |
+| class | OPC | 6 | 0.012 | 0.03 |
+| class | Microglia | 6 | 0.013 | 0.032 |
+| class | Macrophage | 2 | 0.014 | 0.02 |
+| class | Microglia | 6 | 0.02 | 0.04 |
+| class | OPC | 6 | 0.021 | 0.045 |
+| class | Cajal-Retzius cell | 2 | 0.028 | 0.039 |
+| class | Microglia | 6 | 0.03 | 0.045 |
+| class | Cajal-Retzius cell | 2 | 0.037 | 0.052 |
+| class | Cajal-Retzius cell | 2 | 0.056 | 0.079 |
+| class | Neural stem cell | 2 | 0.072 | 0.102 |
+| class | Neural stem cell | 2 | 0.077 | 0.066 |
+| class | Macrophage | 2 | 0.104 | 0.049 |
+| class | Macrophage | 2 | 0.146 | 0.116 |
+| class | OPC | 6 | 0.156 | 0.216 |
+| class | Macrophage | 2 | 0.162 | 0.078 |
+| class | Macrophage | 2 | 0.174 | 0.054 |
+| class | Macrophage | 2 | 0.175 | 0.1 |
+| class | Microglia | 6 | 0.179 | 0.332 |
+| class | Macrophage | 2 | 0.18 | 0.08 |
+| class | Macrophage | 2 | 0.181 | 0.054 |
+| class | Macrophage | 2 | 0.185 | 0.114 |
+| class | OPC | 6 | 0.199 | 0.167 |
+| class | Macrophage | 2 | 0.208 | 0.103 |
+| class | Macrophage | 2 | 0.211 | 0.078 |
+| class | Macrophage | 2 | 0.214 | 0.02 |
+| class | Macrophage | 2 | 0.221 | 0.072 |
+| class | Macrophage | 2 | 0.223 | 0.086 |
+| class | Macrophage | 2 | 0.223 | 0.104 |
+| class | Macrophage | 2 | 0.225 | 0.088 |
+| class | Macrophage | 2 | 0.228 | 0.085 |
+| class | Macrophage | 2 | 0.229 | 0.084 |
+| class | Macrophage | 2 | 0.23 | 0.095 |
+| class | Macrophage | 2 | 0.231 | 0.086 |
+| class | Macrophage | 2 | 0.234 | 0.081 |
+| class | Macrophage | 2 | 0.235 | 0.097 |
+| class | Macrophage | 2 | 0.235 | 0.082 |
+| class | Macrophage | 2 | 0.237 | 0.098 |
+| class | Macrophage | 2 | 0.238 | 0.085 |
+| class | Macrophage | 2 | 0.239 | 0.088 |
+| class | OPC | 6 | 0.243 | 0.294 |
+| class | Macrophage | 2 | 0.244 | 0.106 |
+| class | Macrophage | 2 | 0.244 | 0.097 |
+| class | Macrophage | 2 | 0.248 | 0.107 |
+| class | Macrophage | 2 | 0.249 | 0.095 |
+| class | Macrophage | 2 | 0.249 | 0.099 |
+| class | Cajal-Retzius cell | 2 | 0.25 | 0.354 |
+| class | Cajal-Retzius cell | 2 | 0.25 | 0.354 |
+| class | Microglia | 6 | 0.251 | 0.408 |
+| class | Macrophage | 2 | 0.256 | 0.087 |
+| class | Macrophage | 2 | 0.26 | 0.085 |
+| class | Macrophage | 2 | 0.262 | 0.091 |
+| class | Macrophage | 2 | 0.263 | 0.09 |
+| class | OPC | 6 | 0.268 | 0.289 |
+| class | OPC | 6 | 0.277 | 0.289 |
+| class | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| class | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| class | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| class | Neural stem cell | 2 | 0.289 | 0.004 |
+| class | Neural stem cell | 2 | 0.302 | 0.125 |
+| class | Neural stem cell | 2 | 0.325 | 0.11 |
+| class | Neural stem cell | 2 | 0.328 | 0.161 |
+| class | Cajal-Retzius cell | 2 | 0.331 | 0.238 |
+| class | Neural stem cell | 2 | 0.337 | 0.11 |
+| class | Neural stem cell | 2 | 0.337 | 0.106 |
+| class | Cajal-Retzius cell | 2 | 0.37 | 0.183 |
+| class | Cajal-Retzius cell | 2 | 0.37 | 0.183 |
+| class | Neural stem cell | 2 | 0.372 | 0.13 |
+| class | Cajal-Retzius cell | 2 | 0.387 | 0.16 |
+| class | Neural stem cell | 2 | 0.408 | 0.186 |
+| class | Neural stem cell | 2 | 0.41 | 0.101 |
+| class | Cajal-Retzius cell | 2 | 0.426 | 0.105 |
+| class | Neural stem cell | 2 | 0.441 | 0.17 |
+| class | Neural stem cell | 2 | 0.452 | 0.125 |
+| class | Neural stem cell | 2 | 0.452 | 0.163 |
+| class | Microglia | 6 | 0.459 | 0.393 |
+| class | Neural stem cell | 2 | 0.48 | 0.091 |
+| class | Neural stem cell | 2 | 0.514 | 0.092 |
+| class | Oligodendrocyte | 6 | 0.522 | 0.238 |
+| class | Cajal-Retzius cell | 2 | 0.537 | 0.655 |
+| class | Neural stem cell | 2 | 0.55 | 0.196 |
+| class | Neural stem cell | 2 | 0.555 | 0.159 |
+| class | Cajal-Retzius cell | 2 | 0.565 | 0.615 |
+| class | Microglia | 6 | 0.574 | 0.46 |
+| class | Oligodendrocyte | 6 | 0.593 | 0.164 |
+| class | Microglia | 6 | 0.614 | 0.48 |
+| class | Cajal-Retzius cell | 2 | 0.62 | 0.537 |
+| class | Microglia | 6 | 0.628 | 0.489 |
+| class | Oligodendrocyte | 6 | 0.634 | 0.256 |
+| class | Cajal-Retzius cell | 2 | 0.637 | 0.513 |
+| class | Cajal-Retzius cell | 2 | 0.676 | 0.458 |
+| class | Oligodendrocyte | 6 | 0.689 | 0.117 |
+| class | Cajal-Retzius cell | 2 | 0.693 | 0.435 |
+| class | Vascular | 6 | 0.698 | 0.296 |
+| class | Cajal-Retzius cell | 2 | 0.713 | 0.406 |
+| class | Cajal-Retzius cell | 2 | 0.748 | 0.356 |
+| class | Cajal-Retzius cell | 2 | 0.748 | 0.356 |
+| class | Cajal-Retzius cell | 2 | 0.767 | 0.33 |
+| class | Cajal-Retzius cell | 2 | 0.769 | 0.327 |
+| class | Cajal-Retzius cell | 2 | 0.841 | 0.225 |
+| class | Cajal-Retzius cell | 2 | 0.841 | 0.225 |
+| class | Oligodendrocyte | 6 | 0.844 | 0.229 |
+
+**subclass — full hard-label table (one row per config):**
+
+| key | label | n_studies | mean_f1 | std_f1 |
+| --- | --- | --- | --- | --- |
+| subclass | Pericyte | 1 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | Microglia | 6 | 0.0 | 0.0 |
+| subclass | CA3 | 1 | 0.0 | 0.0 |
+| subclass | DG | 1 | 0.0 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.0 | 0.0 |
+| subclass | OPC | 6 | 0.0 | 0.0 |
+| subclass | OPC | 6 | 0.0 | 0.0 |
+| subclass | Macrophage | 2 | 0.006 | 0.009 |
+| subclass | Microglia | 6 | 0.009 | 0.023 |
+| subclass | OPC | 6 | 0.012 | 0.03 |
+| subclass | Microglia | 6 | 0.013 | 0.032 |
+| subclass | Macrophage | 2 | 0.014 | 0.02 |
+| subclass | Microglia | 6 | 0.02 | 0.04 |
+| subclass | OPC | 6 | 0.021 | 0.045 |
+| subclass | Cajal-Retzius cell | 2 | 0.028 | 0.039 |
+| subclass | Microglia | 6 | 0.03 | 0.045 |
+| subclass | Cajal-Retzius cell | 2 | 0.037 | 0.052 |
+| subclass | Cajal-Retzius cell | 2 | 0.056 | 0.079 |
+| subclass | Neural stem cell | 2 | 0.072 | 0.102 |
+| subclass | Neural stem cell | 2 | 0.077 | 0.066 |
+| subclass | Macrophage | 2 | 0.104 | 0.049 |
+| subclass | CA1-ProS | 1 | 0.113 | 0.0 |
+| subclass | Macrophage | 2 | 0.146 | 0.116 |
+| subclass | OPC | 6 | 0.156 | 0.216 |
+| subclass | Macrophage | 2 | 0.162 | 0.078 |
+| subclass | Macrophage | 2 | 0.174 | 0.054 |
+| subclass | Macrophage | 2 | 0.175 | 0.1 |
+| subclass | Microglia | 6 | 0.179 | 0.332 |
+| subclass | Macrophage | 2 | 0.18 | 0.08 |
+| subclass | Macrophage | 2 | 0.181 | 0.054 |
+| subclass | Macrophage | 2 | 0.185 | 0.114 |
+| subclass | OPC | 6 | 0.199 | 0.167 |
+| subclass | Macrophage | 2 | 0.208 | 0.103 |
+| subclass | Macrophage | 2 | 0.211 | 0.078 |
+| subclass | Macrophage | 2 | 0.214 | 0.02 |
+| subclass | Macrophage | 2 | 0.221 | 0.072 |
+| subclass | Macrophage | 2 | 0.223 | 0.104 |
+| subclass | Macrophage | 2 | 0.223 | 0.086 |
+| subclass | Macrophage | 2 | 0.225 | 0.088 |
+| subclass | Macrophage | 2 | 0.228 | 0.085 |
+| subclass | Macrophage | 2 | 0.229 | 0.084 |
+| subclass | Macrophage | 2 | 0.23 | 0.095 |
+| subclass | Macrophage | 2 | 0.231 | 0.086 |
+| subclass | Macrophage | 2 | 0.232 | 0.097 |
+| subclass | Macrophage | 2 | 0.234 | 0.081 |
+| subclass | Macrophage | 2 | 0.235 | 0.097 |
+| subclass | Macrophage | 2 | 0.235 | 0.082 |
+| subclass | Macrophage | 2 | 0.236 | 0.087 |
+| subclass | Macrophage | 2 | 0.237 | 0.086 |
+| subclass | Macrophage | 2 | 0.238 | 0.085 |
+| subclass | Macrophage | 2 | 0.239 | 0.092 |
+| subclass | Macrophage | 2 | 0.24 | 0.101 |
+| subclass | OPC | 6 | 0.243 | 0.294 |
+| subclass | Macrophage | 2 | 0.243 | 0.077 |
+| subclass | Macrophage | 2 | 0.246 | 0.079 |
+| subclass | Macrophage | 2 | 0.247 | 0.092 |
+| subclass | Macrophage | 2 | 0.247 | 0.106 |
+| subclass | Macrophage | 2 | 0.247 | 0.08 |
+| subclass | Macrophage | 2 | 0.247 | 0.08 |
+| subclass | Cajal-Retzius cell | 2 | 0.25 | 0.354 |
+| subclass | Cajal-Retzius cell | 2 | 0.25 | 0.354 |
+| subclass | Microglia | 6 | 0.251 | 0.408 |
+| subclass | OPC | 6 | 0.268 | 0.289 |
+| subclass | OPC | 6 | 0.277 | 0.289 |
+| subclass | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| subclass | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| subclass | Cajal-Retzius cell | 2 | 0.287 | 0.301 |
+| subclass | Neural stem cell | 2 | 0.289 | 0.004 |
+| subclass | Neural stem cell | 2 | 0.302 | 0.125 |
+| subclass | Neural stem cell | 2 | 0.325 | 0.11 |
+| subclass | Neural stem cell | 2 | 0.328 | 0.161 |
+| subclass | CA1-ProS | 1 | 0.329 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.331 | 0.238 |
+| subclass | Neural stem cell | 2 | 0.337 | 0.11 |
+| subclass | Neural stem cell | 2 | 0.337 | 0.106 |
+| subclass | Cajal-Retzius cell | 2 | 0.37 | 0.183 |
+| subclass | Cajal-Retzius cell | 2 | 0.37 | 0.183 |
+| subclass | Neural stem cell | 2 | 0.372 | 0.13 |
+| subclass | Cajal-Retzius cell | 2 | 0.387 | 0.16 |
+| subclass | Neural stem cell | 2 | 0.408 | 0.186 |
+| subclass | Neural stem cell | 2 | 0.41 | 0.101 |
+| subclass | Cajal-Retzius cell | 2 | 0.426 | 0.105 |
+| subclass | Neural stem cell | 2 | 0.441 | 0.17 |
+| subclass | Neural stem cell | 2 | 0.452 | 0.125 |
+| subclass | Neural stem cell | 2 | 0.452 | 0.163 |
+| subclass | Microglia | 6 | 0.459 | 0.393 |
+| subclass | CA1-ProS | 1 | 0.472 | 0.0 |
+| subclass | CA3 | 1 | 0.473 | 0.0 |
+| subclass | Neural stem cell | 2 | 0.48 | 0.091 |
+| subclass | Pericyte | 1 | 0.5 | 0.0 |
+| subclass | Pericyte | 1 | 0.5 | 0.0 |
+| subclass | Neural stem cell | 2 | 0.514 | 0.092 |
+| subclass | Oligodendrocyte | 6 | 0.522 | 0.238 |
+| subclass | Cajal-Retzius cell | 2 | 0.537 | 0.655 |
+| subclass | CA3 | 1 | 0.549 | 0.0 |
+| subclass | CA3 | 1 | 0.55 | 0.0 |
+| subclass | Neural stem cell | 2 | 0.55 | 0.196 |
+| subclass | CA3 | 1 | 0.552 | 0.0 |
+| subclass | Neural stem cell | 2 | 0.555 | 0.159 |
+| subclass | Cajal-Retzius cell | 2 | 0.565 | 0.615 |
+| subclass | CA3 | 1 | 0.572 | 0.0 |
+| subclass | Microglia | 6 | 0.574 | 0.46 |
+| subclass | CA3 | 1 | 0.575 | 0.0 |
+| subclass | CA3 | 1 | 0.581 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.582 | 0.0 |
+| subclass | Oligodendrocyte | 6 | 0.593 | 0.164 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | Pericyte | 1 | 0.6 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.61 | 0.0 |
+| subclass | Microglia | 6 | 0.614 | 0.48 |
+| subclass | CA1-ProS | 1 | 0.617 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.62 | 0.537 |
+| subclass | CA3 | 1 | 0.626 | 0.0 |
+| subclass | Microglia | 6 | 0.628 | 0.489 |
+| subclass | CA3 | 1 | 0.63 | 0.0 |
+| subclass | Oligodendrocyte | 6 | 0.634 | 0.256 |
+| subclass | Cajal-Retzius cell | 2 | 0.637 | 0.513 |
+| subclass | CA1-ProS | 1 | 0.64 | 0.0 |
+| subclass | CA3 | 1 | 0.643 | 0.0 |
+| subclass | CA3 | 1 | 0.651 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.66 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.669 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.67 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.676 | 0.458 |
+| subclass | CA1-ProS | 1 | 0.677 | 0.0 |
+| subclass | CA3 | 1 | 0.677 | 0.0 |
+| subclass | DG | 1 | 0.677 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.683 | 0.448 |
+| subclass | CA3 | 1 | 0.684 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.685 | 0.445 |
+| subclass | Oligodendrocyte | 6 | 0.689 | 0.117 |
+| subclass | CA1-ProS | 1 | 0.706 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.73 | 0.382 |
+| subclass | CA3 | 1 | 0.73 | 0.0 |
+| subclass | CA3 | 1 | 0.731 | 0.0 |
+| subclass | CA3 | 1 | 0.732 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.737 | 0.0 |
+| subclass | CA3 | 1 | 0.74 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.741 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.741 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.745 | 0.0 |
+| subclass | CA1-ProS | 1 | 0.747 | 0.0 |
+| subclass | Cajal-Retzius cell | 2 | 0.748 | 0.356 |
+| subclass | Cajal-Retzius cell | 2 | 0.748 | 0.356 |
+| subclass | Cajal-Retzius cell | 2 | 0.767 | 0.33 |
+| subclass | Endothelial | 6 | 0.798 | 0.254 |
+| subclass | Cajal-Retzius cell | 2 | 0.841 | 0.225 |
+| subclass | Cajal-Retzius cell | 2 | 0.841 | 0.225 |
+| subclass | Oligodendrocyte | 6 | 0.844 | 0.229 |
+| subclass | Cajal-Retzius cell | 2 | 0.848 | 0.215 |
+
 ## Pareto-Optimal Configurations (full table)
 
 | key | method | method_display | reference | subsample_ref | mean_f1 | total_duration_hrs | total_memory_gb |

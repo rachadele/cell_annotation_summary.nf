@@ -1,7 +1,7 @@
 # Cell-Type Annotation Benchmarking: Results Summary
 
 
-Generated from: `/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/`
+Generated from: `2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/`
 
 Bulky raw tables: see `summary_tables.md`.
 
@@ -618,7 +618,46 @@ _Computed from `label_cutoff_summary.tsv` at cutoff=0.0, subsample_ref=500. The 
 
 ### Study Variance / Between-Study Heterogeneity
 
-_Not provided — `study_variance/study_variance_summary.tsv` not yet generated for this run. Re-run the pipeline with the STUDY_VARIANCE module enabled to populate this section._
+**family — 6 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 140 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| Vascular | 99 | 15 | 0.032 | 0.276 |
+| Immune | 18 | 9 | 0.047 | 0.411 |
+| OPC | 8 | 15 | 0.354 | 0.261 |
+| Microglia | 13 | 16 | 0.447 | 0.252 |
+| Astrocyte | 1 | 16 | 0.612 | 0.217 |
+| Oligodendrocyte | 1 | 16 | 0.649 | 0.201 |
+
+**class — 14 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 285 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| PAX6 | 4 | 8 | 0.0 | 0.218 |
+| SNCG | 10 | 9 | 0.0 | 0.223 |
+| Chandelier | 1 | 10 | 0.028 | 0.055 |
+| Vascular | 99 | 15 | 0.032 | 0.276 |
+| Immune | 18 | 9 | 0.042 | 0.411 |
+| OPC | 8 | 15 | 0.354 | 0.261 |
+| deep layer non-IT | 64 | 13 | 0.359 | 0.27 |
+| L2/3-6 IT | 10 | 13 | 0.368 | 0.124 |
+| VIP | 1 | 12 | 0.422 | 0.104 |
+| Microglia | 13 | 16 | 0.441 | 0.252 |
+
+**subclass — 20 label(s) flagged (mean F1 < 0.75 or std > 0.20) across 595 config(s); worst case per label, top 10:**
+
+| label | n_configs | n_studies | worst_mean_f1 | worst_std_f1 |
+| --- | --- | --- | --- | --- |
+| VLMC | 49 | 6 | 0.0 | 0.408 |
+| Endothelial | 99 | 14 | 0.0 | 0.415 |
+| T Cell | 2 | 2 | 0.0 | 0.031 |
+| L5 ET | 99 | 11 | 0.0 | 0.481 |
+| SNCG | 10 | 9 | 0.0 | 0.223 |
+| PAX6 | 4 | 8 | 0.0 | 0.218 |
+| SMC | 13 | 7 | 0.006 | 0.434 |
+| Chandelier | 1 | 10 | 0.028 | 0.055 |
+| Pericyte | 14 | 9 | 0.11 | 0.332 |
+| L5/6 NP | 99 | 12 | 0.148 | 0.344 |
 
 ### Failure Modes (cell-type-level, cutoff=0)
 
