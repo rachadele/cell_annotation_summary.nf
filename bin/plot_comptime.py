@@ -54,6 +54,15 @@ PROCESS_STEP = {
 
 STEP_ORDER = ["Ref Processing", "Query Processing", "Embedding", "Prediction"]
 
+# Steps whose cost does NOT depend on subsample_ref. Mapping the query into the
+# scVI latent space (MAP_QUERY) and building the query Seurat object
+# (QUERY_PROCESS_SEURAT) use only the query data, so the upstream pipeline runs
+# them once and -resume reuses the same task (identical hash) across every ref
+# config. The global hash-dedup therefore keeps one copy per task and tags it
+# with one arbitrary subsample_ref, leaving these steps missing from some
+# facets. We pool them across subsample_ref and replicate into every facet.
+REF_INDEPENDENT_STEPS = {"Query Processing"}
+
 # Comptime palette: scVI methods are lumped because they share processes
 COMPTIME_COLORS = {"scVI RF/kNN": "#1f77b4", "Seurat": "#ff7f0e"}
 
@@ -223,36 +232,44 @@ def _short_step(step: str) -> str:
 
 
 def _draw_methods(ax, panel_stats: pd.DataFrame, mean_col: str, sd_col: str):
-    """Draw one line per method on a single facet — color carries method,
-    no linestyle complexity since subsample_ref is now the column dimension."""
+    """Grouped bars on a single facet: one group per pipeline step, one bar per
+    method within the group (color carries method). Bars read more cleanly than
+    lines when the values cluster near zero. scVI has no Ref Processing bar — it
+    uses a pretrained model — so that slot is left empty."""
     x_pos = {step: i for i, step in enumerate(STEP_ORDER)}
-    for method, color in COMPTIME_COLORS.items():
-        grp = panel_stats[panel_stats["method"] == method].sort_values("step_idx")
-        if grp.empty:
-            continue
-        xs = grp["step"].map(x_pos).to_numpy()
-        ys = grp[mean_col].to_numpy()
-        es = grp[sd_col].to_numpy()
-        ax.errorbar(xs, ys, yerr=es, color=color, linestyle="-",
-                    marker="o", markersize=10, capsize=5, linewidth=2.5,
-                    label=method)
+    methods = list(COMPTIME_COLORS.keys())
+    n = len(methods)
+    width = 0.8 / n
+    for j, method in enumerate(methods):
+        grp = panel_stats[panel_stats["method"] == method]
+        xs, ys, es = [], [], []
+        for step, xi in x_pos.items():
+            row = grp[grp["step"] == step]
+            if row.empty:
+                continue
+            xs.append(xi + (j - (n - 1) / 2) * width)
+            ys.append(float(row[mean_col].iloc[0]))
+            sd = row[sd_col].iloc[0]
+            es.append(float(sd) if pd.notna(sd) else 0.0)
+        if xs:
+            ax.bar(xs, ys, width=width, yerr=es, color=COMPTIME_COLORS[method],
+                   capsize=4, label=method, error_kw={"linewidth": 1.5})
     ax.set_xticks(list(x_pos.values()))
     ax.set_xticklabels([_short_step(s) for s in STEP_ORDER])
     ax.set_xlim(-0.5, len(STEP_ORDER) - 0.5)
     ax.set_ylim(bottom=0)
-    ax.margins(y=0.2)
     ax.grid(axis="y", alpha=0.3)
 
 
 def plot_comptime(stats: pd.DataFrame, outdir: str, prefix: str):
     """Faceted layout: rows = metric (Runtime / Peak RSS), cols = subsample_ref.
 
-    Each cell shows just two lines (one per method) on the pipeline-stage
-    x-axis, so the reader can scan across columns to compare ref-size scaling
-    without lines visually fighting each other inside one panel.
+    Each cell shows grouped bars: one group per pipeline step, one bar per
+    method. The reader can scan across columns to compare ref-size scaling.
+    Both metrics use the per-step breakdown: runtime (realtime) and peak RSS.
 
-    Falls back to a single 1×2 layout if subsample_ref is absent or has only
-    one level."""
+    Falls back to a single 1-column layout if subsample_ref is absent or has
+    only one level."""
     set_pub_style()
 
     has_sub = ("subsample_ref" in stats.columns
@@ -270,9 +287,20 @@ def plot_comptime(stats: pd.DataFrame, outdir: str, prefix: str):
     legend_ax = fig.add_subplot(gs[2, :])
     legend_ax.axis("off")
 
+    # Panel A uses *realtime* (task execution time), not *duration*. In Nextflow,
+    # `duration` is submission-to-completion wall time and includes SLURM queue
+    # wait + container staging, a function of cluster load, not the method. The
+    # tiny scVI tasks (MAP_QUERY, RF_PREDICT) spend ~90% of their `duration`
+    # queued, which made scVI's runtime appear *higher* than Seurat's even though
+    # its actual compute is lower. `realtime` is the apples-to-apples metric.
+    #
+    # Panel B is per-step peak RSS. scVI's query-mapping step (~1.85 GB) is
+    # heavier than Seurat's query step (~0.78 GB) because of the Python/torch
+    # baseline, but Seurat's reference-processing step scales to ~8.9 GB at
+    # ref=500 — both facts are real and visible in the per-step view.
     metrics = [
-        ("mean_duration", "sd_duration", "Duration (hours)", "A. Runtime"),
-        ("mean_memory",   "sd_memory",   "Peak RSS (GB)",    "B. Peak Resident Memory"),
+        ("mean_realtime", "sd_realtime", "Execution time (hours)", "A. Runtime"),
+        ("mean_memory",   "sd_memory",   "Peak RSS (GB)",          "B. Peak Resident Memory"),
     ]
 
     # Build axes with sharey within each row so columns are directly comparable
@@ -297,15 +325,16 @@ def plot_comptime(stats: pd.DataFrame, outdir: str, prefix: str):
             if r == 0 and lvl is not None:
                 ax.set_title(f"ref = {lvl}", fontsize=20, fontweight="bold", pad=10)
 
-        # Set row-wide y-limits explicitly: max(mean+sd) across all panels +10%.
+        # Set row-wide y-limits explicitly: max(mean+sd) across all panels +15%.
         # Matplotlib's autoscale doesn't always pick this up correctly with
         # sharey when data is added panel-by-panel, leading to clipped points.
         row_max = 0.0
         for c, lvl in enumerate(sub_levels):
             panel = stats if lvl is None else stats[stats["subsample_ref"].astype(str) == lvl]
-            if not panel.empty:
-                tops = (panel[mean_col].fillna(0) + panel[sd_col].fillna(0)).max()
-                row_max = max(row_max, tops if pd.notna(tops) else 0.0)
+            if panel.empty:
+                continue
+            tops = (panel[mean_col].fillna(0) + panel[sd_col].fillna(0)).max()
+            row_max = max(row_max, tops if pd.notna(tops) else 0.0)
         if row_max > 0:
             row[0].set_ylim(0, row_max * 1.15)
 
@@ -356,19 +385,40 @@ def summarise(reports: pd.DataFrame) -> pd.DataFrame:
     reports["method"] = reports["process"].map(PROCESS_METHOD)
     reports["step"]   = reports["process"].map(PROCESS_STEP)
 
-    group_cols = ["process", "method", "step"]
-    if "subsample_ref" in reports.columns:
-        group_cols.append("subsample_ref")
+    def _agg(frame: pd.DataFrame, group_cols: list[str]) -> pd.DataFrame:
+        return frame.groupby(group_cols, dropna=False).agg(
+            mean_duration=("duration_hours", "mean"),
+            sd_duration  =("duration_hours", "std"),
+            mean_realtime=("realtime_hours", "mean"),
+            sd_realtime  =("realtime_hours", "std"),
+            mean_memory  =("memory_gb",      "mean"),
+            sd_memory    =("memory_gb",      "std"),
+            count        =("process",        "size"),
+        ).reset_index()
 
-    agg = reports.groupby(group_cols, dropna=False).agg(
-        mean_duration=("duration_hours", "mean"),
-        sd_duration  =("duration_hours", "std"),
-        mean_realtime=("realtime_hours", "mean"),
-        sd_realtime  =("realtime_hours", "std"),
-        mean_memory  =("memory_gb",      "mean"),
-        sd_memory    =("memory_gb",      "std"),
-        count        =("process",        "size"),
-    ).reset_index()
+    base_cols = ["process", "method", "step"]
+    if "subsample_ref" in reports.columns:
+        ref_levels = reports["subsample_ref"].dropna().unique().tolist()
+        ref_dep = reports[~reports["step"].isin(REF_INDEPENDENT_STEPS)]
+        ref_ind = reports[reports["step"].isin(REF_INDEPENDENT_STEPS)]
+        parts = []
+        if not ref_dep.empty:
+            parts.append(_agg(ref_dep, base_cols + ["subsample_ref"]))
+        if not ref_ind.empty:
+            # Pool ref-independent steps over subsample_ref (one stat per task,
+            # not three arbitrarily-bucketed fragments), then replicate that
+            # single stat into every observed ref level so the step shows up in
+            # all facets.
+            pooled = _agg(ref_ind, base_cols)
+            if ref_levels:
+                parts.append(pd.concat(
+                    [pooled.assign(subsample_ref=lvl) for lvl in ref_levels],
+                    ignore_index=True))
+            else:
+                parts.append(pooled)
+        agg = pd.concat(parts, ignore_index=True) if parts else _agg(reports, base_cols)
+    else:
+        agg = _agg(reports, base_cols)
 
     numeric_cols = agg.select_dtypes(include="number").columns
     agg[numeric_cols] = agg[numeric_cols].fillna(0)
