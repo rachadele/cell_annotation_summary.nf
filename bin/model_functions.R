@@ -223,34 +223,6 @@ plot_continuous_effects <- function(effects_df, key_dir, key) {
 
 
 
-run_drop1 <- function(model, key_dir) {
-  d1 <- drop1(model, test = "Chisq")
-
-  # Convert drop1 output to a data frame for plotting
-  d1_df <- as.data.frame(d1)
-  d1_df$Term <- rownames(d1_df)
-
-  # pivot longer to plot all columns
-  d1_df$logChiSquared <- log10(d1_df[["Pr(>Chi)"]])
-
-  d1_df <- d1_df %>% 
-  pivot_longer(cols = -c(Term,`Pr(>Chi)`),
-         names_to = "metric", values_to = "value")
-
-  # Plot
-  p <- ggplot(d1_df, aes(x = Term, y = value, fill = metric)) +
-    geom_col(position = "dodge") +  # Using geom_col for better clarity with bars
-    coord_flip() +
-    facet_wrap(~metric, scales = "free_x") +  # Facet by metric
-    labs(x = "Term", y = "Value", title = "Drop1 Analysis: Term Metrics") +
-    theme(axis.text.x = element_text(angle = 90, hjust = 1, size = 15)) +  # Rotate x-axis labels
-    scale_fill_brewer(palette = "Set1") +  # Color palette for better distinction
-    theme
-
-  # Save plot
-  ggsave(file.path(key_dir, "drop1.png"), p, width = 20, height = 20, dpi = 300)
-}
-
 run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_var="study", mixed=TRUE, cutoff_ref=0, subsample_ref_emmeans="500") {
   all_results <- list()
 
@@ -310,47 +282,6 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
   return(all_results)
 }
 
-
-
-# Function to plot model metrics
-plot_model_metrics <- function(model, formula, key) {
-  # Initialize an empty list to store results
-      stats <- model$stats
-      # Add key column for each unique 'key' in df
-        results_df <- stats %>% 
-          mutate(key = key) %>% 
-          mutate(formula = model$formula)
-  
-  # Combine the results into a single data frame
-  #results_df <- do.call(rbind, results)
-  results_df$formula_wrapped <- factor(str_wrap(results_df$formula, width = 30))  # Adjust width as needed
-  # Plot AIC vs LogLik
-  p <- ggplot(results_df, aes(x = AIC, y = LogLik, color = formula_wrapped, shape = key)) +
-  geom_point(size = 10, stroke = 2, position = position_jitter(width = 1, height = 1)) +
-    labs(
-      title = "AIC vs LogLik Across Models",
-      x = "AIC",
-      y = "LogLik",
-      color = "formula",
-      shape = "key"
-    ) +
-    theme +
-    theme(
-      legend.title = element_text(size = 30),
-      legend.text = element_text(size = 15),
-      plot.title = element_text(size = 30),
-      axis.title = element_text(size = 30),
-    ) +
-   # scale_shape_manual(values = c(16, 17, 18)) +  # Customize shapes if needed
-  #  scale_color_brewer(palette = "Set2") +  # Customize colors
-    theme(legend.position = "right") + plot_annotation()
-   # guides(color = guide_legend(title = "key"), shape = guide_legend(title = "Formula"))
-    
-  outdir = key
-  dir.create(outdir, recursive = TRUE)
-  # Save the plot
-  ggsave(file.path(ourdir,"model_metrics.png"), p, width = 20, height = 15, dpi = 250)
-}
 
 
 plot_model_summary <- function(model_summary, outdir, key) {
