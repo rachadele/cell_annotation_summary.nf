@@ -1,5 +1,4 @@
 process PLOT_COMPTIME {
-    storeDir "${params.outdir}/comptime_plots"
 
     input:
     path all_runs_dir
