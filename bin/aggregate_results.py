@@ -99,16 +99,29 @@ def load_sample_metadata(metadata_dir):
     return sample_meta
 
 
-def apply_sample_metadata(df, sample_meta):
+def apply_sample_metadata(df, sample_meta, cols=('sex', 'disease')):
     """
     For each row, look up sample_id (query.split('_')[1]) in sample_meta and
-    fill in sex / disease where the existing value is NaN or empty.
+    use its value for each of `cols` whenever metadata_dir has an entry for
+    that sample — this is the authoritative, up-to-date source, so it
+    overrides whatever is already baked into the upstream F1 result rather
+    than only filling gaps.
+    (The upstream get_gemma_meta.py positional-zip bug, fixed 2026-08-17, could
+    attach the wrong sample's sex/disease to a given sample_id without leaving
+    the field blank, so a fill-only-if-missing merge silently kept stale wrong
+    values wherever the upstream result happened to already have something.)
+    Falls back to the existing value only when metadata_dir has no entry.
+
+    `cols` defaults to sex+disease for human data; mouse callers pass
+    cols=('sex',) since DISEASE_COLS' 'treatment' fallback would otherwise
+    pull mouse drug/chemical-exposure values into the (mouse-unused) disease
+    column.
     """
     if not sample_meta:
         return df
 
     # Ensure columns exist
-    for col in ('sex', 'disease'):
+    for col in cols:
         if col not in df.columns:
             df[col] = np.nan
 
@@ -118,11 +131,10 @@ def apply_sample_metadata(df, sample_meta):
             return np.nan
         return sample_meta.get(parts[1], {}).get(col, np.nan)
 
-    mask_sex     = df['sex'].isna()     | (df['sex'].astype(str).str.strip() == '')
-    mask_disease = df['disease'].isna() | (df['disease'].astype(str).str.strip() == '')
-
-    df.loc[mask_sex,     'sex']     = df.loc[mask_sex,     'query'].apply(lambda q: _lookup(q, 'sex'))
-    df.loc[mask_disease, 'disease'] = df.loc[mask_disease, 'query'].apply(lambda q: _lookup(q, 'disease'))
+    for col in cols:
+        looked_up = df['query'].apply(lambda q: _lookup(q, col))
+        has_override = looked_up.notna() & (looked_up.astype(str).str.strip() != '')
+        df[col] = looked_up.where(has_override, df[col])
 
     return df
 
@@ -237,8 +249,9 @@ def transform_df(df, organism, sample_meta, remove_outliers):
     if df.empty:
         return df
 
-    if organism == "homo_sapiens" and sample_meta:
-        df = apply_sample_metadata(df, sample_meta)
+    if sample_meta:
+        cols = ('sex', 'disease') if organism == "homo_sapiens" else ('sex',)
+        df = apply_sample_metadata(df, sample_meta, cols=cols)
 
     df["query"] = df["query"].str.replace("_", " ")
     df["reference_acronym"] = df["reference"].apply(make_acronym)
@@ -321,7 +334,7 @@ def main():
 
         if organism is None:
             organism = df["organism"].unique()[0]
-            if organism == "homo_sapiens" and args.metadata_dir:
+            if args.metadata_dir:
                 sample_meta = load_sample_metadata(args.metadata_dir)
 
         if organism == "mus_musculus" and "predicted_support" in df.columns:
