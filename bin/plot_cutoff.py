@@ -2,11 +2,15 @@
 
 from pathlib import Path
 import os
+import sys
 import scanpy as sc
 import numpy as np
 import pandas as pd
 import anndata as ad
 import warnings
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plot_utils import read_tsv_chunked
 import statsmodels.api as sm
 from statsmodels.formula.api import ols
 from statsmodels.stats.anova import anova_lm
@@ -195,16 +199,18 @@ def main():
     sample_results = pd.read_csv(args.sample_results, sep="\t", dtype=READ_DTYPES)
     sample_results["study"] = sample_results["query"].str.split(" ").str[0]
 
-    # label_results.tsv.gz is multi-GB on HS; usecols + dtype keeps the read
-    # within the 128GB memory cap. Only columns actually consumed by
-    # plot_score_by_celltype() and save_label_cutoff_summary() are loaded.
+    # label_results.tsv.gz is multi-GB on HS; usecols + dtype keeps a single
+    # read within the 128GB memory cap, but chunk it too (see plot_utils.
+    # read_tsv_chunked) for headroom against the three-classifier row count.
+    # Only columns actually consumed by plot_score_by_celltype() and
+    # save_label_cutoff_summary() are loaded.
     LABEL_COLS = [
         "query", "label", "key", "method",
         "cutoff", "reference", "subsample_ref",
         "f1_score", "precision", "recall",
     ]
-    label_results = pd.read_csv(args.label_results, sep="\t",
-                                usecols=LABEL_COLS, dtype=READ_DTYPES)
+    label_results = read_tsv_chunked(args.label_results,
+                                      usecols=LABEL_COLS, dtype=READ_DTYPES)
     label_results["study"] = label_results["query"].str.split("_").str[0]
     color_mapping_df = pd.read_csv(args.color_mapping_file, sep="\t")
     mapping_df = pd.read_csv(args.mapping_file, sep="\t")

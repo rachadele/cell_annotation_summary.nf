@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(__file__))
-from plot_utils import set_pub_style, KEY_ORDER, METHOD_COLORS, METHOD_NAMES
+from plot_utils import set_pub_style, KEY_ORDER, METHOD_COLORS, METHOD_NAMES, read_tsv_chunked
 
 
 def parse_args():
@@ -100,8 +100,8 @@ if __name__ == "__main__":
         os.path.join(args.outdir, "macro_f1_summary.tsv"),
     )
 
-    df_label = pd.read_csv(args.label_results, sep="\t",
-                           usecols=LABEL_COLS, dtype=LABEL_DTYPES)
+    df_label = read_tsv_chunked(args.label_results,
+                                usecols=LABEL_COLS, dtype=LABEL_DTYPES)
     plot_f1_by_method_and_level(
         df_label, "f1_score",
         "Per-Label F1 Distribution by Method and Taxonomy Level",

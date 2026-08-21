@@ -14,7 +14,11 @@ Output:
 
 import argparse
 import os
+import sys
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plot_utils import read_tsv_chunked
 
 USECOLS = ["study", "label", "key", "method", "reference",
            "cutoff", "subsample_ref", "f1_score"]
@@ -38,11 +42,13 @@ def main():
     args = parse_args()
     os.makedirs(args.outdir, exist_ok=True)
 
-    df = pd.read_csv(args.label_results, sep="\t", usecols=USECOLS,
-                     na_values=["None", ""])
+    def row_filter(chunk):
+        return pd.to_numeric(chunk["cutoff"], errors="coerce") == args.cutoff
+
+    df = read_tsv_chunked(args.label_results, usecols=USECOLS,
+                          row_filter=row_filter)
     df["f1_score"] = pd.to_numeric(df["f1_score"], errors="coerce")
     df["cutoff"] = pd.to_numeric(df["cutoff"], errors="coerce")
-    df = df[df["cutoff"] == args.cutoff]
     if df.empty:
         raise SystemExit(f"No rows at cutoff={args.cutoff}")
     df["study"] = df["study"].astype(str).str.split().str[0]
