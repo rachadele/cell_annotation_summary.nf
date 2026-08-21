@@ -5,7 +5,31 @@ Provides consistent styling, color palettes, and figure export helpers.
 """
 
 import matplotlib.pyplot as plt
+import pandas as pd
 from typing import List
+
+
+# =============================================================================
+# Large-file loading
+# =============================================================================
+
+def read_tsv_chunked(path, usecols, dtype=None, chunksize=1_000_000, row_filter=None):
+    """Stream a gzipped TSV in chunks, keeping only usecols (and optionally only
+    rows matching row_filter) so multi-GB files like label_results.tsv.gz don't
+    OOM the process when read whole.
+
+    row_filter, if given, takes a chunk DataFrame and returns a boolean mask.
+    """
+    parts = []
+    for chunk in pd.read_csv(
+        path, sep='\t', usecols=usecols, dtype=dtype, chunksize=chunksize,
+        na_values=["None", ""],
+    ):
+        if row_filter is not None:
+            chunk = chunk[row_filter(chunk)]
+        if not chunk.empty:
+            parts.append(chunk.copy())
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=usecols)
 
 
 # =============================================================================
