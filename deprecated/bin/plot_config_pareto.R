@@ -69,12 +69,12 @@ main <- function() {
   )
   parser$add_argument(
     "--rankings",
-    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/celltype_rankings/rankings/rankings_detailed.tsv",
+    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/celltype_rankings/rankings/rankings_detailed.tsv",
     help = "Path to rankings_detailed.tsv"
   )
   parser$add_argument(
     "--comptime",
-    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/comptime_plots/comptime_summary.tsv",
+    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/comptime_plots/comptime_summary.tsv",
     help = "Path to comptime_summary.tsv"
   )
   parser$add_argument("--outdir", default = "config_pareto",

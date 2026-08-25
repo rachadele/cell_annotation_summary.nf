@@ -4,9 +4,9 @@ library(tidyverse)
 
 parser <- ArgumentParser()
 parser$add_argument("--sample_results",
-                    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv")
+                    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv")
 parser$add_argument("--contrasts",
-                    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/assay_exploration/files/assay_emmeans_contrasts.tsv")
+                    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/assay_exploration/files/assay_emmeans_contrasts.tsv")
 parser$add_argument("--outdir", default = "assay_exploration")
 args <- parser$parse_args()
 
