@@ -41,7 +41,7 @@ from plot_utils import METHOD_COLORS, METHOD_NAMES, set_pub_style
 
 DEFAULT_LABELS = (
     "/space/grp/rschwartz/rschwartz/evaluation_summary.nf"
-    "/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false"
+    "/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false"
     "/aggregated_results/files/label_results.tsv.gz"
 )
 

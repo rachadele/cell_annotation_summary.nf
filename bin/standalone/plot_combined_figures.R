@@ -866,22 +866,22 @@ parse_args_cli <- function() {
 
   p$add_argument(
     "--hs_model_dir",
-    default = "2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_+_method:cutoff_+_reference:method/files",
+    default = "2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_+_method:cutoff_+_reference:method/files",
     help    = "Path to HS aggregated_models/.../files directory"
   )
   p$add_argument(
     "--mm_model_dir",
-    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files",
+    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files",
     help    = "Path to MM aggregated_models/.../files directory"
   )
   p$add_argument(
     "--hs_sample_results",
-    default = "2024-07-01/homo_sapiens/50/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
+    default = "2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
     help    = "Path to HS sample_results.tsv.gz (optional; used for raw data overlays)"
   )
   p$add_argument(
     "--mm_sample_results",
-    default = "2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
+    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
     help    = "Path to MM sample_results.tsv.gz (optional; used for raw data overlays)"
   )
   p$add_argument(
