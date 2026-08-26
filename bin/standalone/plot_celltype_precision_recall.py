@@ -3,8 +3,9 @@
 thresholds. Reads label_cutoff_summary.tsv + study_variance_summary.tsv
 directly from the three_classifier run dirs on feature/integrate-scvi-knn.
 
-One dot per cell type (averaged across method, reference, subsample_ref),
-colored by cell type. Panels ordered subclass -> global (finest first).
+One dot per cell type (averaged across reference, subsample_ref), colored
+by cell type. Rows = classifier, columns = taxonomy level, ordered
+subclass -> global (finest first).
 """
 
 import argparse
@@ -24,6 +25,7 @@ plt.rc("legend", fontsize=8)
 plt.rc("figure", titlesize=14)
 
 KEY_ORDER = ["subclass", "class", "family", "global"]
+METHOD_ORDER = ["scvi_rf", "scvi_knn", "seurat"]
 
 BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/integrate-scvi-knn"
 
@@ -39,7 +41,7 @@ ORGANISMS = {
 }
 
 JOIN_KEYS = ["label", "key", "method", "reference", "subsample_ref"]
-GROUP_KEYS = ["key", "label"]
+GROUP_KEYS = ["method", "key", "label"]
 
 
 def build_table(organism, paths):
@@ -55,7 +57,7 @@ def build_table(organism, paths):
         how="left",
     )
 
-    # average across method, reference, subsample_ref -> one row per cell type
+    # average across reference, subsample_ref -> one row per method x cell type
     agg = (
         merged.groupby(GROUP_KEYS)
         .agg(
@@ -85,23 +87,32 @@ def label_colors(labels):
 
 def plot_organism(df, organism, outdir):
     colors = label_colors(df["label"].unique())
+    methods = [m for m in METHOD_ORDER if m in df["method"].unique()]
 
-    fig, axes = plt.subplots(1, 4, figsize=(24, 5.5), sharex=True, sharey=True)
-    for ax, key in zip(axes, KEY_ORDER):
-        sub = df[df["key"] == key]
-        for _, r in sub.iterrows():
-            size = 30 + 400 * (0 if pd.isna(r["std_f1_mean"]) else min(max(r["std_f1_mean"], 0), 1))
-            ax.scatter(
-                r["precision_mean"], r["recall_mean"],
-                s=size, color=colors[r["label"]], alpha=0.7,
-                edgecolor="white", linewidth=0.5,
-            )
-        ax.plot([0, 1], [0, 1], color="grey", linestyle="--", linewidth=0.8, zorder=0)
-        ax.set_xlim(-0.02, 1.02)
-        ax.set_ylim(-0.02, 1.02)
-        ax.set_title(key)
-        ax.set_xlabel("precision")
-    axes[0].set_ylabel("recall")
+    fig, axes = plt.subplots(
+        len(methods), 4, figsize=(24, 5.0 * len(methods)),
+        sharex=True, sharey=True, squeeze=False,
+    )
+    for row, method in enumerate(methods):
+        for col, key in enumerate(KEY_ORDER):
+            ax = axes[row][col]
+            sub = df[(df["method"] == method) & (df["key"] == key)]
+            for _, r in sub.iterrows():
+                size = 30 + 400 * (0 if pd.isna(r["std_f1_mean"]) else min(max(r["std_f1_mean"], 0), 1))
+                ax.scatter(
+                    r["precision_mean"], r["recall_mean"],
+                    s=size, color=colors[r["label"]], alpha=0.7,
+                    edgecolor="white", linewidth=0.5,
+                )
+            ax.plot([0, 1], [0, 1], color="grey", linestyle="--", linewidth=0.8, zorder=0)
+            ax.set_xlim(-0.02, 1.02)
+            ax.set_ylim(-0.02, 1.02)
+            if row == 0:
+                ax.set_title(key)
+            if col == 0:
+                ax.set_ylabel(f"{method}\nrecall")
+            if row == len(methods) - 1:
+                ax.set_xlabel("precision")
 
     handles = [
         plt.Line2D([0], [0], marker="o", linestyle="", color=c, label=lab, markersize=7)
@@ -111,7 +122,7 @@ def plot_organism(df, organism, outdir):
         handles=handles, loc="center left", bbox_to_anchor=(1.0, 0.5),
         ncol=1 + len(handles) // 25, frameon=False, title="cell type",
     )
-    fig.suptitle(f"{organism} — precision vs recall per cell type, cutoff=0\n(point size = std F1 across studies, averaged across method/reference/subsample_ref)")
+    fig.suptitle(f"{organism} — precision vs recall per cell type x classifier, cutoff=0\n(point size = std F1 across studies, averaged across reference/subsample_ref)")
     fig.tight_layout(rect=[0, 0, 0.85, 1])
     path = os.path.join(outdir, f"{organism}_precision_recall.png")
     fig.savefig(path, dpi=150, bbox_inches="tight")
