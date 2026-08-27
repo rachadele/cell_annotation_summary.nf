@@ -39,11 +39,11 @@ BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/integrate
 ORGANISMS = {
     "mus_musculus": {
         "lcs": f"{BASE}/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
-        "sv": f"{BASE}/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/study_variance/study_variance/study_variance_summary.tsv",
+        "sv": f"{BASE}/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/study_variance/study_variance_summary.tsv",
     },
     "homo_sapiens": {
         "lcs": f"{BASE}/2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
-        "sv": f"{BASE}/2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/study_variance/study_variance/study_variance_summary.tsv",
+        "sv": f"{BASE}/2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/study_variance/study_variance_summary.tsv",
     },
 }
 

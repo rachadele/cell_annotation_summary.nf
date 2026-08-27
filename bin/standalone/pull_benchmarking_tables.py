@@ -171,7 +171,7 @@ def table_reference_intersection(organism, lcs):
 
 
 def table_study_variance(organism, base):
-    path = os.path.join(base, "study_variance", "study_variance", "study_variance_summary.tsv")
+    path = os.path.join(base, "study_variance", "study_variance_summary.tsv")
     df = read_optional(path)
     if df is None:
         return None
