@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Exploration: precision vs recall per cell type at cutoff=0, no invented
-thresholds. Reads label_cutoff_summary.tsv + study_variance_summary.tsv
+"""Exploration: precision vs recall per cell type at cutoff=0, plus a
+cutoff-sensitivity ranking (F1 drop from cutoff=0 to cutoff=0.75), with no
+invented thresholds. Reads label_cutoff_summary.tsv + study_variance_summary.tsv
 directly from the three_classifier run dirs on feature/integrate-scvi-knn.
 
-One dot per cell type (averaged across reference, subsample_ref), colored
-by cell type. Rows = classifier, columns = taxonomy level, ordered
-subclass -> global (finest first).
+Precision/recall scatter: one dot per cell type (averaged across reference,
+subsample_ref), colored by cell type. Rows = classifier, columns = taxonomy
+level, ordered subclass -> global (finest first).
+
+Cutoff-sensitivity ranking: same source file (label_cutoff_summary.tsv),
+reused rather than re-read, comparing observed F1 at the two ends of the
+tested cutoff range (0.0 and 0.75) per cell type x classifier x taxonomy
+level, sorted by magnitude of drop. No "F1 < threshold" flag is applied —
+that was the other arbitrary cutoff we dropped along with classify_failure_mode.
 """
 
 import argparse
@@ -42,16 +49,19 @@ ORGANISMS = {
 
 JOIN_KEYS = ["label", "key", "method", "reference", "subsample_ref"]
 GROUP_KEYS = ["method", "key", "label"]
+SENSITIVITY_CUTOFFS = (0.0, 0.75)  # endpoints of the tested cutoff sweep
 
 
-def build_table(organism, paths):
-    lcs = pd.read_csv(paths["lcs"], sep="\t")
+def load_lcs(paths):
+    return pd.read_csv(paths["lcs"], sep="\t")
+
+
+def build_pr_table(lcs, organism, paths):
+    lcs0 = lcs[lcs["cutoff"] == 0.0]
     sv = pd.read_csv(paths["sv"], sep="\t")
-
-    lcs = lcs[lcs["cutoff"] == 0.0]
     sv = sv[sv["cutoff"] == 0.0]
 
-    merged = lcs.merge(
+    merged = lcs0.merge(
         sv[JOIN_KEYS + ["std_f1", "n_studies"]],
         on=JOIN_KEYS,
         how="left",
@@ -71,6 +81,32 @@ def build_table(organism, paths):
     )
     agg.insert(0, "organism", organism)
     return agg
+
+
+def build_cutoff_sensitivity_table(lcs, organism):
+    sub = lcs[lcs["cutoff"].isin(SENSITIVITY_CUTOFFS)]
+
+    # average across reference, subsample_ref -> one row per method x cell type x cutoff
+    agg = (
+        sub.groupby(GROUP_KEYS + ["cutoff"])
+        .agg(f1_mean=("f1_score_mean", "mean"))
+        .reset_index()
+    )
+
+    wide = agg.pivot_table(
+        index=GROUP_KEYS, columns="cutoff", values="f1_mean"
+    ).reset_index()
+    lo, hi = SENSITIVITY_CUTOFFS
+    if lo not in wide.columns or hi not in wide.columns:
+        return pd.DataFrame()
+    wide = wide.rename(columns={lo: "f1_at_0", hi: "f1_at_75"})
+    wide["drop"] = wide["f1_at_0"] - wide["f1_at_75"]
+    wide.insert(0, "organism", organism)
+
+    wide["rank_within_key"] = (
+        wide.groupby("key")["drop"].rank(ascending=False, method="first").astype(int)
+    )
+    return wide.sort_values(["key", "drop"], ascending=[True, False])
 
 
 def label_colors(labels):
@@ -139,17 +175,32 @@ def main():
     args = parser.parse_args()
     os.makedirs(args.outdir, exist_ok=True)
 
-    tables = []
+    pr_tables = []
+    sensitivity_tables = []
     for organism, paths in ORGANISMS.items():
-        df = build_table(organism, paths)
-        tables.append(df)
-        png = plot_organism(df, organism, args.outdir)
-        print(f"{organism}: wrote {png} ({len(df)} rows)")
+        lcs = load_lcs(paths)  # read once, reused for both outputs below
 
-    combined = pd.concat(tables, ignore_index=True)
-    tsv_path = os.path.join(args.outdir, "celltype_precision_recall_summary.tsv")
-    combined.to_csv(tsv_path, sep="\t", index=False)
-    print(f"wrote {tsv_path} ({len(combined)} rows)")
+        pr_df = build_pr_table(lcs, organism, paths)
+        pr_tables.append(pr_df)
+        png = plot_organism(pr_df, organism, args.outdir)
+        print(f"{organism}: wrote {png} ({len(pr_df)} rows)")
+
+        sens_df = build_cutoff_sensitivity_table(lcs, organism)
+        sensitivity_tables.append(sens_df)
+        print(f"{organism}: top cutoff-sensitivity drops (subclass)")
+        top = sens_df[sens_df["key"] == "subclass"].head(5)
+        for _, r in top.iterrows():
+            print(f"  {r['method']:<10s} {r['label']:<20s} F1(0)={r['f1_at_0']:.3f} F1(0.75)={r['f1_at_75']:.3f} drop={r['drop']:.3f}")
+
+    combined_pr = pd.concat(pr_tables, ignore_index=True)
+    pr_tsv_path = os.path.join(args.outdir, "celltype_precision_recall_summary.tsv")
+    combined_pr.to_csv(pr_tsv_path, sep="\t", index=False)
+    print(f"wrote {pr_tsv_path} ({len(combined_pr)} rows)")
+
+    combined_sens = pd.concat(sensitivity_tables, ignore_index=True)
+    sens_tsv_path = os.path.join(args.outdir, "celltype_cutoff_sensitivity_ranking.tsv")
+    combined_sens.to_csv(sens_tsv_path, sep="\t", index=False)
+    print(f"wrote {sens_tsv_path} ({len(combined_sens)} rows)")
 
 
 if __name__ == "__main__":
