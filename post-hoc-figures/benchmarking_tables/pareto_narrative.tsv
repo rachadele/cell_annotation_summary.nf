@@ -1,5 +1,0 @@
-organism	key	n_pareto_configs	f1_min	f1_max	hours_min	hours_max	cheapest_method	cheapest_reference	cheapest_subsample_ref	cheapest_f1	cheapest_hours	best_f1_method	best_f1_reference	best_f1_subsample_ref	best_f1	best_f1_hours
-homo_sapiens	global	23	0.9061161	0.9902109	0.064248839791079	0.0970034826408598	scVI kNN	Angular gyrus AnG	500	0.98241544	0.064248839791079	Seurat	Primary visual cortexV1	100	0.9902109	0.0970034826408598
-homo_sapiens	family	25	0.7827007	0.9838921	0.064248839791079	0.5454108885464816	scVI kNN	Angular gyrus AnG	500	0.97675836	0.064248839791079	Seurat	Angular gyrus AnG	50	0.9838921	0.5454108885464816
-homo_sapiens	class	26	0.8079879	0.9451288	0.064248839791079	0.1322180232296199	scVI kNN	Angular gyrus AnG	500	0.93055993	0.064248839791079	Seurat	Anterior cingulate cort…	500	0.9451288	0.1322180232296199
-homo_sapiens	subclass	24	0.8055484	0.92925924	0.064248839791079	0.0970034826408598	scVI kNN	Angular gyrus AnG	500	0.9151755	0.064248839791079	Seurat	DLPFC Seattle Alzheimer…	100	0.92925924	0.0970034826408598
