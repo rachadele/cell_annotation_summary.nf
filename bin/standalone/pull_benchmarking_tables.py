@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Pull method-/reference-/organism-level manuscript tables straight from raw
 pipeline artifacts (GLMM emmeans TSVs, study_variance_summary.tsv,
-label_cutoff_summary.tsv, config_pareto_table.tsv, contamination.tsv,
-assay_emmeans_summary.tsv), bypassing the deleted summary.md snapshot.
+label_cutoff_summary.tsv, contamination.tsv, assay_emmeans_summary.tsv),
+bypassing the deleted summary.md snapshot.
 
 Complements bin/standalone/celltype_pr_cutoff_exploration.py, which covers the
 per-cell-type precision/recall + cutoff-sensitivity side. This script covers
@@ -230,42 +230,6 @@ def table_computational_time(organism, base):
     return df
 
 
-def table_pareto(organism, base):
-    path = newest([
-        os.path.join(base, "config_pareto", "config_pareto_table.tsv"),
-        os.path.join(base, "config_pareto", "config_pareto", "config_pareto_table.tsv"),
-    ])
-    df = read_optional(path)
-    if df is None:
-        return None, None
-    df = df.copy()
-    df.insert(0, "organism", organism)
-    pareto = df[df["pareto"] == True].copy() if "pareto" in df.columns else df
-
-    narrative_rows = []
-    for key in KEY_ORDER:
-        sub = pareto[pareto["key"] == key]
-        if sub.empty:
-            continue
-        cheapest = sub.loc[sub["total_duration_hrs"].idxmin()]
-        best = sub.loc[sub["mean_f1"].idxmax()]
-        narrative_rows.append({
-            "organism": organism, "key": key, "n_pareto_configs": len(sub),
-            "f1_min": sub["mean_f1"].min(), "f1_max": sub["mean_f1"].max(),
-            "hours_min": sub["total_duration_hrs"].min(), "hours_max": sub["total_duration_hrs"].max(),
-            "cheapest_method": cheapest.get("method_display", cheapest.get("method")),
-            "cheapest_reference": cheapest.get("ref_short", cheapest.get("reference")),
-            "cheapest_subsample_ref": cheapest["subsample_ref"],
-            "cheapest_f1": cheapest["mean_f1"], "cheapest_hours": cheapest["total_duration_hrs"],
-            "best_f1_method": best.get("method_display", best.get("method")),
-            "best_f1_reference": best.get("ref_short", best.get("reference")),
-            "best_f1_subsample_ref": best["subsample_ref"],
-            "best_f1": best["mean_f1"], "best_f1_hours": best["total_duration_hrs"],
-        })
-    narrative = pd.DataFrame(narrative_rows) if narrative_rows else None
-    return pareto, narrative
-
-
 # ---------------------------------------------------------------------------
 # Validation against known-correct numbers from the (now-deleted) summary.md
 # ---------------------------------------------------------------------------
@@ -324,16 +288,6 @@ def run_validations(results):
         checks.append(("mus_musculus assay_exploration global cell_only/single-cell", ok,
                         f"expected 0.794, got {sub['response'].iloc[0] if not sub.empty else 'MISSING'}"))
 
-    pn = results["pareto_narrative"]
-    if pn is not None:
-        sub = pn[(pn.organism == "homo_sapiens") & (pn.key == "global")]
-        ok = (not sub.empty and sub["n_pareto_configs"].iloc[0] == 23
-              and abs(sub["f1_min"].iloc[0] - 0.906) < 0.001 and abs(sub["f1_max"].iloc[0] - 0.990) < 0.001)
-        checks.append(("homo_sapiens pareto_narrative global", ok,
-                        f"got n={sub['n_pareto_configs'].iloc[0] if not sub.empty else 'MISSING'}, "
-                        f"f1_range=[{sub['f1_min'].iloc[0] if not sub.empty else '?'}, "
-                        f"{sub['f1_max'].iloc[0] if not sub.empty else '?'}]"))
-
     return checks
 
 
@@ -348,7 +302,6 @@ def main():
         "cutoff_sensitivity_method": [], "reference_method": [], "subsample_ref": [],
         "covariates": [], "reference_intersection": [], "study_variance": [],
         "hippo_contamination": [], "assay_exploration": [], "computational_time": [],
-        "pareto": [], "pareto_narrative": [],
     }
 
     for organism, base in ORGANISM_BASES.items():
@@ -369,9 +322,6 @@ def main():
         outputs["hippo_contamination"].append(table_hippocampal_contamination(organism, base))
         outputs["assay_exploration"].append(table_assay_exploration(organism, base))
         outputs["computational_time"].append(table_computational_time(organism, base))
-        pareto, narrative = table_pareto(organism, base)
-        outputs["pareto"].append(pareto)
-        outputs["pareto_narrative"].append(narrative)
 
     results = {}
     for name, frames in outputs.items():
