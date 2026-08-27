@@ -1,0 +1,181 @@
+organism	reference	method	response	SE	df	asymp.LCL	asymp.UCL	key
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	0.845971545126024	0.0371067527079291	inf	0.758634340302016	0.905637031241474	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	0.890038083259656	0.0278757428268851	inf	0.822428279027837	0.93397237367891	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	seurat	0.807487629825433	0.044257492094328	inf	0.705942692734142	0.879930824399573	class
+mus_musculus	whole cortex	seurat	0.658568823068633	0.064006885639681	inf	0.524731005083799	0.771154386494132	class
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	0.806527112571067	0.0444297673530966	inf	0.704649424120777	0.879283536340119	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_rf	0.897198802483011	0.0262665441569445	inf	0.833177099399456	0.938465464247286	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_rf	0.794021222094015	0.0465563208525591	inf	0.688135454291179	0.870710710181361	class
+mus_musculus	whole cortex	scvi_rf	0.740423113795336	0.0547177256310099	inf	0.620147436902424	0.832878076997027	class
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	0.756813327800924	0.0523976207094896	inf	0.640443883283062	0.844655460689995	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	0.883186433253491	0.0293829352179946	inf	0.812257660861509	0.92963964547829	class
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_knn	0.833451686502126	0.0395209480416617	inf	0.741209385128943	0.897368043930169	class
+mus_musculus	whole cortex	scvi_knn	0.706051050763862	0.0590818278247641	inf	0.578917958339443	0.807559509857002	class
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	0.910897726561242	0.0167300568779756	inf	0.872209833650556	0.938696260763384	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	0.936216525127143	0.0123213274837514	inf	0.907370513972056	0.956510070776045	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	seurat	0.873223857046039	0.0228102362885074	inf	0.821409168721945	0.911622946101455	family
+mus_musculus	whole cortex	seurat	0.801369030009247	0.0327716948684191	inf	0.729354614836374	0.85795346076838	family
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	0.9317407866582	0.0131087133158155	inf	0.901123414345811	0.953368032218498	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_rf	0.940236657722364	0.011583249373421	inf	0.913070512888911	0.959291671476895	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_rf	0.875365857142125	0.0224628345019108	inf	0.82429468785555	0.913156433954852	family
+mus_musculus	whole cortex	scvi_rf	0.872763992307599	0.0228696226154499	inf	0.820829254198947	0.911272095756	family
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	0.921570577753067	0.014904991119296	inf	0.886924353790409	0.946244641247573	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	0.928552416215723	0.0136840011200096	inf	0.896636324158105	0.951150527272987	family
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_knn	0.894930480656885	0.0193754819556047	inf	0.850465964270164	0.927303473451276	family
+mus_musculus	whole cortex	scvi_knn	0.854334973446854	0.0256305728484062	inf	0.796627352500718	0.89776923624401	family
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	0.916998526598535	0.0265721371219774	inf	0.847869639408156	0.956332682341097	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	0.962742528287366	0.0125341311588644	inf	0.928710414090641	0.980863208922994	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	seurat	0.882470164425892	0.0362122680066383	inf	0.791124735137088	0.937047123878318	global
+mus_musculus	whole cortex	seurat	0.888311982983552	0.0346314968844321	inf	0.80050762056683	0.940349953451898	global
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	0.947102988646259	0.0174930001787823	inf	0.900312523530172	0.972599739324375	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_rf	0.953904000395604	0.015353803158452	inf	0.912572582644141	0.976205416110731	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_rf	0.922219905493437	0.025040220766468	inf	0.856767551221989	0.959187513165743	global
+mus_musculus	whole cortex	scvi_rf	0.946010447148994	0.0178320880805001	inf	0.898362953063797	0.972016562825941	global
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	0.931194414790498	0.0223684563142854	inf	0.872241536116054	0.964064807700482	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	0.939815736937764	0.0197498660737292	inf	0.887345601328284	0.968709069267017	global
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_knn	0.913348903655506	0.0276270543179666	inf	0.841715215449532	0.954323147822919	global
+mus_musculus	whole cortex	scvi_knn	0.931327240015552	0.0223293480001839	inf	0.872469552176479	0.96413756354352	global
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	0.842176611023226	0.036110508470797	inf	0.758051861482798	0.900876162592191	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	0.887656246827611	0.0271000269579334	inf	0.822648163377855	0.930839003142546	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	seurat	0.803322927145231	0.0429151546519351	inf	0.705748070570078	0.874304370420731	subclass
+mus_musculus	whole cortex	seurat	0.65142942028855	0.0616644802770914	inf	0.523249921780575	0.76089450073995	subclass
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	0.794217730717062	0.0443945057403995	inf	0.693843305544721	0.867947178368619	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_rf	0.884213165165118	0.0278158093426539	inf	0.817640444956228	0.928604775226354	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_rf	0.782298748322423	0.0462501645765419	inf	0.678491528453995	0.859528318874785	subclass
+mus_musculus	whole cortex	scvi_rf	0.725771254413255	0.0540556655480505	inf	0.60848481402327	0.818407755668445	subclass
+mus_musculus	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	0.750684647469934	0.05083222087563	inf	0.638748748447165	0.83679836604874	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	0.871294719100211	0.0304701525674256	inf	0.798975591435573	0.92019549780159	subclass
+mus_musculus	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	scvi_knn	0.82738574867194	0.0387931940058303	inf	0.737852207029048	0.890863154262858	subclass
+mus_musculus	whole cortex	scvi_knn	0.69755253794418	0.0572954198270691	inf	0.575270788092842	0.797048978401485	subclass
+homo_sapiens	Dissection Angular gyrus AnG	seurat	0.799475169731631		inf			class
+homo_sapiens	Dissection Anterior cingulate cortex ACC	seurat	0.798556549608296		inf			class
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	seurat	0.581683794421235		inf			class
+homo_sapiens	Dissection Primary auditory cortexA1	seurat	0.795357600770879		inf			class
+homo_sapiens	Dissection Primary somatosensory cortex S1	seurat	0.797178263852035		inf			class
+homo_sapiens	Dissection Primary visual cortexV1	seurat	0.797827138560956		inf			class
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	seurat	0.664250101749409		inf			class
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	seurat	0.738941174252912		inf			class
+homo_sapiens	whole cortex	seurat	0.692816463270532		inf			class
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.809429749213529		inf			class
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.808322272298179		inf			class
+homo_sapiens	Dissection Angular gyrus AnG	scvi_rf	0.825870150569542		inf			class
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_rf	0.819943941378371		inf			class
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_rf	0.713287306120643		inf			class
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_rf	0.821566616098149		inf			class
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_rf	0.823540520977975		inf			class
+homo_sapiens	Dissection Primary visual cortexV1	scvi_rf	0.805748404713774		inf			class
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_rf	0.747819919003806		inf			class
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_rf	0.774263042068777		inf			class
+homo_sapiens	whole cortex	scvi_rf	0.799801390707853		inf			class
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.847342926566008		inf			class
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.843022296009685		inf			class
+homo_sapiens	Dissection Angular gyrus AnG	scvi_knn	0.753296124698307		inf			class
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_knn	0.708349179348053		inf			class
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_knn	0.589140939929486		inf			class
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_knn	0.744605652568422		inf			class
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_knn	0.750686215745614		inf			class
+homo_sapiens	Dissection Primary visual cortexV1	scvi_knn	0.709727388018401		inf			class
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_knn	0.587452670277972		inf			class
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_knn	0.7111285792423		inf			class
+homo_sapiens	whole cortex	scvi_knn	0.683516757233228		inf			class
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.7237165208782		inf			class
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.752528666530109		inf			class
+homo_sapiens	Dissection Angular gyrus AnG	seurat	0.963518291497743	0.0088594731516906	inf	0.941573750201846	0.977418270822225	family
+homo_sapiens	Dissection Anterior cingulate cortex ACC	seurat	0.959767139418475	0.0097312575515628	inf	0.935720199986475	0.975057958857142	family
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	seurat	0.753927930224041	0.0467246785270049	inf	0.65159134582269	0.833869477723517	family
+homo_sapiens	Dissection Primary auditory cortexA1	seurat	0.962230373773336	0.0091594221581614	inf	0.93956142609292	0.976608465894894	family
+homo_sapiens	Dissection Primary somatosensory cortex S1	seurat	0.961624889094634	0.0093004047826688	inf	0.938615706562424	0.976227786746106	family
+homo_sapiens	Dissection Primary visual cortexV1	seurat	0.963162285047684	0.0089425130448859	inf	0.941017044066574	0.977194561526633	family
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	seurat	0.928121974825485	0.0168062596078406	inf	0.887397612531411	0.954866850990142	family
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	seurat	0.896571652547994	0.0233597000728056	inf	0.841037472590899	0.934222116375292	family
+homo_sapiens	whole cortex	seurat	0.907283789967707	0.0211898761324563	inf	0.856583081959684	0.941289298904872	family
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.961067772162242	0.0094294326114002	inf	0.937747783370987	0.975876703167255	family
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.960752633051028	0.0095027536107981	inf	0.937255863880061	0.97567853901387	family
+homo_sapiens	Dissection Angular gyrus AnG	scvi_rf	0.967855802734401	0.0078388710222385	inf	0.948387964662764	0.98013427238728	family
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_rf	0.963848216582701	0.0087793405329666	inf	0.942099463762759	0.977621696537142	family
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_rf	0.88138613046512	0.0263317076701946	inf	0.819352273457497	0.924091297678743	family
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_rf	0.966011185647066	0.0082727664606982	inf	0.945489543152402	0.978978780523562	family
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_rf	0.968429928288645	0.0077035125077706	inf	0.949291326733184	0.980493616090102	family
+homo_sapiens	Dissection Primary visual cortexV1	scvi_rf	0.961530790813219	0.0093194080088363	inf	0.938477639474247	0.976165046076868	family
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_rf	0.932624512191884	0.0158284036027926	inf	0.894164734951116	0.957768372253941	family
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_rf	0.931600675891056	0.0160513720010987	inf	0.892623514313295	0.957109151607101	family
+homo_sapiens	whole cortex	scvi_rf	0.947739228218158	0.0124778995019218	inf	0.917136613579299	0.967441093652619	family
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.972609561831624	0.0067124513722642	inf	0.955889418329726	0.983103949458636	family
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.97286498940464	0.0066519353647349	inf	0.956292724974545	0.983263604629131	family
+homo_sapiens	Dissection Angular gyrus AnG	scvi_knn	0.939547132542803	0.0143088119785701	inf	0.904631008679063	0.962213857640235	family
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_knn	0.918094667176001	0.0189403085824518	inf	0.87248014444144	0.948358402790258	family
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_knn	0.753900250326263	0.0467276985220602	inf	0.651558722438851	0.833848047009851	family
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_knn	0.938477108551822	0.0145453058394214	inf	0.903007329300533	0.961528371545393	family
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_knn	0.931175855887275	0.016143551839539	inf	0.891985117137366	0.956835233770078	family
+homo_sapiens	Dissection Primary visual cortexV1	scvi_knn	0.926545258571326	0.0171435970614251	inf	0.885044510980463	0.953844914390607	family
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_knn	0.884971378703336	0.0256394904483853	inf	0.824439592619296	0.926493143864358	family
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_knn	0.89928215447811	0.0228133455620782	inf	0.844960006660632	0.93601252452137	family
+homo_sapiens	whole cortex	scvi_knn	0.890064834326861	0.0246460376288361	inf	0.831701345403367	0.929894750277572	family
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.921742686101265	0.0181685688130605	inf	0.877889753517582	0.950730756961305	family
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.936233367767738	0.0150389682635237	inf	0.899610641195427	0.960088601327901	family
+homo_sapiens	Dissection Angular gyrus AnG	seurat	0.97826785101219	0.0026646734080792	inf	0.972383380982184	0.982920498306706	global
+homo_sapiens	Dissection Anterior cingulate cortex ACC	seurat	0.973625420424116	0.0032161081091991	inf	0.966532961871465	0.979247091864552	global
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	seurat	0.943606919301199	0.0066498803548033	inf	0.929066105794785	0.955310374559886	global
+homo_sapiens	Dissection Primary auditory cortexA1	seurat	0.975954506036638	0.0029399593201818	inf	0.969466638540977	0.981090690785967	global
+homo_sapiens	Dissection Primary somatosensory cortex S1	seurat	0.976299774787155	0.0028989133700747	inf	0.969901838111568	0.981363840108129	global
+homo_sapiens	Dissection Primary visual cortexV1	seurat	0.977447862098872	0.0027624215172068	inf	0.97134904359477	0.982272142366977	global
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	seurat	0.940694055832379	0.0069740707004652	inf	0.925455939863473	0.952975510109534	global
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	seurat	0.97155138064059	0.0034595758793946	inf	0.963926909342543	0.977601776412758	global
+homo_sapiens	whole cortex	seurat	0.938898259177211	0.0071702370566769	inf	0.923239513899633	0.951530400070679	global
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.97496256045424	0.0030570555387692	inf	0.968218420207637	0.980304686930268	global
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.974008552992277	0.0031706330961484	inf	0.96701564097363	0.97955027112064	global
+homo_sapiens	Dissection Angular gyrus AnG	scvi_rf	0.981879418605369	0.0022253365518722	inf	0.976961499736346	0.985762831473878	global
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_rf	0.977613654392942	0.0027366652021958	inf	0.971572997120751	0.982393949928419	global
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_rf	0.952592533070615	0.0056412706267071	inf	0.940227369511306	0.96250173308296	global
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_rf	0.982458501979647	0.0021555749443696	inf	0.977693968764143	0.986219682534379	global
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_rf	0.983215224224575	0.0020643307626634	inf	0.97865137371705	0.986816570307755	global
+homo_sapiens	Dissection Primary visual cortexV1	scvi_rf	0.977361690087032	0.002766584001477	inf	0.971255462704407	0.982194546116454	global
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_rf	0.960569537217466	0.0047327818796791	inf	0.950172626109989	0.968868122546171	global
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_rf	0.979872193042767	0.0024661063039367	inf	0.974425384993581	0.984177791768686	global
+homo_sapiens	whole cortex	scvi_rf	0.982314393570493	0.0021730040311488	inf	0.977511517084659	0.98610609691704	global
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.985100919884993	0.001835909743984	inf	0.981039952545839	0.988302458047473	global
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.98537565638158	0.0018029171279862	inf	0.98138726673572	0.988519400410928	global
+homo_sapiens	Dissection Angular gyrus AnG	scvi_knn	0.945478097431577	0.0064435994765499	inf	0.931380743312481	0.956813538974006	global
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_knn	0.907070973966252	0.0105279641777451	inf	0.884279069812748	0.925750803435959	global
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_knn	0.898583823606402	0.0113806446687637	inf	0.874002645624787	0.918814849563115	global
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_knn	0.94354168748362	0.0066584179582355	inf	0.928982150627454	0.955260091810168	global
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_knn	0.931723106057552	0.0079483072441241	inf	0.914399724187445	0.945748663829522	global
+homo_sapiens	Dissection Primary visual cortexV1	scvi_knn	0.925669596383005	0.008595941555227	inf	0.906965718813362	0.94085839416185	global
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_knn	0.882286720391205	0.01296983567902	inf	0.854395648143083	0.905426530367815	global
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_knn	0.932244244538715	0.0078911196713598	inf	0.915043278860019	0.946167461035699	global
+homo_sapiens	whole cortex	scvi_knn	0.913342029497141	0.0098866283990314	inf	0.891901922533447	0.930859367990204	global
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.913040170992476	0.0099158456250435	inf	0.891538886477988	0.930610796619808	global
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.936002841204008	0.0074852753197004	inf	0.919669378197322	0.949198704504936	global
+homo_sapiens	Dissection Angular gyrus AnG	seurat	0.892721632395703	0.0200928719609144	inf	0.846529861707913	0.926222187558795	subclass
+homo_sapiens	Dissection Anterior cingulate cortex ACC	seurat	0.890453972097296	0.020465684137279	inf	0.843456468357862	0.924603144994369	subclass
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	seurat	0.757156053092724	0.038566550712301	inf	0.67393821215352	0.824660708621337	subclass
+homo_sapiens	Dissection Primary auditory cortexA1	seurat	0.887864890887643	0.0208878960396551	inf	0.839957780863311	0.922750342581715	subclass
+homo_sapiens	Dissection Primary somatosensory cortex S1	seurat	0.886664428301203	0.0210832579619556	inf	0.838337062763524	0.921890899322563	subclass
+homo_sapiens	Dissection Primary visual cortexV1	seurat	0.887628029401586	0.0209260913639506	inf	0.839638907068371	0.922580264163356	subclass
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	seurat	0.847777571059749	0.0270700002720289	inf	0.786867982122156	0.893633237554764	subclass
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	seurat	0.84925461963893	0.0268542035047156	inf	0.78878838759695	0.894720829957624	subclass
+homo_sapiens	whole cortex	seurat	0.820292042179149	0.0309224052867771	inf	0.751605113356176	0.873190013605675	subclass
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.898951478775478	0.0190572896357181	inf	0.85500868813379	0.930656555350708	subclass
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	seurat	0.89737127864169	0.0193222075634058	inf	0.852851326870204	0.929534581416633	subclass
+homo_sapiens	Dissection Angular gyrus AnG	scvi_rf	0.904415965651051	0.0181359117128209	inf	0.86248701801795	0.934530838671233	subclass
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_rf	0.902168668834201	0.0185157252495351	inf	0.859408399332009	0.932938440141663	subclass
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_rf	0.842805001069448	0.0277886365340769	inf	0.780425317180841	0.889961751327067	subclass
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_rf	0.901410919759014	0.0186435512263142	inf	0.858371217242768	0.932401278146556	subclass
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_rf	0.901914639280336	0.0185591091264109	inf	0.859059254218566	0.932759093174358	subclass
+homo_sapiens	Dissection Primary visual cortexV1	scvi_rf	0.898581720447813	0.019117804020968	inf	0.854507776271696	0.930391945130614	subclass
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_rf	0.875688850219943	0.022833923300437	inf	0.823625015326226	0.913988993086356	subclass
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_rf	0.876313776432115	0.0227353270741187	inf	0.824459260104018	0.914440162918323	subclass
+homo_sapiens	whole cortex	scvi_rf	0.88537186012337	0.0212902488310968	inf	0.836601173000185	0.920960933309173	subclass
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.918140847113056	0.0157672090213287	inf	0.88144399556937	0.944197956971351	subclass
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_rf	0.912725304241524	0.0167122035110374	inf	0.873931230902858	0.940395791009776	subclass
+homo_sapiens	Dissection Angular gyrus AnG	scvi_knn	0.877966020420746	0.0224757850055002	inf	0.826662278598131	0.915634778715824	subclass
+homo_sapiens	Dissection Anterior cingulate cortex ACC	scvi_knn	0.852539015563619	0.0263706311964843	inf	0.793069387527848	0.897134501818354	subclass
+homo_sapiens	Dissection Dorsolateral prefrontal cortex DFC	scvi_knn	0.77758733735698	0.0362746622418069	inf	0.698584391526931	0.84060775379475	subclass
+homo_sapiens	Dissection Primary auditory cortexA1	scvi_knn	0.874513346347535	0.0230203158117372	inf	0.822053537806169	0.913141738690056	subclass
+homo_sapiens	Dissection Primary somatosensory cortex S1	scvi_knn	0.871531915605385	0.0234870606777528	inf	0.818084590983533	0.910984876645302	subclass
+homo_sapiens	Dissection Primary visual cortexV1	scvi_knn	0.853371061294216	0.0262479044178703	inf	0.794154747411921	0.897745785754643	subclass
+homo_sapiens	Human Multiple Cortical Areas SMART-seq	scvi_knn	0.791476462812021	0.0346183673341947	inf	0.715599025007913	0.85131618160617	subclass
+homo_sapiens	Single-nucleus transcriptome data from the dlPFC	scvi_knn	0.852276527364019	0.026408481809546	inf	0.792729224566157	0.896940423044177	subclass
+homo_sapiens	whole cortex	scvi_knn	0.830840213794203	0.0294809643658472	inf	0.76503186165178	0.881082357827364	subclass
+homo_sapiens	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.860498913878299	0.0251795126111021	inf	0.803500988849803	0.902960343913749	subclass
+homo_sapiens	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	scvi_knn	0.877711007681577	0.0225158289277793	inf	0.826322264846017	0.915450362250628	subclass

@@ -1,0 +1,24 @@
+organism	study	treatment	genotype	strain	sex	age	query_region	number query samples	number cells	number unique subclasses	disease	dev_stage
+mus_musculus	GSE124952	None, cocaine, saline	wild type genotype	C57BL/6	male	3 weeks, 8-10 weeks	prefrontal cortex	15	1500	5		
+mus_musculus	GSE181021.2	None, Setd1a CRISPR-Cas9	wild type genotype	C57BL/6N	male	8-10 weeks	prefrontal cortex	4	400	5		
+mus_musculus	GSE185454	Veh - CFC, HDACi - CFC	wild type genotype	C57BL/6		12 weeks	hippocampus (DG)	4	400	7		
+mus_musculus	GSE199460.2		wild type genotype				brain	2	198	1		
+mus_musculus	GSE214244.1		wild type genotype, AppNL-G-F/NL-G-F	C57BL/6J	male	7 months	entorhinal cortex	3	300	6		
+mus_musculus	GSE247339.1	T4, TBI, sham	wild type genotype	C57BL/6J (B6)	male	10 weeks	Ammon's horn	21	2089	8		
+mus_musculus	GSE247339.2	T4, sham, TBI	wild type genotype	C57BL/6J (B6)	male	10 weeks	cerebral cortex	20	1993	8		
+homo_sapiens	CMC				male, female			100	5000	20	control, Schizophrenia	
+homo_sapiens	DevBrain				male, female			16	800	20	control, ASD, Williams Syndrome	
+homo_sapiens	GSE144136				male			34	1571	12	control, Major Depressive Disorder (MDD)	
+homo_sapiens	GSE157827						prefrontal cortex	21	1050	4	control, Alzheimer disease	
+homo_sapiens	GSE174332				male, female		primary motor cortex	66	3300	14	FTLD, control, ALS	
+homo_sapiens	GSE180928.1						brain	12	530	9	control	
+homo_sapiens	GSE211870				male		adult prefrontal cortex	4	200	4	control	
+homo_sapiens	GSE237718				male, female			56	2800	4	AD, control	
+homo_sapiens	Ling-2024				female, male			191	9550	15	control, Affected	
+homo_sapiens	Mathys-2023				female, male			427	21350	19	control, yes	
+homo_sapiens	MultiomeBrain				female, male			21	1050	18	Bipolar Disorder, control, Schizophrenia	
+homo_sapiens	PTSDBrainomics				female, male			19	950	20	PTSD, MDD, control	
+homo_sapiens	SZBDMulti-Seq				male, female			72	3600	20	Schizophrenia, Bipolar Disorder, control	
+homo_sapiens	UCLA-ASD				male, female			51	2550	20	ASD, control	
+homo_sapiens	Velmeshev-2019.1				male, female			10	500	17	ASD, control	
+homo_sapiens	Velmeshev-2019.2				male, female			17	850	18	control, ASD	
