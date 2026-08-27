@@ -1,45 +1,4 @@
 organism	key	method	method_display	reference	ref_short	subsample_ref	n_queries	mean_f1	total_duration_hrs	total_memory_gb	pareto
-mus_musculus	global	scvi_knn	scVI kNN	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.82006943	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.8492943	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.7965067	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_knn	scVI kNN	whole cortex	whole cortex	100	69	0.82330513	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_rf	scVI RF	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.7830997	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.8279289	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.76528096	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	scvi_rf	scVI RF	whole cortex	whole cortex	100	69	0.8239815	0.0525334452999194	1.1012100883152174	True
-mus_musculus	global	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	50	69	0.89612806	0.0962058172302737	2.175	True
-mus_musculus	global	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.8972265	0.1020747785829306	3.15	True
-mus_musculus	family	scvi_knn	scVI kNN	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.87005466	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.89327514	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	500	69	0.89560163	0.0557541641505635	1.1012100883152174	True
-mus_musculus	family	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.86145914	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_knn	scVI kNN	whole cortex	whole cortex	100	69	0.7778859	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_rf	scVI RF	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.84734	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.8799187	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.76134324	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	scvi_rf	scVI RF	whole cortex	whole cortex	100	69	0.754757	0.0525334452999194	1.1012100883152174	True
-mus_musculus	family	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	50	69	0.90424746	0.0962058172302737	2.175	True
-mus_musculus	family	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.9078561	0.1020747785829306	3.15	True
-mus_musculus	family	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	500	69	0.9080533	0.1725529388083735	10.45	True
-mus_musculus	class	scvi_knn	scVI kNN	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.64225703	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.81589025	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.76769435	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_knn	scVI kNN	whole cortex	whole cortex	100	69	0.59307355	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_rf	scVI RF	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.6211875	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.798563	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.6831738	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	scvi_rf	scVI RF	whole cortex	whole cortex	100	69	0.56622964	0.0525334452999194	1.1012100883152174	True
-mus_musculus	class	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	50	69	0.821664	0.0962058172302737	2.175	True
-mus_musculus	class	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.82807916	0.1020747785829306	3.15	True
-mus_musculus	subclass	scvi_knn	scVI kNN	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.64105576	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.80631965	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_knn	scVI kNN	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.7755686	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_knn	scVI kNN	whole cortex	whole cortex	100	69	0.5930563	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_rf	scVI RF	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	An integrated transcrip…	100	69	0.6196386	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	100	69	0.7859609	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_rf	scVI RF	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	Single-cell RNA-seq for…	100	69	0.67418844	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	scvi_rf	scVI RF	whole cortex	whole cortex	100	69	0.5602894	0.0525334452999194	1.1012100883152174	True
-mus_musculus	subclass	seurat	Seurat	Single-cell RNA-seq for all cortical  hippocampal regions 10x	Single-cell RNA-seq for…	50	69	0.83060884	0.0962058172302737	2.175	True
 homo_sapiens	global	scvi_knn	scVI kNN	Dissection Angular gyrus AnG	Angular gyrus AnG	500	1117	0.98241544	0.064248839791079	1.8403938831121769	True
 homo_sapiens	global	scvi_knn	scVI kNN	Dissection Anterior cingulate cortex ACC	Anterior cingulate cort…	500	1117	0.9536253	0.064248839791079	1.8403938831121769	True
 homo_sapiens	global	scvi_knn	scVI kNN	Dissection Dorsolateral prefrontal cortex DFC	Dorsolateral prefrontal…	500	1117	0.9061161	0.064248839791079	1.8403938831121769	True
