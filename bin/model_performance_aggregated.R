@@ -136,17 +136,22 @@ for (df in df_list) {
     plot_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
     plot_reference_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
 
-    # Run model and get results
-    key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted",
-                                       cutoff_ref = args$emmeans_cutoff,
-                                       subsample_ref_emmeans = args$subsample_ref_emmeans)
+    # Skip model fitting for "global": ordbeta fits this key badly (DHARMa
+    # dispersion/outlier tests significant, QQ plot badly off the diagonal),
+    # unlike the other keys, so its emmeans estimates are unreliable artifacts.
+    if (key != "global") {
+      # Run model and get results
+      key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted",
+                                         cutoff_ref = args$emmeans_cutoff,
+                                         subsample_ref_emmeans = args$subsample_ref_emmeans)
 
-    # Collect results by name
-    for (result_name in names(key_results)) {
-      if (is.null(all_collected_results[[result_name]])) {
-        all_collected_results[[result_name]] <- list()
+      # Collect results by name
+      for (result_name in names(key_results)) {
+        if (is.null(all_collected_results[[result_name]])) {
+          all_collected_results[[result_name]] <- list()
+        }
+        all_collected_results[[result_name]][[key]] <- key_results[[result_name]]
       }
-      all_collected_results[[result_name]][[key]] <- key_results[[result_name]]
     }
   }
 }
