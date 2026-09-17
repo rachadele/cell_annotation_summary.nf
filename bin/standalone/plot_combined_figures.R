@@ -37,6 +37,8 @@ library(patchwork)
 ORGANISM_COLORS  <- c(Human = "#2166ac", Mouse = "#d6604d")
 METHOD_LINETYPES <- c(scvi_rf = "solid", scvi_knn = "dotted", seurat = "dashed", scvi = "solid")
 METHOD_NAMES     <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat", scvi = "scVI")
+# Must match each organism's subsample_ref_emmeans (params.hs.json / params.mm.json)
+SUBSAMPLE_REF_EMMEANS <- c(Human = "100", Mouse = "500")
 
 KEY_ORDER <- c("subclass", "class", "family", "global")
 
@@ -297,7 +299,7 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
       if (!raw_col %in% colnames(raw_data)) next
       rd <- raw_data %>%
         filter(organism == org) %>%
-        { if ("subsample_ref" %in% colnames(.)) filter(., subsample_ref == "500") else . } %>%
+        { if ("subsample_ref" %in% colnames(.)) filter(., subsample_ref == SUBSAMPLE_REF_EMMEANS[[org]]) else . } %>%
         mutate(level_raw = str_to_title(str_replace_all(as.character(.data[[raw_col]]), "_", " "))) %>%
         # Match the relabeling done in load_factor_data so boxes line up with emmeans points
         mutate(level_raw = case_when(
@@ -560,7 +562,8 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
     arrange(y_raw)
   y_labels <- sub(".*##", "", as.character(y_tbl$ref_unique))
 
-  # Build raw strip points aligned to y_dodge (filter to subsample_ref=500 to match emmeans)
+  # Build raw strip points aligned to y_dodge (filter to each organism's frozen
+  # subsample_ref_emmeans so points match the emmeans model, e.g. 100 for human, 500 for mouse)
   raw_d <- NULL
   if (!is.null(raw_data) && nrow(raw_data) > 0) {
     dodge_map <- reference_data %>%
@@ -572,7 +575,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
       mutate(organism  = as.character(organism),
              reference = as.character(reference),
              method    = as.character(method)) %>%
-      { if ("subsample_ref" %in% colnames(.)) filter(., subsample_ref == "500") else . } %>%
+      { if ("subsample_ref" %in% colnames(.)) filter(., subsample_ref == SUBSAMPLE_REF_EMMEANS[organism]) else . } %>%
       inner_join(dodge_map, by = c("organism", "reference", "method"))
   }
 
