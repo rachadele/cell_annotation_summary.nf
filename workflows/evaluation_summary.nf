@@ -14,8 +14,9 @@ include { PLOT_PUB_FIGURES       } from "$projectDir/modules/local/plot_pub_figu
 include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadata/main"
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
 include { PLOT_ASSAY_EXPLORATION  } from "$projectDir/modules/local/plot_assay_exploration/main"
-include { PLOT_METHOD_STUDY_COMPARISON    } from "$projectDir/modules/local/plot_method_study_comparison/main"
 include { STUDY_VARIANCE          } from "$projectDir/modules/local/study_variance/main"
+include { RANK_LABEL_PERFORMANCE  } from "$projectDir/modules/local/rank_label_performance/main"
+include { PLOT_PARAM_HEATMAP      } from "$projectDir/modules/local/plot_param_heatmap/main"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -99,11 +100,6 @@ workflow EVALUATION_SUMMARY {
     }
 
     //
-    // MODULE: Plot raw macro F1 per study × reference × method
-    //
-    PLOT_METHOD_STUDY_COMPARISON(ch_sample_results)
-
-    //
     // MODULE: Plot cutoff analysis
     //
     if (!params.skip_modeling) {
@@ -119,6 +115,16 @@ workflow EVALUATION_SUMMARY {
     // MODULE: Compute between-study variance per cell type
     //
     STUDY_VARIANCE(ch_label_results)
+
+    //
+    // MODULE: Rank label performance across studies
+    //
+    RANK_LABEL_PERFORMANCE(ch_label_results)
+
+    //
+    // MODULE: Plot parameter performance heatmaps
+    //
+    PLOT_PARAM_HEATMAP(RANK_LABEL_PERFORMANCE.out.rankings_detailed)
 
     //
     // MODULE: Plot computation time (walks trace files in parallel and plots in one Python step)
