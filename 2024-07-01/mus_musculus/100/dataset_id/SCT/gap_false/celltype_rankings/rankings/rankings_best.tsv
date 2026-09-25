@@ -1,0 +1,41 @@
+label	key	reference	method	subsample_ref	mean_rank	median_rank	mean_norm_rank	n_studies	n_wins	mean_f1_across_studies	std_f1_across_studies	mean_support	total_samples	win_fraction
+Astrocyte	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	7.833333333333333	5.5	0.1952380952380952	6	3	0.9550473	0.048499845	9.66799	61	0.5
+Astrocyte	family	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	7.833333333333333	5.5	0.1952380952380952	6	3	0.9550473	0.048499845	9.66799	61	0.5
+Astrocyte	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	7.833333333333333	5.5	0.1952380952380952	6	3	0.9550473	0.048499845	9.66799	61	0.5
+CA1-ProS	subclass	whole cortex	seurat	50	1.0	1.0	0.0	1	1	0.9343273		19.5	4	1.0
+CA3	subclass	whole cortex	seurat	50	1.0	1.0	0.0	1	1	0.95198536		11.5	4	1.0
+CNS macrophage	family	whole cortex	scvi_rf	500	9.833333333333334	12.5	0.2523809523809524	6	4	0.98687434	0.023323447	9.154439	59	0.6666666666666666
+Cajal-Retzius cell	class	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	50	1.0	1.0	0.0	1	1	1.0		2.0769231	13	1.0
+Cajal-Retzius cell	subclass	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	50	1.0	1.0	0.0	1	1	1.0		2.0769231	13	1.0
+DG	subclass	whole cortex	seurat	500	1.5	1.5	0.019230769230769232	1	1	0.99590164		34.5	4	1.0
+Endothelial	subclass	whole cortex	seurat	100	5.083333333333333	2.75	0.11666666666666665	6	1	0.9887696	0.01831115	27.863012	60	0.16666666666666666
+GABAergic	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	5.75	6.75	0.13571428571428573	4	2	0.9658221	0.05718929	6.4166665	26	0.5
+GABAergic	family	Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4	seurat	50	6.875	6.75	0.16785714285714287	4	2	0.97565746	0.020058917	6.4166665	26	0.5
+GABAergic	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	5.75	6.75	0.13571428571428573	4	2	0.9658221	0.05718929	6.4166665	26	0.5
+Glutamatergic	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	5.0	4.5	0.11428571428571428	4	3	0.9991057	0.0011750301	34.604168	26	0.75
+Glutamatergic	family	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	7.2	8.0	0.17714285714285713	5	2	0.9021532	0.21295005	41.19872	39	0.4
+Glutamatergic	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	5.625	4.75	0.13214285714285715	4	3	0.9991057	0.0011750301	34.604168	26	0.75
+Hippocampal neuron	class	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	100	1.0	1.0	0.0	1	1	0.9963186		65.5	4	1.0
+Macrophage	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	500	1.5	1.5	0.029411764705882353	2	1	0.20855442	0.07501634	2.0294118	33	0.5
+Macrophage	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_rf	500	1.5	1.5	0.029411764705882353	2	1	0.20756921	0.07477849	2.0294118	33	0.5
+Microglia	class	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	500	6.583333333333333	6.25	0.1595238095238095	6	3	0.9708373	0.034254517	8.551126	59	0.5
+Microglia	subclass	Single-cell RNA-seq for all cortical  hippocampal regions 10x	scvi_knn	500	6.416666666666667	6.25	0.15476190476190477	6	3	0.9708373	0.034254517	8.551126	59	0.5
+Neural stem cell	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	1.0	1.0	0.0	2	2	0.7143173	0.12537844	3.15625	28	1.0
+Neural stem cell	family	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	1.0	1.0	0.0	2	2	0.7143173	0.12537844	3.15625	28	1.0
+Neural stem cell	global	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	1.0	1.0	0.0	2	2	0.7143173	0.12537844	3.15625	28	1.0
+Neural stem cell	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	1.0	1.0	0.0	2	2	0.7143173	0.12537844	3.15625	28	1.0
+Neuron	class	whole cortex	scvi_rf	50	2.0	2.0	0.02857142857142857	2	1	0.9286859	0.061342124	6.856037	36	0.5
+Neuron	family	whole cortex	scvi_rf	50	2.0	2.0	0.02857142857142857	2	1	0.9286859	0.061342124	6.856037	36	0.5
+Neuron	global	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	9.083333333333334	9.5	0.23095238095238094	6	1	0.91685677	0.12095523	40.786076	62	0.16666666666666666
+Neuron	subclass	whole cortex	scvi_rf	50	2.0	2.0	0.02857142857142857	2	1	0.9286859	0.061342124	6.856037	36	0.5
+Non-neuron	global	whole cortex	seurat	500	6.428571428571429	5.0	0.15510204081632653	7	3	0.9949757	0.0041537858	64.01316	65	0.42857142857142855
+OPC	class	whole cortex	seurat	100	3.75	1.75	0.16176470588235295	6	5	0.8920539	0.14465956	7.8137913	57	0.8333333333333334
+OPC	family	whole cortex	seurat	100	3.75	1.75	0.16176470588235295	6	5	0.8920539	0.14465956	7.8137913	57	0.8333333333333334
+OPC	subclass	whole cortex	seurat	100	3.75	1.75	0.16176470588235295	6	5	0.8920539	0.14465956	7.8137913	57	0.8333333333333334
+Oligodendrocyte	class	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	4.0	3.5	0.0857142857142857	6	3	0.97740364	0.029608805	16.743177	62	0.5
+Oligodendrocyte	family	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	4.0	3.5	0.0857142857142857	6	3	0.97740364	0.029608805	16.743177	62	0.5
+Oligodendrocyte	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	seurat	500	4.0	3.5	0.0857142857142857	6	3	0.97740364	0.029608805	16.743177	62	0.5
+Pericyte	subclass	An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types	scvi_knn	50	2.5	2.5	0.08823529411764706	1	1	0.93333334		2.0	3	1.0
+Vascular	class	whole cortex	seurat	100	7.666666666666667	4.25	0.19047619047619047	6	2	0.9760446	0.01895992	32.070126	61	0.3333333333333333
+Vascular	family	whole cortex	seurat	100	7.666666666666667	4.25	0.19047619047619047	6	2	0.9760446	0.01895992	32.070126	61	0.3333333333333333
+Vascular	subclass	Single-cell RNA-seq for all cortical  hippocampal regions 10x	seurat	50	3.5	3.5	0.07142857142857142	2	0	0.9322555	0.026888467	11.954679	37	0.0
