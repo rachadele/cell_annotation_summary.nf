@@ -34,7 +34,7 @@ plt.rc("figure", titlesize=14)
 KEY_ORDER = ["subclass", "class", "family", "global"]
 METHOD_ORDER = ["scvi_rf", "scvi_knn", "seurat"]
 
-BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/integrate-scvi-knn"
+BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf"
 
 ORGANISMS = {
     "mus_musculus": {

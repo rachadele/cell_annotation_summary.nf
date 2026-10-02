@@ -1,0 +1,49 @@
+method	label	f1_new	n_new	f1_old	n_old
+scvi_rf	Macrophage	0.0097	792	0.1409	792
+scvi_rf	Astrocyte	0.7979	1464	0.8009	1464
+scvi_rf	Cajal-Retzius cell	0.2853	312	0.3053	312
+scvi_rf	Vascular	0.7617	888	0.7465	888
+scvi_rf	Glutamatergic	0.7522	624	0.7717	624
+scvi_rf	Endothelial	0.8813	1440	0.8366	1440
+scvi_rf	GABAergic	0.6582	624	0.6037	624
+scvi_rf	Pericyte	0.4463	72	0.4208	72
+scvi_rf	Neuron	0.6557	864	0.6352	864
+scvi_rf	Oligodendrocyte	0.8012	1488	0.7483	1488
+scvi_rf	Neural stem cell	0.4573	672	0.3106	672
+scvi_rf	CA1-ProS	0.5235	96	0.5257	96
+scvi_rf	DG	0.7332	96	0.7339	96
+scvi_rf	CA3	0.5791	96	0.5714	96
+scvi_rf	OPC	0.3202	1368	0.0285	1368
+scvi_rf	Microglia	0.6858	1416	0.0031	1416
+scvi_knn	Macrophage	0.0177	792	0.1522	792
+scvi_knn	Astrocyte	0.9401	1464	0.9344	1464
+scvi_knn	Cajal-Retzius cell	0.3943	312	0.4923	312
+scvi_knn	Vascular	0.8623	888	0.882	888
+scvi_knn	Glutamatergic	0.8249	624	0.8262	624
+scvi_knn	Endothelial	0.9627	1440	0.9546	1440
+scvi_knn	GABAergic	0.8019	624	0.8098	624
+scvi_knn	Pericyte	0.7046	72	0.6796	72
+scvi_knn	Neuron	0.8267	864	0.8179	864
+scvi_knn	Oligodendrocyte	0.9218	1488	0.8642	1488
+scvi_knn	Neural stem cell	0.5138	672	0.4395	672
+scvi_knn	CA1-ProS	0.6162	96	0.6191	96
+scvi_knn	DG	0.9384	96	0.9385	96
+scvi_knn	CA3	0.5576	96	0.5389	96
+scvi_knn	OPC	0.7689	1368	0.2112	1368
+scvi_knn	Microglia	0.7618	1416	0.0011	1416
+seurat	Macrophage	0.0424	792	0.1652	792
+seurat	Astrocyte	0.9096	1464	0.9039	1464
+seurat	Cajal-Retzius cell	0.5907	312	0.4524	312
+seurat	Vascular	0.891	888	0.8559	888
+seurat	Glutamatergic	0.966	624	0.8781	624
+seurat	Endothelial	0.9909	1440	0.966	1440
+seurat	GABAergic	0.9097	624	0.8247	624
+seurat	Pericyte	0.5523	72	0.4287	72
+seurat	Neuron	0.7522	864	0.5971	864
+seurat	Oligodendrocyte	0.9181	1488	0.8335	1488
+seurat	Neural stem cell	0.1233	672	0.1232	672
+seurat	CA1-ProS	0.924	96	0.6167	96
+seurat	DG	0.9933	96	0.6624	96
+seurat	CA3	0.9379	96	0.5628	96
+seurat	OPC	0.5093	1368	0.0773	1368
+seurat	Microglia	0.5948	1416	0.1237	1416
