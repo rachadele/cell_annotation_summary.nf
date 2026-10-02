@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-09-28T21:59:03.683332+00:00",
+  "key": "subclass",
+  "reference_old": "aggregated",
+  "reference_new": "whole cortex",
+  "methods": [
+    "scvi_rf",
+    "scvi_knn",
+    "seurat"
+  ],
+  "sources": {
+    "old": {
+      "path": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
+      "sha256": "e6c9b220ba77d556625456ebd34afb0bf29fbddb4be0b5deafdb72fe9befa6f2"
+    },
+    "new": {
+      "path": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
+      "sha256": "86c4f3d90273af176849862b71a3db5a73a93395e516e6a5f2e557f0cf7f96ac"
+    }
+  },
+  "outputs": [
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/post-hoc-figures/census_map_fixes_comparison/vs_three_classifier/celltype_f1_pre_post_census_map_fixes.png"
+  ]
+}
