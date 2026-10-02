@@ -26,7 +26,7 @@ This repository implements a modular Nextflow pipeline (DSL2) for summarizing an
 ## Conventions & Patterns
 - **Module Naming:** All modules are in `modules/local/` and named after their function.
 - **Scripts:** Python and R scripts in `bin/` are called by modules for data processing and plotting.
-- **Results Structure:** Output is organized under `{census_version}/{organism}/{N}/dataset_id/{normalization}/gap_{bool}/` (e.g., `2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/`). `outdir` is auto-derived from `params.results` by stripping the path up to `nextflow[_-]eval[_-]pipeline/(results/)?`.
+- **Results Structure:** Output is organized under `{census_version}/{organism}/{N}/dataset_id/{normalization}/gap_{bool}/` (e.g., `2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/`). `outdir` is auto-derived from `params.results` by stripping the path up to `(nextflow[_-]eval[_-]pipeline|annotation-benchmark)/((score/)?results/)?`. A `gap_<use_gap>` segment (above `ref_<N>` in `score/` output) is kept in the derived `outdir`.
 - **Data formats:** All aggregated outputs are gzip-compressed TSV (`.tsv.gz`). Two main dataframes flow through the pipeline: `sample_results.tsv.gz` (sample-level macro F1) and `label_results.tsv.gz` (per-cell-type F1).
 - **Parameter Passing:** Use Nextflow channels to pass structured data between modules.
 - **Aggregation:** Aggregation and summary files are written to `{outdir}/aggregated_results/files/` via `storeDir`.

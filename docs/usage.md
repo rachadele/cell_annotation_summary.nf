@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This pipeline aggregates and analyzes results from the cell-type classification benchmarking pipeline (`nextflow_eval_pipeline`).
+This pipeline aggregates and analyzes results from the cell-type classification benchmarking pipeline (`annotation-benchmark`; formerly `nextflow_eval_pipeline`).
 
 ## Running the pipeline
 

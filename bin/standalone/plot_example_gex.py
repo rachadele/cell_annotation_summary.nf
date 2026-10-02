@@ -29,10 +29,10 @@ random.seed(42)
 def parse_arguments():
   parser = argparse.ArgumentParser(description="Download model file based on organism, census version, and tree file.")
   parser.add_argument('--query_paths', type=str, help="path to query file", default = "/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/plotting_tests_mmus")
-  parser.add_argument('--new_meta_paths', type=str, help="path to relabeled query metadata file", default = "/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/2024-07-30/mus_musculus/sample/SCT/ref_500_query_null_cutoff_0_refsplit_dataset_id/scvi/GSE124952/whole_cortex")
+  parser.add_argument('--new_meta_paths', type=str, help="path to relabeled query metadata file", default = "/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_500/cutoff_0/scvi_rf/GSE124952/whole_cortex")
   parser.add_argument('--organism', type=str, help="organism", default = "mus_musculus")
   parser.add_argument('--ref_keys', type=str, help="keys to add", default = ["subclass","class","family","global"])
-  parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/evaluation_summary.nf/meta/gemma_genes.tsv")
+  parser.add_argument('--gene_mapping', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/assets/gemma_genes.tsv")
   # deal with jupyter kernel arguments
   if __name__ == "__main__":
       known_args, _ = parser.parse_known_args()
