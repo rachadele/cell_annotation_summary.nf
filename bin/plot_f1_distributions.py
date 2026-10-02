@@ -15,9 +15,9 @@ from plot_utils import set_pub_style, KEY_ORDER, METHOD_COLORS, METHOD_NAMES, re
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample_results",
-                        default="/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_tabulamuris/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv")
+                        required=True)
     parser.add_argument("--label_results",
-                        default="/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_tabulamuris/100/dataset_id/SCT/gap_false/aggregated_results/files/label_results.tsv")
+                        required=True)
     parser.add_argument("--outdir", default="f1_distributions")
     args, _ = parser.parse_known_args()
     return args

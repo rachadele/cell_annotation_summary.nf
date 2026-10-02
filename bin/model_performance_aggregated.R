@@ -26,7 +26,7 @@ theme_set(
 
 parser <- argparse::ArgumentParser()
 parser$add_argument("--aggregated_f1_results", help = "Path to the aggregated F1 results file",
-  default="/space/grp/rschwartz/rschwartz/evaluation_summary.nf/work/e8/0ee4b04d0441800e9a092e9885599a/aggregated_f1_results.tsv")
+  required = TRUE)
 parser$add_argument("--emmeans_cutoff", type = "double", default = 0,
   help = "Cutoff value at which to evaluate emmeans (default: 0)")
 parser$add_argument("--subsample_ref_emmeans", help = "subsample_ref level used for emmeans evaluation",

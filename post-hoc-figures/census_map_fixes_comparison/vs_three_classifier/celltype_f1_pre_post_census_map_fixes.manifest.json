@@ -10,15 +10,17 @@
   ],
   "sources": {
     "old": {
-      "path": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
-      "sha256": "e6c9b220ba77d556625456ebd34afb0bf29fbddb4be0b5deafdb72fe9befa6f2"
+      "sha256": "e6c9b220ba77d556625456ebd34afb0bf29fbddb4be0b5deafdb72fe9befa6f2",
+      "original_path": "(deleted) 2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
+      "path": null,
+      "note": "mus_musculus_three_classifier was deleted; original_path and sha256 kept as provenance only"
     },
     "new": {
-      "path": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
+      "path": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv",
       "sha256": "86c4f3d90273af176849862b71a3db5a73a93395e516e6a5f2e557f0cf7f96ac"
     }
   },
   "outputs": [
-    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes/post-hoc-figures/census_map_fixes_comparison/vs_three_classifier/celltype_f1_pre_post_census_map_fixes.png"
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/post-hoc-figures/census_map_fixes_comparison/vs_three_classifier/celltype_f1_pre_post_census_map_fixes.png"
   ]
 }

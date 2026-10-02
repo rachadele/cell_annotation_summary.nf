@@ -19,9 +19,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REPO_ROOT = Path("/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/census-map-fixes")
+REPO_ROOT = Path("/space/grp/rschwartz/rschwartz/evaluation_summary.nf")
 OLD_PATH = REPO_ROOT / "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv"
 NEW_PATH = REPO_ROOT / "2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/cutoff_plots/label_f1_plots/label_cutoff_summary.tsv"
+if not OLD_PATH.exists():
+    raise SystemExit(f"{OLD_PATH} was deleted with the mus_musculus_three_classifier run; this comparison cannot be regenerated.")
 OUT_DIR = REPO_ROOT / "post-hoc-figures/census_map_fixes_comparison/vs_three_classifier"
 KEY = "subclass"
 # The combined/all-collections reference is named differently in the two runs.
