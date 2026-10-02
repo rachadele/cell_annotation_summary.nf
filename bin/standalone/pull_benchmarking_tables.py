@@ -26,7 +26,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 
 KEY_ORDER = ["global", "family", "class", "subclass"]
 
-BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf-worktrees/integrate-scvi-knn"
+BASE = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf"
 
 ORGANISM_BASES = {
     "mus_musculus": f"{BASE}/2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false",
