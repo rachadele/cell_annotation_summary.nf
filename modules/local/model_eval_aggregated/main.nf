@@ -4,7 +4,7 @@ process MODEL_EVAL_AGGREGATED {
     path aggregated_f1_results
 
     output:
-    path "**/figures/**/*.png"            , emit: figures
+    path "**/figures/**/*.png"            , emit: figures, optional: true
     path "**/files/*.tsv"                 , emit: all_results
     path "**/files/model_coefs.tsv"       , emit: model_coefs
     path "**/files/method_cutoff_effects.tsv", emit: cutoff_effects, optional: true
@@ -18,6 +18,7 @@ process MODEL_EVAL_AGGREGATED {
     Rscript ${projectDir}/bin/model_performance_aggregated.R \
         --aggregated_f1_results ${aggregated_f1_results} \
         --emmeans_cutoff ${params.emmeans_cutoff} \
+        --plot_keys ${params.plot_keys} \
         ${subsample_arg}
     """
 }

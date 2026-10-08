@@ -31,7 +31,10 @@ parser$add_argument("--emmeans_cutoff", type = "double", default = 0,
   help = "Cutoff value at which to evaluate emmeans (default: 0)")
 parser$add_argument("--subsample_ref_emmeans", help = "subsample_ref level used for emmeans evaluation",
   default="500")
+parser$add_argument("--plot_keys", default = "subclass",
+  help = "Comma-separated taxonomy keys that get diagnostic and effect PNGs, or 'all'. Tables are written for every key.")
 args <- parser$parse_args()
+plot_keys <- strsplit(args$plot_keys, ",")[[1]]
 
 
 # Reading the aggregated F1 results file
@@ -133,8 +136,11 @@ for (df in df_list) {
     dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
     # Raw value box plots for method and reference×method contrasts
-    plot_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
-    plot_reference_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
+    make_plots <- "all" %in% plot_keys || key %in% plot_keys
+    if (make_plots) {
+      plot_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
+      plot_reference_method_boxplot(df, key, fig_dir, args$emmeans_cutoff)
+    }
 
     # Skip model fitting for "global": ordbeta fits this key badly (DHARMa
     # dispersion/outlier tests significant, QQ plot badly off the diagonal),
@@ -143,7 +149,8 @@ for (df in df_list) {
       # Run model and get results
       key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted",
                                          cutoff_ref = args$emmeans_cutoff,
-                                         subsample_ref_emmeans = args$subsample_ref_emmeans)
+                                         subsample_ref_emmeans = args$subsample_ref_emmeans,
+                                         make_plots = make_plots)
 
       # Collect results by name
       for (result_name in names(key_results)) {

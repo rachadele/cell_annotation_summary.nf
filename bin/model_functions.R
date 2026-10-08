@@ -223,7 +223,7 @@ plot_continuous_effects <- function(effects_df, key_dir, key) {
 
 
 
-run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_var="study", mixed=TRUE, cutoff_ref=0, subsample_ref_emmeans="500") {
+run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_var="study", mixed=TRUE, cutoff_ref=0, subsample_ref_emmeans="500", make_plots=TRUE) {
   all_results <- list()
 
   if (!dir.exists(fig_dir)) {
@@ -244,7 +244,7 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
 
   all_results$model_coefs <- model_summary_coefs
 
-  plot_qq(model, fig_dir)
+  if (make_plots) plot_qq(model, fig_dir)
 
   if (type == "weighted") {
     emmeans_results <- run_emmeans_weighted(model, key,
@@ -252,7 +252,7 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
                                             subsample_ref_emmeans = subsample_ref_emmeans)
     all_results <- c(all_results, emmeans_results)
 
-    if (!is.null(emmeans_results$subsample_ref_emmeans_summary)) {
+    if (make_plots && !is.null(emmeans_results$subsample_ref_emmeans_summary)) {
       plot_contrasts(emmeans_results$subsample_ref_emmeans_summary, fig_dir, paste0(key, "_subsample_ref"))
     }
 
@@ -269,7 +269,7 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
       names(emm_mc_df)[names(emm_mc_df) == "response"] <- "fit"
       names(emm_mc_df)[names(emm_mc_df) == "asymp.LCL"] <- "lower"
       names(emm_mc_df)[names(emm_mc_df) == "asymp.UCL"] <- "upper"
-      plot_continuous_effects(emm_mc_df, fig_dir, key)
+      if (make_plots) plot_continuous_effects(emm_mc_df, fig_dir, key)
       all_results$method_cutoff_effects <- emm_mc_df %>% mutate(key = key)
     } else {
       message("Skipping cutoff sensitivity emmeans: cutoff was dropped from model (single value in data)")
@@ -277,7 +277,7 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
 
   }
 
-  plot_model_summary(model_summary = model_summary_coefs, outdir = fig_dir, key = key)
+  if (make_plots) plot_model_summary(model_summary = model_summary_coefs, outdir = fig_dir, key = key)
 
   return(all_results)
 }
