@@ -5,9 +5,8 @@ label_cutoff_summary.tsv, contamination.tsv, assay_emmeans_summary.tsv),
 bypassing the deleted summary.md snapshot.
 
 Complements bin/standalone/celltype_pr_cutoff_exploration.py, which covers the
-per-cell-type precision/recall + cutoff-sensitivity side. This script covers
-method-level, reference-level, and organism-level tables — no per-cell-type
-duplication with that script.
+per-cell-type precision/recall + cutoff-sensitivity side; this script covers
+method-, reference- and organism-level tables.
 
 No invented thresholds: where the deleted generate_results_summary.py applied
 an arbitrary cutoff (e.g. study-variance "mean_f1 < 0.75 or std_f1 > 0.20"
