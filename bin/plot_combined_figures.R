@@ -1,28 +1,31 @@
 #!/usr/bin/env Rscript
-# Combined Human + Mouse Publication Figure
+# Combined / per-organism publication figures (single source)
 #
-# Creates a 4-panel combined figure (A-D) for both organisms using:
-#   colour = organism (Human / Mouse)
-#   linetype = method (scVI / Seurat)
+# One script, two modes:
 #
-#   A: Cutoff sensitivity curves (F1 vs cutoff)
-#   B: Taxonomy level slope chart (subclass -> global)
-#   C: Experimental factor contrasts (disease/treatment/sex)
-#   D: Reference atlas comparison
+# 1. Two-organism mode (default, hand-run). Writes one PNG per panel plus a
+#    legend: <prefix>_panel_{A_cutoff,B_taxonomy,C_factors,D_reference_human,
+#    D_reference_mouse,E_variance}.png and <prefix>_legend.png.
+#      colour = organism (Human / Mouse), linetype = method.
+#      Run from the repo root; defaults point at
+#      2024-07-01/homo_sapiens_three_classifier/100 and
+#      2024-07-01/mus_musculus_census_map_fixes/100.
+#      Rscript bin/plot_combined_figures.R --outdir combined_orgs/knn
 #
-# Usage:
-#   Rscript bin/plot_combined_figures.R \
-#       --hs_cutoff_effects   path/to/hs/method_cutoff_effects.tsv \
-#       --mm_cutoff_effects   path/to/mm/method_cutoff_effects.tsv \
-#       --hs_reference_emmeans path/to/hs/reference_method_emmeans_summary.tsv \
-#       --mm_reference_emmeans path/to/mm/reference_method_emmeans_summary.tsv \
-#       --hs_method_emmeans   path/to/hs/method_emmeans_summary.tsv \
-#       --mm_method_emmeans   path/to/mm/method_emmeans_summary.tsv \
-#       --hs_factor_emmeans   "path/sex.tsv path/disease_state.tsv" \
-#       --mm_factor_emmeans   "path/sex.tsv path/treatment.tsv" \
-#       --primary_key subclass \
-#       --outdir figures \
-#       --output_prefix combined_figure
+# 2. Single-organism mode (--organism homo_sapiens|mus_musculus), used by the
+#    PLOT_PUB_FIGURES module. Takes explicit files and writes ONE composite,
+#    <prefix>_combined.png (panels A, B, C, E on top, D below), built from the
+#    same panel functions. No per-panel PNGs, so the module publishes only
+#    pub_figure_combined.png.
+#      Rscript bin/plot_combined_figures.R --organism mus_musculus \
+#          --cutoff_effects method_cutoff_effects.tsv \
+#          --reference_emmeans reference_method_emmeans_summary.tsv \
+#          --method_emmeans method_emmeans_summary.tsv \
+#          --factor_emmeans "sex_emmeans_summary.tsv treatment_emmeans_summary.tsv" \
+#          --model_coefs model_coefs.tsv --outdir . --output_prefix pub_figure
+#
+# Panels: A cutoff sensitivity, B taxonomy level slope, C experimental factor
+# contrasts, D reference atlas comparison, E variance sources (logit scale).
 
 library(argparse)
 library(dplyr)
@@ -141,6 +144,11 @@ extract_factor_from_path <- function(filepath) {
   return(NA_character_)
 }
 
+# Pipeline file names use disease / treatment_state; the panel uses disease_state / treatment.
+canonical_factor <- function(fct) {
+  dplyr::recode(fct, disease = "disease_state", treatment_state = "treatment")
+}
+
 filter_key <- function(df, pk) {
   if ("key" %in% colnames(df)) df <- df %>% filter(key == pk)
   df
@@ -158,6 +166,15 @@ sig_stars <- function(p) {
 # -- Panel A: Cutoff Sensitivity ----------------------------------------------
 
 create_panel_a <- function(cutoff_data) {
+  if (nrow(cutoff_data) == 0) {
+    return(
+      ggplot() +
+        annotate("text", x = 0.5, y = 0.5, label = "Cutoff sensitivity\nnot available",
+                 colour = "gray", size = 4) +
+        labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
+        pub_theme()
+    )
+  }
   cutoff_data <- cutoff_data %>%
     mutate(
       method   = factor(method, levels = names(METHOD_NAMES)),
@@ -695,6 +712,7 @@ load_factor_data <- function(hs_files, mm_files, primary_key) {
         next
       }
       fct <- extract_factor_from_path(fp)
+      if (!is.na(fct)) fct <- canonical_factor(fct)
       if (is.na(fct)) {
         message("  Warning: Could not extract factor name from: ", fp)
         next
@@ -776,8 +794,8 @@ load_reference_significance <- function(hs_file, mm_file, primary_key) {
   for (item in list(list(fp = hs_file, org = "Human"),
                     list(fp = mm_file, org = "Mouse"))) {
     fp <- item$fp; org <- item$org
-    if (!file.exists(fp)) {
-      message("  Warning: File not found: ", fp)
+    if (is.null(fp) || !file.exists(fp)) {
+      message("  Note: no reference significance file for ", org)
       next
     }
     df <- read_tsv(fp, show_col_types = FALSE) %>%
@@ -825,7 +843,7 @@ load_factor_significance <- function(hs_files, mm_files, primary_key) {
       base <- basename(fp)
       m <- regmatches(base, regexec("(.+)_emmeans_estimates\\.tsv", base))
       if (length(m[[1]]) < 2) next
-      fct <- m[[1]][2]
+      fct <- canonical_factor(m[[1]][2])
 
       df <- read_tsv(fp, show_col_types = FALSE) %>% filter(key == primary_key)
       if (nrow(df) == 0) next
@@ -864,225 +882,227 @@ load_factor_significance <- function(hs_files, mm_files, primary_key) {
 
 # -- CLI Arguments ------------------------------------------------------------
 
+DEFAULT_HS_DIR <- paste0(
+  "2024-07-01/homo_sapiens_three_classifier/100/dataset_id/SCT/gap_false/aggregated_models/",
+  "macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_",
+  "+_method:cutoff_+_reference:method/files"
+)
+DEFAULT_MM_DIR <- paste0(
+  "2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/aggregated_models/",
+  "macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_",
+  "reference:method/files"
+)
+DEFAULT_HS_SAMPLES <-
+  "2024-07-01/homo_sapiens_three_classifier/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz"
+DEFAULT_MM_SAMPLES <-
+  "2024-07-01/mus_musculus_census_map_fixes/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz"
+
+split_paths <- function(x) {
+  if (is.null(x) || !nzchar(trimws(x))) return(character(0))
+  strsplit(trimws(x), "\\s+")[[1]]
+}
+
+# Returns list(mode, orgs = list(Human = spec, Mouse = spec), primary_key, outdir, prefix, methods)
+# where spec holds the file paths for one organism.
 parse_args_cli <- function() {
-  p <- ArgumentParser(description = "Combined Human + Mouse publication figure")
+  p <- ArgumentParser(description = "Combined / per-organism publication figures")
 
-  p$add_argument(
-    "--hs_model_dir",
-    default = "2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_+_method:cutoff_+_reference:method/files",
-    help    = "Path to HS aggregated_models/.../files directory"
-  )
-  p$add_argument(
-    "--mm_model_dir",
-    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files",
-    help    = "Path to MM aggregated_models/.../files directory"
-  )
-  p$add_argument(
-    "--hs_sample_results",
-    default = "2024-07-01/homo_sapiens_three_classifier/50/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
-    help    = "Path to HS sample_results.tsv.gz (optional; used for raw data overlays)"
-  )
-  p$add_argument(
-    "--mm_sample_results",
-    default = "2024-07-01/mus_musculus_three_classifier/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz",
-    help    = "Path to MM sample_results.tsv.gz (optional; used for raw data overlays)"
-  )
-  p$add_argument(
-    "--hs_factors",
-    nargs   = "+",
-    default = c("disease_state", "sex", "region_match"),
-    help    = "Factor names for human Panel C (files derived from --hs_model_dir)"
-  )
-  p$add_argument(
-    "--mm_factors",
-    nargs   = "+",
-    default = c("treatment"),
-    help    = "Factor names for mouse Panel C (files derived from --mm_model_dir)"
-  )
-  p$add_argument("--primary_key",    default = "subclass")
-  p$add_argument("--outdir",         default = "combined_orgs/knn")
-  p$add_argument("--output_prefix",  default = "combined_figure")
-  p$add_argument(
-    "--methods",
-    nargs   = "+",
-    default = c("scvi_rf", "scvi_knn", "seurat"),
-    help    = "Methods to include in the legend (default: knn three-classifier set)"
-  )
+  p$add_argument("--organism", default = NULL,
+                 help = "homo_sapiens or mus_musculus: single-organism composite mode (explicit files below). Omit for two-organism panel mode.")
+  # Single-organism mode inputs
+  p$add_argument("--cutoff_effects",    default = NULL)
+  p$add_argument("--reference_emmeans", default = NULL)
+  p$add_argument("--method_emmeans",    default = NULL)
+  p$add_argument("--factor_emmeans",    default = "",
+                 help = "Space-separated *_emmeans_summary.tsv paths")
+  p$add_argument("--model_coefs",       default = NULL)
+  # Two-organism mode inputs
+  p$add_argument("--hs_model_dir", default = DEFAULT_HS_DIR,
+                 help = "Path to HS aggregated_models/.../files directory")
+  p$add_argument("--mm_model_dir", default = DEFAULT_MM_DIR,
+                 help = "Path to MM aggregated_models/.../files directory")
+  p$add_argument("--hs_sample_results", default = DEFAULT_HS_SAMPLES,
+                 help = "HS sample_results.tsv.gz (optional; raw data overlays)")
+  p$add_argument("--mm_sample_results", default = DEFAULT_MM_SAMPLES,
+                 help = "MM sample_results.tsv.gz (optional; raw data overlays)")
+  p$add_argument("--hs_factors", nargs = "+",
+                 default = c("disease_state", "sex", "region_match"),
+                 help = "Factor names for human Panel C (files derived from --hs_model_dir)")
+  p$add_argument("--mm_factors", nargs = "+", default = c("treatment"),
+                 help = "Factor names for mouse Panel C (files derived from --mm_model_dir)")
+  p$add_argument("--primary_key",   default = "subclass")
+  p$add_argument("--outdir",        default = "combined_orgs/knn")
+  p$add_argument("--output_prefix", default = "combined_figure")
+  p$add_argument("--methods", nargs = "+", default = NULL,
+                 help = "Methods in the legend. Default: scvi_rf scvi_knn seurat (two-organism mode); methods present in the data (single-organism mode)")
 
-  a      <- p$parse_args()
-  hs_dir <- a$hs_model_dir
-  mm_dir <- a$mm_model_dir
+  a <- p$parse_args()
+
+  from_dir <- function(dir, factors) {
+    list(
+      cutoff     = file.path(dir, "method_cutoff_effects.tsv"),
+      reference  = file.path(dir, "reference_method_emmeans_summary.tsv"),
+      method     = file.path(dir, "method_emmeans_summary.tsv"),
+      factors    = file.path(dir, paste0(factors, "_emmeans_summary.tsv")),
+      factor_est = file.path(dir, paste0(factors, "_emmeans_estimates.tsv")),
+      ref_est    = file.path(dir, "reference_method_emmeans_estimates.tsv"),
+      coefs      = file.path(dir, "model_coefs.tsv")
+    )
+  }
+
+  if (is.null(a$organism)) {
+    hs <- from_dir(a$hs_model_dir, a$hs_factors); hs$samples <- a$hs_sample_results
+    mm <- from_dir(a$mm_model_dir, a$mm_factors); mm$samples <- a$mm_sample_results
+    orgs <- list(Human = hs, Mouse = mm)
+    methods <- if (is.null(a$methods)) c("scvi_rf", "scvi_knn", "seurat") else a$methods
+  } else {
+    label <- c(homo_sapiens = "Human", mus_musculus = "Mouse")[a$organism]
+    if (is.na(label)) stop("--organism must be homo_sapiens or mus_musculus")
+    fac <- split_paths(a$factor_emmeans)
+    ref <- a$reference_emmeans
+    spec <- list(
+      cutoff     = a$cutoff_effects,
+      reference  = ref,
+      method     = a$method_emmeans,
+      factors    = fac,
+      # Estimates (significance brackets) are used when they sit next to the summaries
+      factor_est = sub("_emmeans_summary\\.tsv$", "_emmeans_estimates.tsv", fac),
+      ref_est    = if (is.null(ref)) NULL else sub("_emmeans_summary\\.tsv$", "_emmeans_estimates.tsv", ref),
+      coefs      = a$model_coefs,
+      samples    = NULL
+    )
+    orgs <- setNames(list(spec), label)
+    methods <- a$methods
+  }
 
   list(
-    hs_cutoff_effects      = file.path(hs_dir, "method_cutoff_effects.tsv"),
-    mm_cutoff_effects      = file.path(mm_dir, "method_cutoff_effects.tsv"),
-    hs_reference_emmeans   = file.path(hs_dir, "reference_method_emmeans_summary.tsv"),
-    mm_reference_emmeans   = file.path(mm_dir, "reference_method_emmeans_summary.tsv"),
-    hs_method_emmeans      = file.path(hs_dir, "method_emmeans_summary.tsv"),
-    mm_method_emmeans      = file.path(mm_dir, "method_emmeans_summary.tsv"),
-    hs_factor_emmeans      = paste(
-      file.path(hs_dir, paste0(a$hs_factors, "_emmeans_summary.tsv")),
-      collapse = " "
-    ),
-    mm_factor_emmeans      = paste(
-      file.path(mm_dir, paste0(a$mm_factors, "_emmeans_summary.tsv")),
-      collapse = " "
-    ),
-    hs_factor_estimates    = paste(
-      file.path(hs_dir, paste0(a$hs_factors, "_emmeans_estimates.tsv")),
-      collapse = " "
-    ),
-    mm_factor_estimates    = paste(
-      file.path(mm_dir, paste0(a$mm_factors, "_emmeans_estimates.tsv")),
-      collapse = " "
-    ),
-    hs_reference_estimates = file.path(hs_dir, "reference_method_emmeans_estimates.tsv"),
-    mm_reference_estimates = file.path(mm_dir, "reference_method_emmeans_estimates.tsv"),
-    hs_model_coefs         = file.path(hs_dir, "model_coefs.tsv"),
-    mm_model_coefs         = file.path(mm_dir, "model_coefs.tsv"),
-    hs_sample_results      = a$hs_sample_results,
-    mm_sample_results      = a$mm_sample_results,
-    primary_key            = a$primary_key,
-    outdir                 = a$outdir,
-    output_prefix          = a$output_prefix,
-    methods                = a$methods
+    mode        = if (is.null(a$organism)) "both" else "single",
+    orgs        = orgs,
+    primary_key = a$primary_key,
+    outdir      = a$outdir,
+    prefix      = a$output_prefix,
+    methods     = methods
   )
 }
 
 # -- Main ---------------------------------------------------------------------
 
+read_org <- function(path, label, pk, key_filter = TRUE) {
+  if (is.null(path) || !nzchar(path) || !file.exists(path)) return(NULL)
+  df <- read_tsv(path, show_col_types = FALSE)
+  if (key_filter) df <- filter_key(df, pk)
+  mutate(df, organism = label)
+}
+
+load_raw <- function(path, organism_label, pk) {
+  if (is.null(path) || !file.exists(path)) return(NULL)
+  df <- read_tsv(path, show_col_types = FALSE, col_types = cols(.default = col_character()))
+  if ("key" %in% colnames(df)) df <- df %>% filter(key == pk)
+  # Filter to cutoff=0 (reference configuration for emmeans)
+  if ("cutoff" %in% colnames(df)) df <- df %>% filter(as.numeric(cutoff) == 0)
+  keep_cols <- intersect(
+    c("macro_f1", "reference", "method", "key",
+      "disease_state", "treatment_state", "treatment", "sex",
+      "region_match", "subsample_ref"),
+    colnames(df)
+  )
+  df %>%
+    select(all_of(keep_cols)) %>%
+    mutate(macro_f1 = as.numeric(macro_f1), organism = organism_label)
+}
+
 main <- function() {
   args <- parse_args_cli()
   dir.create(args$outdir, recursive = TRUE, showWarnings = FALSE)
-  pk <- args$primary_key
-
-  # Restrict method legend/aesthetics to the requested set
-  missing_methods <- setdiff(args$methods, names(METHOD_NAMES))
-  if (length(missing_methods) > 0) {
-    stop("Unknown method(s) in --methods: ", paste(missing_methods, collapse = ", "),
-         ". Known: ", paste(names(METHOD_NAMES), collapse = ", "))
-  }
-  METHOD_NAMES     <<- METHOD_NAMES[args$methods]
-  METHOD_LINETYPES <<- METHOD_LINETYPES[args$methods]
+  pk   <- args$primary_key
+  orgs <- args$orgs
 
   message("Loading data (key=", pk, ")...")
 
-  # Raw sample results for strip overlay
-  load_raw <- function(path, organism_label, pk) {
-    if (is.null(path) || !file.exists(path)) return(NULL)
-    df <- read_tsv(path, show_col_types = FALSE, col_types = cols(.default = col_character()))
-    if ("key" %in% colnames(df)) df <- df %>% filter(key == pk)
-    # Filter to cutoff=0 (reference configuration for emmeans)
-    if ("cutoff" %in% colnames(df)) df <- df %>% filter(as.numeric(cutoff) == 0)
-    keep_cols <- intersect(
-      c("macro_f1", "reference", "method", "key",
-        "disease_state", "treatment_state", "treatment", "sex",
-        "region_match", "subsample_ref"),
-      colnames(df)
-    )
-    df %>%
-      select(all_of(keep_cols)) %>%
-      mutate(macro_f1 = as.numeric(macro_f1), organism = organism_label)
+  cutoff_data    <- bind_rows(lapply(names(orgs), function(o) read_org(orgs[[o]]$cutoff, o, pk)))
+  taxonomy_data  <- bind_rows(lapply(names(orgs), function(o) read_org(orgs[[o]]$method, o, pk, key_filter = FALSE)))
+  reference_data <- bind_rows(lapply(names(orgs), function(o) read_org(orgs[[o]]$reference, o, pk)))
+  if (nrow(reference_data) == 0) stop("No reference emmeans found; cannot build panel D")
+  message("  Cutoff rows: ", nrow(cutoff_data), "; taxonomy rows: ", nrow(taxonomy_data),
+          "; reference rows: ", nrow(reference_data))
+
+  # Methods: explicit, else those present in the data
+  methods <- args$methods
+  if (is.null(methods)) {
+    methods <- names(METHOD_NAMES)[names(METHOD_NAMES) %in% unique(c(
+      cutoff_data$method, taxonomy_data$method, reference_data$method))]
   }
-  hs_raw  <- load_raw(args$hs_sample_results, "Human", pk)
-  mm_raw  <- load_raw(args$mm_sample_results, "Mouse", pk)
-  raw_data <- bind_rows(hs_raw, mm_raw)
-  if (nrow(raw_data) > 0) {
-    message("  Raw sample data: ", nrow(raw_data), " rows")
-  } else {
-    raw_data <- NULL
+  missing_methods <- setdiff(methods, names(METHOD_NAMES))
+  if (length(missing_methods) > 0) {
+    stop("Unknown method(s): ", paste(missing_methods, collapse = ", "),
+         ". Known: ", paste(names(METHOD_NAMES), collapse = ", "))
   }
+  METHOD_NAMES     <<- METHOD_NAMES[methods]
+  METHOD_LINETYPES <<- METHOD_LINETYPES[methods]
 
-  # Cutoff effects
-  hs_cutoff <- read_tsv(args$hs_cutoff_effects, show_col_types = FALSE) %>%
-    filter_key(pk) %>%
-    mutate(organism = "Human")
-  mm_cutoff <- read_tsv(args$mm_cutoff_effects, show_col_types = FALSE) %>%
-    filter_key(pk) %>%
-    mutate(organism = "Mouse")
-  cutoff_data <- bind_rows(hs_cutoff, mm_cutoff)
-  message("  Cutoff data: ", nrow(cutoff_data), " rows")
+  # Raw sample results for the boxplot overlay (two-organism mode only)
+  raw_data <- bind_rows(lapply(names(orgs), function(o) load_raw(orgs[[o]]$samples, o, pk)))
+  if (nrow(raw_data) == 0) raw_data <- NULL else message("  Raw sample data: ", nrow(raw_data), " rows")
 
-  # Method emmeans (taxonomy)
-  hs_tax <- read_tsv(args$hs_method_emmeans, show_col_types = FALSE) %>%
-    mutate(organism = "Human")
-  mm_tax <- read_tsv(args$mm_method_emmeans, show_col_types = FALSE) %>%
-    mutate(organism = "Mouse")
-  taxonomy_data <- bind_rows(hs_tax, mm_tax)
-  message("  Taxonomy data: ", nrow(taxonomy_data), " rows, keys: ",
-          paste(sort(unique(taxonomy_data$key)), collapse = ", "))
-
-  # Reference emmeans
-  hs_ref <- read_tsv(args$hs_reference_emmeans, show_col_types = FALSE) %>%
-    filter_key(pk) %>%
-    mutate(organism = "Human")
-  mm_ref <- read_tsv(args$mm_reference_emmeans, show_col_types = FALSE) %>%
-    filter_key(pk) %>%
-    mutate(organism = "Mouse")
-  reference_data <- bind_rows(hs_ref, mm_ref)
-  message("  Reference data: ", nrow(reference_data), " rows")
-
-  # Factor emmeans
-  hs_factor_files <- if (nzchar(trimws(args$hs_factor_emmeans))) {
-    strsplit(trimws(args$hs_factor_emmeans), "\\s+")[[1]]
-  } else {
-    character(0)
-  }
-  mm_factor_files <- if (nzchar(trimws(args$mm_factor_emmeans))) {
-    strsplit(trimws(args$mm_factor_emmeans), "\\s+")[[1]]
-  } else {
-    character(0)
-  }
-
-  message("Loading factor emmeans (key=", pk, ")...")
-  factor_data <- load_factor_data(hs_factor_files, mm_factor_files, pk)
-  message("  Factor data: ", nrow(factor_data), " rows")
-
-  # Factor significance (Panel C brackets)
-  hs_factor_est_files <- strsplit(trimws(args$hs_factor_estimates), "\\s+")[[1]]
-  mm_factor_est_files <- strsplit(trimws(args$mm_factor_estimates), "\\s+")[[1]]
-  message("Loading factor significance (key=", pk, ")...")
-  factor_sig <- load_factor_significance(hs_factor_est_files, mm_factor_est_files, pk)
-  message("  Factor sig: ", nrow(factor_sig), " rows")
-
-  # Reference significance (Panel D brackets)
-  message("Loading reference significance (key=", pk, ")...")
-  ref_sig <- load_reference_significance(
-    args$hs_reference_estimates, args$mm_reference_estimates, pk
-  )
-  message("  Reference sig: ", nrow(ref_sig), " rows")
+  message("Loading factor emmeans and significance (key=", pk, ")...")
+  fac_files <- function(o) if (o %in% names(orgs)) orgs[[o]]$factors else character(0)
+  fac_est   <- function(o) if (o %in% names(orgs)) orgs[[o]]$factor_est else character(0)
+  factor_data <- load_factor_data(fac_files("Human"), fac_files("Mouse"), pk)
+  factor_sig  <- load_factor_significance(fac_est("Human"), fac_est("Mouse"), pk)
+  ref_sig     <- load_reference_significance(orgs$Human$ref_est, orgs$Mouse$ref_est, pk)
+  message("  Factor rows: ", nrow(factor_data), "; factor sig: ", nrow(factor_sig),
+          "; reference sig: ", nrow(ref_sig))
 
   # -- Build panels -----------------------------------------------------------
   message("\nCreating panels...")
   p_a <- create_panel_a(cutoff_data)
   p_b <- create_panel_b(taxonomy_data)
   p_c <- create_panel_c(factor_data, factor_sig, raw_data = raw_data)
-  p_d_human <- create_panel_d(reference_data, ref_sig, raw_data = raw_data,
-                              organism_filter = "Human")
-  p_d_mouse <- create_panel_d(reference_data, ref_sig, raw_data = raw_data,
-                              organism_filter = "Mouse")
-  p_e <- create_panel_e(args$hs_model_coefs, args$mm_model_coefs, pk)
+  p_e <- create_panel_e(orgs$Human$coefs, orgs$Mouse$coefs, pk)
 
-  # -- Save individual panels -------------------------------------------------
-  save_panel <- function(p, suffix, width, height) {
-    path <- file.path(args$outdir, paste0(args$output_prefix, "_", suffix, ".png"))
+  save_png <- function(p, path, width, height, dpi = 300) {
     message("Saving ", path, " ...")
-    ggsave(path, p, width = width, height = height, dpi = 300, bg = "white")
+    ggsave(path, p, width = width, height = height, dpi = dpi, bg = "white",
+           limitsize = FALSE)
   }
 
-  save_panel(p_a, "panel_A_cutoff",    width = 13, height = 9)
-  save_panel(p_b, "panel_B_taxonomy",  width = 13, height = 12)
-  save_panel(p_c, "panel_C_factors",   width = 21, height = 18)
-  save_panel(p_d_human, "panel_D_reference_human", width = 34, height = 40)
-  save_panel(p_d_mouse, "panel_D_reference_mouse", width = 24, height = 16)
-  if (!is.null(p_e)) save_panel(p_e, "panel_E_variance", width = 14, height = 10)
-
-  legend_path <- file.path(args$outdir, paste0(args$output_prefix, "_legend.png"))
-  message("Saving legend to ", legend_path, " ...")
-  p_legend <- make_legend_plot()
-  ggsave(legend_path, p_legend, width = 12, height = 8, dpi = 300, bg = "white")
-
-  message("Done! Panels saved to ", args$outdir)
+  if (args$mode == "both") {
+    p_d_human <- create_panel_d(reference_data, ref_sig, raw_data = raw_data,
+                                organism_filter = "Human")
+    p_d_mouse <- create_panel_d(reference_data, ref_sig, raw_data = raw_data,
+                                organism_filter = "Mouse")
+    panel_path <- function(suffix) file.path(args$outdir, paste0(args$prefix, "_", suffix, ".png"))
+    save_png(p_a, panel_path("panel_A_cutoff"),   13, 9)
+    save_png(p_b, panel_path("panel_B_taxonomy"), 13, 12)
+    save_png(p_c, panel_path("panel_C_factors"),  21, 18)
+    save_png(p_d_human, panel_path("panel_D_reference_human"), 34, 40)
+    save_png(p_d_mouse, panel_path("panel_D_reference_mouse"), 24, 16)
+    if (!is.null(p_e)) save_png(p_e, panel_path("panel_E_variance"), 14, 10)
+    save_png(make_legend_plot(), file.path(args$outdir, paste0(args$prefix, "_legend.png")), 12, 8)
+    message("Done! Panels saved to ", args$outdir)
+  } else {
+    # Single-organism composite: A | B | C | E on top, D below, one shared legend.
+    p_d <- create_panel_d(reference_data, ref_sig, raw_data = raw_data)
+    # Only panel A carries a legend; patchwork collects it above the figure
+    p_a <- p_a + theme(legend.position = "top") +
+      guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2))
+    top <- if (!is.null(p_e)) {
+      (p_a | p_b | p_c | p_e) + plot_layout(widths = c(1, 1, 2, 1.2), guides = "collect")
+    } else {
+      (p_a | p_b | p_c) + plot_layout(widths = c(1, 1, 2), guides = "collect")
+    }
+    tags <- if (!is.null(p_e)) c("A", "B", "C", "E", "D") else c("A", "B", "C", "D")
+    combined <- (top / p_d) +
+      plot_layout(heights = c(1, 1.1), guides = "collect") +
+      plot_annotation(tag_levels = list(tags),
+                    theme = theme(legend.position = "top")) &
+      theme(legend.text  = element_text(size = 36),
+            legend.title = element_text(size = 40),
+            plot.tag     = element_text(size = 48, face = "bold"))
+    save_png(combined, file.path(args$outdir, paste0(args$prefix, "_combined.png")),
+             width = 64, height = 34, dpi = 150)
+    message("Done!")
+  }
 }
 
 main()

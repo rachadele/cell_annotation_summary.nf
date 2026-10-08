@@ -17,7 +17,7 @@ process PLOT_PUB_FIGURES {
     // R script filters by key where needed
     def emmeans_str = all_emmeans_summary.join(' ')
     """
-    Rscript ${projectDir}/bin/plot_pub_figures.R \\
+    Rscript ${projectDir}/bin/plot_combined_figures.R \\
         --cutoff_effects ${cutoff_effects} \\
         --reference_emmeans ${reference_emmeans} \\
         --method_emmeans ${method_emmeans} \\
