@@ -66,6 +66,8 @@ The following are key parameters defined in `nextflow.config`:
 - **method**: Default method for single-method plots (default: `scvi_rf`).
 - **metadata_dir**: Path to standardized metadata directory for human runs (default: null).
 - **skip_modeling**: Skip GLMM fitting and emmeans steps (default: `false`). Use when data has only one cutoff or subsample_ref value.
+- **config_ranking_keys**: Taxonomy keys for the config ranking figure (default: `subclass class`). Each key gets two rankings: pooled over `config_ranking_cutoffs` and at `emmeans_cutoff` only.
+- **config_ranking_cutoffs**: Cutoffs pooled in the `all_cutoffs` ranking (default: `0,0.5,0.75`).
 - **emmeans_cutoff**: Cutoff value at which emmeans marginal means are evaluated (default: `0`).
 - **remove_outliers**: List of study IDs to exclude before aggregation (default: null).
 - **max_cpus**: Maximum CPUs (default: 16).
