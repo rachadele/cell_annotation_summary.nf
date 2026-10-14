@@ -82,7 +82,7 @@ run_beta_model <- function(df, formula, group_var = "study", type="weighted", mi
   # Handles F1 scores bounded [0,1] including exact 0s and 1s at boundaries,
   # which standard beta regression cannot model.
   model <- glmmTMB(as.formula(model_formula), data = df, family = ordbeta(),
-              control=glmmTMBControl(parallel = nt))
+              control=glmmTMBControl(parallel = nt, optCtrl = list(iter.max = 2000, eval.max = 2000)))
 
   # Extract coefficients and p-values
   summary_df <- tidy(model) %>%
@@ -258,7 +258,7 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
 
     if ("cutoff" %in% colnames(model$frame)) {
       cutoff_grid <- c(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75)
-      mc_at <- list(cutoff = cutoff_grid)
+      mc_at <- list(cutoff = if (is.factor(model$frame$cutoff)) as.character(cutoff_grid) else cutoff_grid)
       if ("subsample_ref" %in% colnames(model$frame)) {
         mc_at$subsample_ref <- subsample_ref_emmeans
       }

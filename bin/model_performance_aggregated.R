@@ -53,6 +53,7 @@ aggregated_f1_results[char_cols] <- lapply(
 aggregated_f1_results$macro_f1 <- as.numeric(aggregated_f1_results$macro_f1)
 aggregated_f1_results <- aggregated_f1_results[!is.na(aggregated_f1_results$macro_f1), ]
 aggregated_f1_results <- droplevels(aggregated_f1_results)
+aggregated_f1_results$cutoff <- factor(aggregated_f1_results$cutoff)  # cutoff as factor: effect is flat then drops, not linear
 # Extract organism (assuming only one unique value in the 'organism' column)
 organism <- unique(aggregated_f1_results$organism)[1]
 
@@ -148,7 +149,7 @@ for (df in df_list) {
     if (key != "global") {
       # Run model and get results
       key_results <- run_and_store_model(df, formula, fig_dir = fig_dir, key = key, type = "weighted",
-                                         cutoff_ref = args$emmeans_cutoff,
+                                         cutoff_ref = as.character(args$emmeans_cutoff),
                                          subsample_ref_emmeans = args$subsample_ref_emmeans,
                                          make_plots = make_plots)
 

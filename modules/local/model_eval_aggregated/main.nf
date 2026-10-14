@@ -15,6 +15,7 @@ process MODEL_EVAL_AGGREGATED {
     script:
     def subsample_arg = params.subsample_ref_emmeans ? "--subsample_ref_emmeans ${params.subsample_ref_emmeans}" : ""
     """
+    # model v2: cutoff fit as a factor, glmmTMB iter.max 2000 (this comment also busts the -resume cache)
     Rscript ${projectDir}/bin/model_performance_aggregated.R \
         --aggregated_f1_results ${aggregated_f1_results} \
         --emmeans_cutoff ${params.emmeans_cutoff} \
