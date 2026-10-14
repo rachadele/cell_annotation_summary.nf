@@ -20,10 +20,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_utils import read_tsv_chunked
+from plot_utils import read_tsv_chunked, METHOD_COLORS
 
 USECOLS = ["study", "query", "label", "key", "method", "cutoff", "subsample_ref", "f1_score", "support"]
-COLORS = {"seurat": "#1f77b4", "scvi_rf": "#d62728", "scvi_knn": "#2ca02c"}
+COLORS = METHOD_COLORS
 NAMES = {"seurat": "Seurat", "scvi_rf": "scVI RF", "scvi_knn": "scVI kNN"}
 OFFSETS = [-0.22, 0.0, 0.22]
 
