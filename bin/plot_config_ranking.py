@@ -25,7 +25,12 @@ import matplotlib.ticker
 import numpy as np
 import pandas as pd
 
-METHODS = {"scvi_rf": ("scVI + RF", "#1b4f9c"), "scvi_knn": ("scVI + kNN", "#d55e00"), "seurat": ("Seurat", "#009e73")}
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plot_utils import METHOD_COLORS
+
+METHODS = {"scvi_rf": ("scVI + RF", METHOD_COLORS["scvi_rf"]), "scvi_knn": ("scVI + kNN", METHOD_COLORS["scvi_knn"]), "seurat": ("Seurat", METHOD_COLORS["seurat"])}
 MARKERS = ["o", "s", "^", "D", "v"]
 
 
