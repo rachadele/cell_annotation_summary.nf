@@ -269,7 +269,7 @@ def main():
     save_label_cutoff_summary(label_results, outdir="label_f1_plots")
 
     #-----------------plot weighted f1 score-------------------
-    parent = "weighted_f1_plots"
+    parent = "macro_f1_plots"
     os.makedirs(parent, exist_ok=True)
     for key_value in sample_results["key"].unique():
         
@@ -285,11 +285,11 @@ def main():
             if weighted_subset[category].dtype == "object":
                 weighted_subset[category] = weighted_subset[category].str.replace("_", " ")
 
-        plot_line(weighted_subset, x="cutoff", y="weighted_f1", col="method", hue="reference", xlabel="Cutoff", style=None,
-                  ylabel="F1 Score", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_weighted_f1_score_ref.png"))
+        plot_line(weighted_subset, x="cutoff", y="macro_f1", col="method", hue="reference", xlabel="Cutoff", style=None,
+                  ylabel="Macro F1", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_macro_f1_score_ref.png"))
 
-        plot_line(weighted_subset, x="cutoff", y="weighted_f1", col="method", hue="study", style=None, xlabel="Cutoff",
-                  ylabel="F1 Score", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_weighted_f1_score_query.png"))
+        plot_line(weighted_subset, x="cutoff", y="macro_f1", col="method", hue="study", style=None, xlabel="Cutoff",
+                  ylabel="Macro F1", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_macro_f1_score_query.png"))
 
 
                                               
