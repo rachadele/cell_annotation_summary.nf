@@ -82,6 +82,8 @@ When `mixed=TRUE` (default for sample-level analysis), study is included as a ra
 
 **Model caveats.** Cutoff is fit as a factor. Estimates are reported at `emmeans_cutoff` and `subsample_ref_emmeans`, but the model is fit on every row, and `subsample_ref` has one effect shared by all methods. See `FINDINGS.md`.
 
+**Study vs sample level.** Macro F1 aggregated by study and by sample can give different method orders (for example RF vs Seurat in human). State the unit with every F1 or ranking; `plot_config_ranking.py --unit study|sample` draws either. See `FINDINGS.md`.
+
 ## References
 - Kubinec, R. (2023). Ordered Beta Regression: A Parsimonious, Well-Fitting Model for Continuous Data with Lower and Upper Bounds. *Political Analysis*, 31(4), 519–536. https://doi.org/10.1017/pan.2022.20
 - [nf-core Nextflow DSL2 documentation](https://nf-co.re/developers/dsl2)
