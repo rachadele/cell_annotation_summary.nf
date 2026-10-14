@@ -42,6 +42,7 @@ def parse_arguments():
     p.add_argument("--metric", default="macro_f1")
     p.add_argument("--subsample_ref", default="100")
     p.add_argument("--cutoffs", default="0,0.5,0.75", help="comma-separated cutoffs to include")
+    p.add_argument("--unit", choices=["study", "sample"], default="study", help="resampling unit: study mean of samples, or each sample")
     p.add_argument("--n_boot", type=int, default=2000)
     p.add_argument("--seed", type=int, default=42)
     return p.parse_args()
@@ -59,7 +60,8 @@ def main():
     df["ref"] = df.reference_acronym.fillna(df.reference)
     df["config"] = df.method + "|" + df.ref + "|" + df.cutoff
 
-    S = df.groupby(["study", "config"])[args.metric].mean().unstack("config")
+    unit_cols = ["study"] if args.unit == "study" else ["study", "query"]
+    S = df.groupby(unit_cols + ["config"])[args.metric].mean().unstack("config")
     n_studies_all = len(S)
     S = S.dropna()  # studies with a result in every config
     configs = list(S.columns)
@@ -116,8 +118,8 @@ def main():
         ax.scatter(r[f"mean_{args.metric}"], i, s=130, color=col, marker=marker[r.cutoff],
                    edgecolor="black" if r.indistinguishable_from_best else "none", linewidth=2.2, zorder=3)
     ax.set_yticks(range(len(o)))
-    ax.set_yticklabels([f"{r.reference}, cutoff {r.cutoff}" for _, r in o.iterrows()], fontsize=15)
-    ax.set_xlabel(f"Mean {args.key} {args.metric.replace('_', ' ')} across studies\n(studies present in every config)", fontsize=22)
+    ax.set_yticklabels([f"{METHODS[r.method][0]}, {r.reference}, cutoff {r.cutoff}" for _, r in o.iterrows()], fontsize=15)
+    ax.set_xlabel(f"Mean {args.key} {args.metric.replace('_', ' ')} across {args.unit}s\n({args.unit}s present in every config)", fontsize=22)
     ax.set_title("A. Configs ranked by annotation accuracy", loc="left", fontsize=24, fontweight="bold")
     handles = [matplotlib.lines.Line2D([], [], marker="o", linestyle="", markersize=13, color=c, label=n) for n, c in METHODS.values()]
     handles += [matplotlib.lines.Line2D([], [], marker=marker[c], linestyle="", markersize=13, color="#52514e", label=f"cutoff {c}") for c in cut_levels]
