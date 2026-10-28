@@ -1,13 +1,14 @@
 #!/usr/bin/env Rscript
 # Per-cell-type figure (manuscript Figure 3), human and mouse together.
 #
-#   A  per-cell-type F1 in each human query study, one column block per classifier
+#   A  per-cell-type F1 in each human query study, one column block per classifier,
+#      with two row annotations: cell type family (colour, as Figures 4 and S1) and
+#      the median number of author-labelled cells of the type per sample (log scale)
 #   B  the same for mouse
-#   C  F1 against query support (author-labelled cells of that type in the
-#      sample) at the production setting of each organism, one point per
-#      sample x cell type, colour = family, shape = organism, large points =
-#      per-cell-type medians, lines = OLS fit of F1 on log10 support per
-#      organism with 95% confidence band.
+#
+# The F1 vs support Spearman correlations quoted in the Results are still computed
+# (f1_vs_support_spearman.tsv, f1_vs_support_points.tsv) at the production setting of
+# each organism, but are no longer drawn as a scatter panel.
 #
 # Inputs are evaluation_summary.nf run directories (the gap_false level that
 # holds aggregated_results/files/label_results.tsv.gz). Cutoff 0, subclass key,
@@ -58,9 +59,10 @@ METHODS      <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat")
 ORG_SHAPES   <- c(Human = 16, Mouse = 17)
 ORG_LINES    <- c(Human = "solid", Mouse = "22")
 FAMILY_GROUP <- c(Microglia = "Immune", `CNS macrophage` = "Immune", Leukocyte = "Immune")
-FAMILY_COLS  <- c(Glutamatergic = "#0072B2", GABAergic = "#D55E00", Astrocyte = "#009E73",
-                  Oligodendrocyte = "#CC79A7", OPC = "#E69F00", Immune = "#56B4E9",
-                  Vascular = "#999999", `Neural stem cell` = "#000000")
+# Figure 4 cell class hues (Okabe-Ito), glia in shades of green; same as Figure S1
+FAMILY_COLS  <- c(Glutamatergic = "#0072B2", GABAergic = "#E69F00", Astrocyte = "#009E73",
+                  Oligodendrocyte = "#00664A", OPC = "#5DBB8F", Immune = "#CC79A7",
+                  Vascular = "#7F7F7F", `Neural stem cell` = "#000000", Other = "#D9D9D9")
 PT <- list(text = 10, title = 12, tag = 14)
 
 label_file <- function(d) file.path(d, "aggregated_results/files/label_results.tsv.gz")
@@ -104,7 +106,13 @@ ct_order <- hm[, .(m = mean(f1)), by = .(organism, label)]
 fwrite(hm[order(organism, method, study, label)],
        file.path(a$outdir, "celltype_by_study_f1.tsv"), sep = "\t")
 
-heatmap_panel <- function(org) {
+# median author-labelled cells of each type per sample (support does not depend on
+# method, reference or reference size, so one value per sample and label)
+sup <- unique(all[, .(organism, query, label, family, support)])[
+  , .(med_support = median(support), n_samples = .N), by = .(organism, label, family)]
+fwrite(sup[order(organism, label)], file.path(a$outdir, "celltype_median_support.tsv"), sep = "\t")
+
+heatmap_panel <- function(org, legend = TRUE) {
   d <- hm[organism == org]
   ord <- ct_order[organism == org][order(m), label]
   d[, label := factor(label, levels = ord)]
@@ -112,11 +120,41 @@ heatmap_panel <- function(org) {
   ggplot(d, aes(study, label, fill = f1)) +
     geom_tile() +
     facet_grid(. ~ method) +
-    scale_fill_viridis_c(limits = c(0, 1), name = "F1", breaks = c(0, 0.5, 1)) +
+    scale_fill_viridis_c(limits = c(0, 1), name = "F1", breaks = c(0, 0.5, 1), labels = c("0", "0.5", "1"),
+                         guide = if (legend) guide_colourbar(order = 2, direction = "horizontal",
+                                                             title.position = "top",
+                                                             barwidth = unit(20, "mm"),
+                                                             barheight = unit(3, "mm")) else "none") +
     scale_x_discrete(expand = c(0, 0)) +
     scale_y_discrete(expand = c(0, 0)) +
     labs(x = NULL, y = NULL, title = org)
 }
+
+# row annotations, aligned with the heatmap rows: family and median cells per sample
+ann_panel <- function(org, what, legend = TRUE) {
+  d <- sup[organism == org]
+  ord <- ct_order[organism == org][order(m), label]
+  d[, label := factor(label, levels = ord)]
+  d[, method := what]          # one-facet strip so the panel lines up with the heatmap strips
+  g <- ggplot(d, aes(what, label)) + facet_grid(. ~ method) +
+    scale_x_discrete(expand = c(0, 0)) + scale_y_discrete(expand = c(0, 0)) +
+    labs(x = NULL, y = NULL)
+  if (what == "Family") {
+    g + geom_tile(aes(fill = family), colour = "white", linewidth = 0.3, show.legend = TRUE) +
+      scale_fill_manual(values = FAMILY_COLS, limits = fam_all, name = "Family",
+                        guide = if (legend) guide_legend(order = 1, ncol = 1) else "none")
+  } else {
+    g + geom_tile(aes(fill = med_support)) +
+      scale_fill_gradient(low = "#F2F2F2", high = "#252525", trans = "log10",
+                          limits = sup_lim, breaks = c(1, 10, 100), name = "Median cells\nper sample",
+                          guide = if (legend) guide_colourbar(order = 3, direction = "horizontal",
+                                                              title.position = "top",
+                                                              barwidth = unit(20, "mm"),
+                                                              barheight = unit(3, "mm")) else "none")
+  }
+}
+fam_all <- intersect(names(FAMILY_COLS), unique(sup$family))
+sup_lim <- c(1, max(100, max(sup$med_support)))
 
 # -- F1 vs support -----------------------------------------------------------
 prod <- rbind(
@@ -162,29 +200,6 @@ fwrite(rho, file.path(a$outdir, "f1_vs_support_spearman.tsv"), sep = "\t")
 print(rho[, .(organism, method, predictor, n_points, rho_points = round(rho_points, 3),
               n_celltypes, rho_medians = round(rho_medians, 3), p_medians = signif(p_medians, 2))])
 
-lab <- rho[production == TRUE & predictor == "support",
-           sprintf("%s \u03c1 = %.2f (%.2f)", organism, rho_points, rho_medians)]
-fam_levels <- intersect(names(FAMILY_COLS), unique(prod$family))
-
-scatter <- ggplot(prod, aes(lsup, f1_score)) +
-  geom_point(aes(colour = family, shape = organism), alpha = 0.25, size = 0.8,
-             position = position_jitter(width = 0.03, height = 0, seed = 1)) +
-  geom_smooth(aes(linetype = organism, group = organism), method = "lm", formula = y ~ x,
-              se = TRUE, level = 0.95, colour = "black", fill = "grey60", alpha = 0.3,
-              linewidth = 0.8) +
-  geom_point(data = med, aes(lsup, f1, fill = family, shape = organism), size = 2.6,
-             colour = "black", stroke = 0.4) +
-  scale_shape_manual(values = c(Human = 21, Mouse = 24), name = "Organism") +
-  scale_colour_manual(values = FAMILY_COLS, breaks = fam_levels, guide = "none") +
-  scale_fill_manual(values = FAMILY_COLS, breaks = fam_levels, name = "Family") +
-  scale_linetype_manual(values = ORG_LINES, name = "Organism") +
-  scale_x_continuous(breaks = log10(c(1, 3, 10, 30, 100)), labels = c(1, 3, 10, 30, 100)) +
-  scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1)) +
-  labs(x = "Query support (cells)", y = "F1", subtitle = paste(lab, collapse = "\n")) +
-  guides(shape = guide_legend(override.aes = list(fill = "grey60", size = 2.6), order = 1),
-         linetype = guide_legend(order = 1),
-         fill = guide_legend(override.aes = list(shape = 21, size = 2.6), order = 2, ncol = 1))
-
 # -- Assemble ----------------------------------------------------------------
 base <- theme_bw(base_size = PT$text) +
   theme(panel.grid = element_blank(),
@@ -201,22 +216,31 @@ hm_theme <- theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5)
                   panel.spacing.x = unit(1, "mm"),
                   legend.key.height = unit(5, "mm"), legend.key.width = unit(3, "mm"))
 
-p_a <- heatmap_panel("Human") + labs(tag = "A") + base + hm_theme +
-  theme(legend.position = "right")
-p_b <- heatmap_panel("Mouse") + labs(tag = "B") + base + hm_theme + theme(legend.position = "none")
-p_c <- scatter + labs(tag = "C") + base +
-  theme(legend.position = "bottom", legend.box = "vertical", legend.box.just = "left",
-        legend.key.size = unit(4, "mm"), legend.margin = margin(0, 0, 0, 0),
-        legend.title.position = "top",
-        legend.spacing.y = unit(0.5, "mm"),
-        plot.subtitle = element_text(size = PT$text))
-
-# Each panel is wrapped so its legend and labels do not set the widths of the others
-fig <- wrap_elements(full = p_a) /
-  ((wrap_elements(full = p_b) | wrap_elements(full = p_c)) + plot_layout(widths = c(1.65, 1))) +
-  plot_layout(heights = c(1.08, 1))
+hm_y_off <- theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+ann_theme <- theme(axis.text.x = element_text(angle = 90, hjust = 1, vjust = 0.5),
+                   strip.text = element_text(colour = NA), strip.background = element_blank(),
+                   panel.border = element_blank(), axis.ticks.x = element_blank(),
+                   plot.margin = margin(2, 0.5, 2, 0.5))
+row_of <- function(org, tag, legend) {
+  list(ann_panel(org, "Family", legend) + labs(tag = tag) + base + ann_theme,
+       ann_panel(org, "Cells", legend) + base + ann_theme + hm_y_off,
+       heatmap_panel(org, legend) + base + hm_theme + hm_y_off)
+}
+ra <- row_of("Human", "A", TRUE); rb <- row_of("Mouse", "B", FALSE)
+n_col <- hm[, .(n = uniqueN(study)), by = organism]
+n_row <- hm[, .(n = uniqueN(label)), by = organism]
+nh <- n_col[organism == "Human", n]; nm <- n_col[organism == "Mouse", n]
+design <- c(area(1, 1), area(1, 2), area(1, 3, 1, 4), area(2, 1), area(2, 2), area(2, 3), area(2, 4))
+fig <- ra[[1]] + ra[[2]] + ra[[3]] + rb[[1]] + rb[[2]] + rb[[3]] + guide_area() +
+  plot_layout(design = design, guides = "collect",
+              widths = c(1, 1, 0.85 * 3 * nm, 3 * nh - 0.85 * 3 * nm),  # mouse tiles 85% wide: room for legends
+              heights = n_row[match(c("Human", "Mouse"), organism), n]) &
+  theme(legend.position = "right", legend.box = "vertical", legend.box.just = "left",
+        legend.justification = c(0, 1), legend.key.size = unit(3.4, "mm"),
+        legend.text = element_text(size = PT$text, margin = margin(l = 1.2, unit = "mm")),
+        legend.spacing.y = unit(2, "mm"), legend.margin = margin(0, 0, 0, 3.5, unit = "mm"))
 png_path <- file.path(a$outdir, paste0(a$prefix, ".png"))
-ggsave(png_path, fig, width = 7.2, height = 9.6, dpi = 400, bg = "white")
+ggsave(png_path, fig, width = 183 / 25.4, height = 9.4, dpi = 600, bg = "white")
 
 inputs <- c(label_file(a$hs_dir), label_file(a$mm_dir), hs_map, a$mm_map)
 write_json(list(
