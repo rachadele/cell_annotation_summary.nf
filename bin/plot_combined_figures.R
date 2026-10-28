@@ -73,6 +73,7 @@ REFERENCE_ABBREVS <- c(
   # Contrast strings use "/" instead of "-" for SEA-AD
   "Whole Taxonomy / DLPFC Seattle Alzheimers Disease Atlas SEA-AD" = "SEA-AD DLPFC",
   "Whole Taxonomy / MTG Seattle Alzheimers Disease Atlas SEA-AD"   = "SEA-AD MTG",
+  "Single-nucleus transcriptome data from the dlPFC"               = "dlPFC (snRNA)",
   # Mouse
   "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types" =
     "Motor Cortex Atlas",

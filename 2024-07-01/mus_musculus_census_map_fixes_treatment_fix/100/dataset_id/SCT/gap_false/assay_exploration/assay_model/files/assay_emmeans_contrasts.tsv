@@ -1,0 +1,25 @@
+contrast	odds.ratio	SE	df	null	z.ratio	p.value	key
+(cell_only single-cell) / (cell_and_nucleus single-cell)	1.4541667886691048	0.0179606880771696	Inf	1	30.315550895802374	0	subclass
+(cell_only single-cell) / (cell_only single-nucleus)	0.7424551557776311	0.020674138982830714	Inf	1	-10.694414149004857	3.808064974464287e-14	subclass
+(cell_only single-cell) / (cell_and_nucleus single-nucleus)	1.1557212839962065	0.031124796963234485	Inf	1	5.373893488374236	4.6102399753333856e-7	subclass
+(cell_and_nucleus single-cell) / (cell_only single-nucleus)	0.5105708379278469	0.01418367870600353	Inf	1	-24.198160619179056	0	subclass
+(cell_and_nucleus single-cell) / (cell_and_nucleus single-nucleus)	0.794765286211739	0.021325068243830233	Inf	1	-8.561018246553397	3.5860203695392556e-14	subclass
+(cell_only single-nucleus) / (cell_and_nucleus single-nucleus)	1.5566209958980346	0.05705793482612108	Inf	1	12.07250045248195	0	subclass
+(cell_only single-cell) / (cell_and_nucleus single-cell)	1.5209120158083262	0.019106464074314638	Inf	1	33.37791159638848	0	class
+(cell_only single-cell) / (cell_only single-nucleus)	0.5887576428226815	0.017059234985102686	Inf	1	-18.282698961910516	0	class
+(cell_only single-cell) / (cell_and_nucleus single-nucleus)	1.0518877015539263	0.02919235608609173	Inf	1	1.822777541249757	0.26250121588331854	class
+(cell_and_nucleus single-cell) / (cell_only single-nucleus)	0.3871082854913022	0.011205715746484114	Inf	1	-32.785539376929634	0	class
+(cell_and_nucleus single-cell) / (cell_and_nucleus single-nucleus)	0.6916164055649693	0.01913757557635941	Inf	1	-13.325378188269669	0	class
+(cell_only single-nucleus) / (cell_and_nucleus single-nucleus)	1.786622584652761	0.06798608627370323	Inf	1	15.250552066571816	0	class
+(cell_only single-cell) / (cell_and_nucleus single-cell)	1.051441118701657	0.01360980225280865	Inf	1	3.875301861786124	6.160153916346944e-4	family
+(cell_only single-cell) / (cell_only single-nucleus)	0.49812642763598464	0.015271795724789495	Inf	1	-22.731117730488343	0	family
+(cell_only single-cell) / (cell_and_nucleus single-nucleus)	0.3576289974674113	0.013037603364073343	Inf	1	-28.205742929172274	0	family
+(cell_and_nucleus single-cell) / (cell_only single-nucleus)	0.4737558944347566	0.01453264230697691	Inf	1	-24.35383259735683	0	family
+(cell_and_nucleus single-cell) / (cell_and_nucleus single-nucleus)	0.34013221578115527	0.012404010094015018	Inf	1	-29.571539870024942	0	family
+(cell_only single-nucleus) / (cell_and_nucleus single-nucleus)	0.7179482509383249	0.03282984973352343	Inf	1	-7.246385382073258	2.596367565388391e-12	family
+(cell_only single-cell) / (cell_and_nucleus single-cell)	0.9048346690453817	0.013601579396425562	Inf	1	-6.652625643954231	1.7274481844964384e-10	global
+(cell_only single-cell) / (cell_only single-nucleus)	0.37583802702350516	0.014437725825329489	Inf	1	-25.47450845348017	0	global
+(cell_only single-cell) / (cell_and_nucleus single-nucleus)	0.2656751215591895	0.010509644899319038	Inf	1	-33.507063865870265	0	global
+(cell_and_nucleus single-cell) / (cell_only single-nucleus)	0.4153665193001741	0.015930974420763168	Inf	1	-22.907482577382314	0	global
+(cell_and_nucleus single-cell) / (cell_and_nucleus single-nucleus)	0.29361731004348224	0.0115941294140971	Inf	1	-31.034806381700573	0	global
+(cell_only single-nucleus) / (cell_and_nucleus single-nucleus)	0.70688728243716	0.03716473474324727	Inf	1	-6.597865685553474	2.5025026495484326e-10	global

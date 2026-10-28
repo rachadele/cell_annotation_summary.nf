@@ -1,0 +1,1 @@
+nextflow run main.nf -profile conda -resume -params-file /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/params.hs.cmc_only.json --outdir /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false -w /cosmos/data/evaluation-summary-work-hs-cmc-only

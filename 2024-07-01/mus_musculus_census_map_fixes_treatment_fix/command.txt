@@ -1,0 +1,1 @@
+nextflow run main.nf -profile conda -params-file params/params.mm.json --subsample_ref_emmeans 100 --emmeans_cutoff 0 --outdir /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false -w /cosmos/data/evaluation-summary-work-mm-treatfix

@@ -1,0 +1,12 @@
+{
+    "organism": "homo_sapiens",
+    "mapping_file": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/census_map_human.HEAD_852f62e5.tsv",
+    "census_version": "2024-07-01",
+    "results": "/cosmos/data/nextflow-eval-pipeline/results/knn-and-ma-et-al/2024-07-01/homo_sapiens/100/dataset_id/SCT/gap_false",
+    "ref_keys": ["subclass", "class", "family", "global"],
+    "remove_outliers": ["GSE180670", "DevBrain", "MultiomeBrain", "PTSDBrainomics", "SZBDMulti-Seq", "UCLA-ASD", "Velmeshev-2019.1", "Velmeshev-2019.2"],
+    "emmeans_cutoff": 0,
+    "subsample_ref_emmeans": "100",
+    "metadata_dir": "/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples/metadata_standardized",
+    "outdir": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false"
+}

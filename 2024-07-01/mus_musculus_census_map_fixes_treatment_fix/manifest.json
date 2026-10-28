@@ -1,0 +1,30 @@
+{
+  "command": "nextflow run main.nf -profile conda -params-file params/params.mm.json --subsample_ref_emmeans 100 --emmeans_cutoff 0 --outdir /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false -w /cosmos/data/evaluation-summary-work-mm-treatfix",
+  "working_dir": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf",
+  "work_dir": "/cosmos/data/evaluation-summary-work-mm-treatfix",
+  "tmux_session": "evalsum_mm_treatfix",
+  "git_branch": "fix-treatment-state",
+  "git_commit": "8d664b181604b2fedf3a0b783765620394d7d6d7",
+  "uncommitted_in_tree": [
+    "bin/plot_combined_figures.R (dlPFC (snRNA) label, figures only)",
+    "assets/census_map_human.tsv (symlink, human only)"
+  ],
+  "change_vs_prior": "Only bin/aggregate_results.py treatment_state rule (saline, Veh, sham, control, none coded as no treatment). Prior run: 2024-07-01/mus_musculus_census_map_fixes (nextflow run crazy_shirley, 2026-10-14).",
+  "data_version": "census 2024-07-01",
+  "inputs": {
+    "params_file": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/params/params.mm.json",
+    "params_sha256": "6670c07b4134e1c6d02eafb7b7905fd7cd43909328de344a3f31f7e572c7cded",
+    "results": "/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false",
+    "metadata_dir": "/space/grp/rschwartz/rschwartz/get_gemma_data.nf/study_names_mouse.txt_author_true_process_samples_true/metadata_standardized",
+    "mapping_file": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/assets/census_map_mouse_author.tsv",
+    "mapping_sha256": "05c2534bb07de564deeda0a4dba4f01b6da463494e9434bd7659ceb436f5df64"
+  },
+  "outputs_sha256": {
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz": "3dc5f3c0a1514471ec2b476dacda7fc1661e5817f67756549a80bd30a7205fce",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files/treatment_emmeans_summary.tsv": "0262c21abe2e14571913fc0cfd6fbf494091d793fe3d96ab41480f84e3fe99c1",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_treatment_state_+_method:cutoff_+_reference:method/files/method_emmeans_summary.tsv": "28d2a591fbafffbb53d6cfdae08a76cc69b09d63bc8e8ba0e5d61effc9cd76e3"
+  },
+  "started_at": "2026-10-27T17:31:07-07:00",
+  "finished_at": "2026-10-27T17:42:17-07:00",
+  "manifest_written_at": "2026-10-27T17:42:50-07:00"
+}

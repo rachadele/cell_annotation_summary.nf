@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-10-26T18:03:59.124768-07:00",
+  "tmux_session": "evalsum_cmc_only",
+  "run_name": "gigantic_ptolemy",
+  "command": "nextflow run main.nf -profile conda -resume -params-file /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/params.hs.cmc_only.json --outdir /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false -w /cosmos/data/evaluation-summary-work-hs-cmc-only",
+  "cwd": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf",
+  "git_commit": "852f62e53187615e06e36538ac7002cb274f5c78",
+  "params": {
+    "organism": "homo_sapiens",
+    "mapping_file": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/census_map_human.HEAD_852f62e5.tsv",
+    "census_version": "2024-07-01",
+    "results": "/cosmos/data/nextflow-eval-pipeline/results/knn-and-ma-et-al/2024-07-01/homo_sapiens/100/dataset_id/SCT/gap_false",
+    "ref_keys": [
+      "subclass",
+      "class",
+      "family",
+      "global"
+    ],
+    "remove_outliers": [
+      "GSE180670",
+      "DevBrain",
+      "MultiomeBrain",
+      "PTSDBrainomics",
+      "SZBDMulti-Seq",
+      "UCLA-ASD",
+      "Velmeshev-2019.1",
+      "Velmeshev-2019.2"
+    ],
+    "emmeans_cutoff": 0,
+    "subsample_ref_emmeans": "100",
+    "metadata_dir": "/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples/metadata_standardized",
+    "outdir": "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false"
+  },
+  "work_dir": "/cosmos/data/evaluation-summary-work-hs-cmc-only",
+  "inputs": {
+    "results": "/cosmos/data/nextflow-eval-pipeline/results/knn-and-ma-et-al/2024-07-01/homo_sapiens/100/dataset_id/SCT/gap_false",
+    "params_added": "copied (cp -p) from /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier/100/dataset_id/SCT/gap_false/params_added (24 files, built 2026-10-09, same files the original run reused via storeDir)",
+    "metadata_dir": "/space/grp/rschwartz/rschwartz/get_gemma_data.nf/all_homo_sapiens_samples/metadata_standardized",
+    "mapping_file": "census_map_human.tsv from git commit 852f62e5 (the version the original run used; the working-tree file is now a symlink to annotation-benchmark/meta and differs)"
+  },
+  "original_run": {
+    "command": "nextflow run main.nf -profile conda -resume -params-file params/params.hs.json --outdir /space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier/100/dataset_id/SCT/gap_false",
+    "run_name": "adoring_goldstine",
+    "date": "2026-10-14",
+    "work_dir": "/cosmos/data/evaluation-summary-work"
+  },
+  "changes_vs_original": [
+    "remove_outliers adds DevBrain, MultiomeBrain, PTSDBrainomics, SZBDMulti-Seq, UCLA-ASD, Velmeshev-2019.1, Velmeshev-2019.2 (GSE180670 kept); 9 studies remain",
+    "new outdir and work dir",
+    "pipeline code at HEAD 852f62e5, which adds PLOT_CONFIG_RANKING (committed after the original run)",
+    "PLOT_COMPTIME reused from the original run's cache (study independent)"
+  ],
+  "data_version": "census 2024-07-01; eval results knn-and-ma-et-al",
+  "sha256": {
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/params.hs.cmc_only.json": "32011ece4a7bfe5bbf18105441497e7e0e0839c5e33b4717813bef9047d0dfdd",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/census_map_human.HEAD_852f62e5.tsv": "03126129aeb1cacb1b631c05207934097b9473bdc2ac2e3f4f2c4af8aac4e5fc",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false/aggregated_results/files/sample_results.tsv.gz": "212c121feec42d330f226e890a9cac36c50cdc726f4867dd8aac9c39c7dcc88c",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false/aggregated_results/files/label_results.tsv.gz": "426676d7ecc13f747734875010b89e4ac25ae87e424005c17f612115c08facf0",
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false/aggregated_models/macro_f1_~_reference_+_method_+_cutoff_+_subsample_ref_+_disease_state_+_sex_+_region_match_+_method:cutoff_+_reference:method/files/method_emmeans_summary.tsv": "28d857d24dc76ea86c29101fabb03db6ddac143d8360f7434ea29ac850dca12f"
+  }
+}
