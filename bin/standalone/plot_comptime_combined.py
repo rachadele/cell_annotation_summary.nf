@@ -2,10 +2,12 @@
 """Manuscript Figure S3: human and mouse computational cost on one figure, from the two
 comptime_summary.tsv files written by bin/plot_comptime.py (no recomputation).
 
-Rows: (A) runtime per sample (Nextflow realtime, hours) and (B) peak memory (GB); columns:
-reference cells per type. Within a panel each pipeline step holds one point per method and
-organism (colour = method, filled = human, open = mouse) with +-1 SD bars. Drawn at final size
-(183 mm) with bin/manuscript_style.py; the rendered layout check blocks export on failure.
+(A) Runtime per sample (Nextflow realtime, hours), stacked over the per-sample steps (query
+processing, scVI embedding, prediction), and (B) peak memory per sample (GB, maximum over those
+steps), by reference cells per type; colour = method, hatched = mouse. Seurat's once-per-reference
+processing is stated in panel A from the same tables. Drawn at final size (183 mm) with
+bin/manuscript_style.py; the rendered layout check blocks export on failure. Also writes
+<out>_per_sample.tsv with the plotted totals.
 """
 import argparse
 import os
@@ -16,6 +18,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import manuscript_style as ms  # noqa: E402
+import matplotlib as mpl  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
@@ -43,50 +46,72 @@ for d in S.values():
     d["subsample_ref"] = d["subsample_ref"].astype(int)
 sizes = sorted(set().union(*(set(d.subsample_ref) for d in S.values())))
 
+# ---- per-sample cost: runtime summed over the per-sample steps, peak memory = max over them ----
+SAMPLE_STEPS = ["Query Processing", "Embedding", "Prediction"]
+SHADE = {"Query Processing": 1.0, "Embedding": 0.62, "Prediction": 0.35}   # fraction of method colour
+STEP_NAMES = {"Query Processing": "Query processing", "Embedding": "scVI embedding", "Prediction": "Prediction"}
+series = [(m, o) for o in ORGS for m in COLORS]          # Human scVI, Human Seurat, Mouse scVI, Mouse Seurat
+
+
+def tint(c, f):
+    r = np.array(mpl.colors.to_rgb(c))
+    return tuple(1 - f * (1 - r))   # f = 1: the colour itself; smaller f: lighter
+
+
 W = ms.FULL_W
-left, right, top, bottom, gap, vgap, ph = 0.72, 0.08, 0.62, 1.15, 0.12, 0.62, 1.75
-pw = (W - left - right - gap * (len(sizes) - 1)) / len(sizes)
-H = bottom + 2 * ph + vgap + top
+H = 92 * ms.MM
 fig = plt.figure(figsize=(W, H))
-series = [(m, o) for m in COLORS for o in ORGS]
-off = dict(zip(series, np.linspace(-0.27, 0.27, len(series))))
-rows = [("mean_realtime", "sd_realtime", "Runtime (h)"), ("mean_memory", "sd_memory", "Peak memory (GB)")]
-axes = []
-for r, (mcol, scol, ylab) in enumerate(rows):
-    ymax = max(((d[mcol] + d[scol].fillna(0)).max() for d in S.values())) * 1.08
-    for c, sz in enumerate(sizes):
-        ax = fig.add_axes([(left + c * (pw + gap)) / W, (bottom + (1 - r) * (ph + vgap)) / H, pw / W, ph / H])
-        for (meth, org), dx in off.items():
-            g = S[org][(S[org].method == meth) & (S[org].subsample_ref == sz)].set_index("step")
-            xs = [i + dx for i, s in enumerate(STEPS) if s in g.index]
-            if not xs:
-                continue
-            st = [s for s in STEPS if s in g.index]
-            ax.errorbar(xs, g.loc[st, mcol], yerr=g.loc[st, scol].fillna(0), fmt=ORGS[org], ms=5,
-                        color=COLORS[meth], mfc=COLORS[meth] if org == "Human" else "white",
-                        mew=1.2, lw=1.0, capsize=0, zorder=3)
-        ax.set_xticks(range(len(STEPS)))
-        ax.set_xticklabels([STEP_LABELS[s] for s in STEPS] if r == 1 else [], rotation=90, ha="right", va="center", rotation_mode="anchor")
-        ax.set_xlim(-0.5, len(STEPS) - 0.5)
-        ax.set_ylim(0, ymax)
-        ax.grid(axis="y", lw=0.5, alpha=0.3)
-        if c == 0:
-            ax.set_ylabel(ylab)
-        else:
-            ax.tick_params(labelleft=False)
-        if r == 1 and c == len(sizes) // 2:
-            ax.set_xlabel("Pipeline step")
-        if r == 0:
-            ax.set_title(f"{sz} reference cells per type", fontsize=ms.TXT, pad=4)
-        axes.append(ax)
+axA = fig.add_axes([0.8 / W, 0.62 / H, 2.9 / W, 2.45 / H])
+axB = fig.add_axes([4.45 / W, 0.62 / H, 2.65 / W, 2.45 / H])
+bw, gap_g = 0.18, 0.25
+xs, xl = {}, []
+for gi, sz in enumerate(sizes):
+    for k, (m, o) in enumerate(series):
+        xs[(sz, m, o)] = gi * (len(series) * bw + gap_g) + k * bw
+    xl.append(np.mean([xs[(sz, m, o)] for m, o in series]))
+mem_rows = []
+for (sz, m, o), x in xs.items():
+    g = S[o][(S[o].method == m) & (S[o].subsample_ref == sz) & S[o].step.isin(SAMPLE_STEPS)].set_index("step")
+    base = 0.0
+    for st in SAMPLE_STEPS:
+        if st not in g.index:
+            continue
+        v = float(g.loc[st, "mean_realtime"])
+        axA.bar(x, v, bw * 0.92, bottom=base, color=tint(COLORS[m], SHADE[st]),
+                hatch="////" if o == "Mouse" else None, edgecolor="white" if o == "Human" else COLORS[m],
+                linewidth=0.0 if o == "Human" else 0.4)
+        base += v
+    pk = g["mean_memory"].astype(float)
+    axB.bar(x, pk.max(), bw * 0.92, color=tint(COLORS[m], 1.0) if o == "Human" else "white",
+            hatch="////" if o == "Mouse" else None, edgecolor=COLORS[m], linewidth=0.8)
+    mem_rows.append(dict(subsample_ref=sz, method=m, organism=o, runtime_h=base, peak_gb=pk.max(),
+                         peak_step=pk.idxmax()))
+for ax, yl in ((axA, "Runtime per sample (h)"), (axB, "Peak memory (GB)")):
+    ax.set_xticks(xl)
+    ax.set_xticklabels([str(z) for z in sizes])
+    ax.set_xlabel("Reference cells per type")
+    ax.set_ylabel(yl)
+    ax.set_xlim(-0.25, xs[(sizes[-1],) + series[-1]] + 0.25)
+    ax.grid(axis="y", lw=0.5, alpha=0.3)
+    ax.set_axisbelow(True)
+axB.set_ylim(0, max(r["peak_gb"] for r in mem_rows) * 1.7)  # headroom for the note
+# per-reference cost (Seurat only; scVI uses Census embeddings): stated from the data, not drawn
+ref = [(o, S[o][S[o].step == "Ref Processing"]) for o in ORGS]
+ref_txt = [f"{o.lower()}, {int(r.subsample_ref.iloc[0])} cells per type):\n"
+           f"{r.mean_realtime.iloc[0]:.3f} h, {r.mean_memory.iloc[0]:.1f} GB" for o, r in ref if len(r)]
+if ref_txt:
+    axB.text(0.03, 0.98, "Seurat reference processing,\nonce per reference\n(" + "\n".join(ref_txt),
+             transform=axB.transAxes, va="top", ha="left", fontsize=ms.TXT, linespacing=1.15)
 h = [Patch(facecolor=c, label=m) for m, c in COLORS.items()]
-h += [Line2D([], [], ls="", marker="o", ms=6, color="0.6", mec="0.6", label="Human (filled)"),
-      Line2D([], [], ls="", marker="s", ms=6, color="0.6", mfc="white", mew=1.2, label="Mouse (open)")]
-fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 1 - 0.03 / H), ncol=4, borderaxespad=0,
-           columnspacing=1.5, handletextpad=0.4, handlelength=1.0)
-ms.letter(fig, 0.02, H - 0.42, "A")
-ms.letter(fig, 0.02, bottom + ph + 0.2, "B")
-qa = ms.save(fig, a.out, qa_json=os.path.splitext(a.out)[0] + "_layout_qa.json", title_axes=axes)
+h += [Patch(facecolor="0.55", edgecolor="0.55", label="Human"),
+      Patch(facecolor="white", edgecolor="0.3", hatch="////", label="Mouse")]
+h += [Patch(facecolor=tint(COLORS["scVI RF/kNN"], SHADE[st]), label=STEP_NAMES[st]) for st in SAMPLE_STEPS]
+fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.1 / W, 1 - 0.03 / H), ncol=4, borderaxespad=0,
+           columnspacing=1.0, handletextpad=0.4, handlelength=1.4)
+ms.letter(fig, 0.02, 3.2 + 0.05, "A")
+ms.letter(fig, 3.85, 3.2 + 0.05, "B")
+qa = ms.save(fig, a.out, qa_json=os.path.splitext(a.out)[0] + "_layout_qa.json", title_axes=[axA, axB])
+pd.DataFrame(mem_rows).to_csv(os.path.splitext(a.out)[0] + "_per_sample.tsv", sep="\t", index=False)
 print(f"Saved {a.out} ({qa['n_text']} texts, layout QA passed)")
 
 import datetime as _dt  # noqa: E402
