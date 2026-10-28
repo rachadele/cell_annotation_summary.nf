@@ -6,7 +6,8 @@
 #   C  F1 against query support (author-labelled cells of that type in the
 #      sample) at the production setting of each organism, one point per
 #      sample x cell type, colour = family, shape = organism, large points =
-#      per-cell-type medians, lines = binned medians.
+#      per-cell-type medians, lines = OLS fit of F1 on log10 support per
+#      organism with 95% confidence band.
 #
 # Inputs are evaluation_summary.nf run directories (the gap_false level that
 # holds aggregated_results/files/label_results.tsv.gz). Cutoff 0, subclass key,
@@ -130,10 +131,6 @@ fwrite(prod[, .(organism, method, subsample_ref, reference, study, query, label,
 
 med <- prod[, .(f1 = median(f1_score), lsup = median(lsup), ref_support = median(ref_support),
                 n = .N), by = .(organism, label, family)]
-BREAKS <- c(-0.01, 0.31, 0.61, 0.91, 1.21, 1.51, 2.01)   # 1, 2-4, 5-8, 9-16, 17-32, 33-100 cells
-bins <- prod[, .(f1 = median(f1_score), lsup = median(lsup), n = .N),
-             by = .(organism, bin = cut(lsup, BREAKS))][n >= 5][order(organism, lsup)]
-
 sp <- function(x, y) {
   if (length(unique(x)) < 2 || length(unique(y)) < 2) return(list(rho = NA_real_, p = NA_real_))
   t <- suppressWarnings(cor.test(x, y, method = "spearman", exact = FALSE))
@@ -172,7 +169,9 @@ fam_levels <- intersect(names(FAMILY_COLS), unique(prod$family))
 scatter <- ggplot(prod, aes(lsup, f1_score)) +
   geom_point(aes(colour = family, shape = organism), alpha = 0.25, size = 0.8,
              position = position_jitter(width = 0.03, height = 0, seed = 1)) +
-  geom_line(data = bins, aes(lsup, f1, linetype = organism), linewidth = 0.8, colour = "black") +
+  geom_smooth(aes(linetype = organism, group = organism), method = "lm", formula = y ~ x,
+              se = TRUE, level = 0.95, colour = "black", fill = "grey60", alpha = 0.3,
+              linewidth = 0.8) +
   geom_point(data = med, aes(lsup, f1, fill = family, shape = organism), size = 2.6,
              colour = "black", stroke = 0.4) +
   scale_shape_manual(values = c(Human = 21, Mouse = 24), name = "Organism") +
