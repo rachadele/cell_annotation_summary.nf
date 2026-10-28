@@ -282,7 +282,12 @@ def transform_df(df, organism, sample_meta, remove_outliers):
         df["dev_stage"] = np.where(df["query"] == "lim C5382Cd", "late adult", df["dev_stage"])
 
     if organism == "mus_musculus":
-        df["treatment_state"] = np.where(df["treatment"].isnull(), "No treatment", "treatment")
+        # Controls and vehicles count as no treatment; "Veh - CFC" is matched on the part before " - "
+        control_treatments = ["saline", "vehicle", "veh", "sham", "control", "none", "na", "nan"]
+        treatment_base = df["treatment"].astype(str).str.split(" - ").str[0].str.strip().str.lower()
+        df["treatment_state"] = np.where(
+            df["treatment"].isnull() | treatment_base.isin(control_treatments), "No treatment", "treatment"
+        )
         df["genotype"] = np.where(df["genotype"].isnull(), "wild type genotype", df["genotype"])
         df["treatment_state"] = df["treatment_state"].str.lower()
 
