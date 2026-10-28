@@ -1,0 +1,17 @@
+label	n_studies	total_support	no_interval	f1_scvi_rf	f1_scvi_knn	f1_seurat	best	runner_up	diff	diff_lo	diff_hi	ci_excl0	f1_scvi_rf_lo	f1_scvi_rf_hi	f1_scvi_knn_lo	f1_scvi_knn_hi	f1_seurat_lo	f1_seurat_hi
+Astrocyte	6	7068	False	0.9013	0.9248	0.9238	scvi_knn	seurat	0.001	-0.0074	0.0136	False	0.865	0.9421	0.8901	0.9618	0.8884	0.9624
+CA1-ProS	1	702	True	0.6964	0.6675	0.6565	scvi_rf	scvi_knn	0.029									
+CA3	1	414	True	0.6888	0.6519	0.8662	seurat	scvi_rf	0.1774									
+Cajal-Retzius cell	1	324	True	0.3231	0.3962	0.5522	seurat	scvi_knn	0.156									
+DG	1	1242	True	0.85	0.9595	0.991	seurat	scvi_knn	0.0316									
+Endothelial	6	13404	False	0.9558	0.9644	0.9669	seurat	scvi_knn	0.0025	-0.0168	0.0245	False	0.939	0.9714	0.9479	0.9823	0.9486	0.9858
+GABAergic	4	1956	False	0.8262	0.8726	0.9289	seurat	scvi_knn	0.0563	0.0235	0.0891	True	0.6965	0.9361	0.7682	0.9636	0.8273	0.9875
+Glutamatergic	4	13752	False	0.9229	0.9347	0.9583	seurat	scvi_knn	0.0236	0.0034	0.0589	True	0.8158	0.9878	0.8219	0.9931	0.8807	0.9979
+Macrophage	2	402	False	0.0891	0.0811	0.0059	scvi_rf	scvi_knn	0.0079	-0.0012	0.0171	False	0.0697	0.1085	0.0526	0.1097	0.0	0.0118
+Microglia	6	7608	False	0.6592	0.6348	0.8012	seurat	scvi_rf	0.142	0.0674	0.2021	True	0.6224	0.6916	0.5642	0.6936	0.7078	0.8875
+Neural stem cell	2	576	False	0.4357	0.5858	0.3716	scvi_knn	scvi_rf	0.1501	0.1298	0.1704	True	0.2784	0.593	0.4082	0.7634	0.3091	0.4341
+Neuron	2	3012	False	0.8537	0.8504	0.8298	scvi_rf	scvi_knn	0.0032	0.0027	0.0037	True	0.7569	0.9504	0.7542	0.9467	0.711	0.9487
+OPC	6	3336	False	0.4958	0.8053	0.8563	seurat	scvi_knn	0.051	-0.053	0.1779	False	0.3055	0.722	0.7257	0.8993	0.7241	0.9669
+Oligodendrocyte	6	13416	False	0.816	0.8917	0.9035	seurat	scvi_knn	0.0118	-0.0037	0.0363	False	0.7602	0.8831	0.8556	0.9369	0.8733	0.9408
+Pericyte	1	36	True	0.55	0.7667	0.6	scvi_knn	seurat	0.1667									
+Vascular	2	5340	False	0.9148	0.8805	0.8426	scvi_rf	scvi_knn	0.0342	0.0123	0.0561	True	0.9077	0.9218	0.8516	0.9095	0.8126	0.8727

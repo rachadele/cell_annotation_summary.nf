@@ -1,0 +1,4 @@
+best	n_won	n_won_sig	n_types	n_types_with_interval
+scvi_rf	4	2	16	11
+scvi_knn	3	1	16	11
+seurat	9	3	16	11
