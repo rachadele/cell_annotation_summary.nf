@@ -1,0 +1,45 @@
+{
+  "script": "bin/standalone/plot_celltype_figure.R",
+  "git_commit": "cd92bee9691c32c102bb8a6a023f9487c1ef0084",
+  "run_at": "2026-10-28T14:53:42-0700",
+  "data_version": "census 2024-07-01",
+  "settings": {
+    "hs_dir": "2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false",
+    "hs_map": {},
+    "hs_method": "scvi_rf",
+    "hs_subsample_ref": 500,
+    "key": "subclass",
+    "mm_dir": "2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false",
+    "mm_map": "assets/census_map_mouse_author.tsv",
+    "mm_method": "scvi_knn",
+    "mm_subsample_ref": 100,
+    "outdir": "combined_orgs/cmc_only_treatment_fix",
+    "prefix": "celltype_figure",
+    "reference": "whole cortex"
+  },
+  "excluded_nan_f1": {
+    "Human": 0,
+    "Mouse": 0
+  },
+  "inputs": {
+    "2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false/aggregated_results/files/label_results.tsv.gz": {
+      "sha256": "426676d7ecc13f747734875010b89e4ac25ae87e424005c17f612115c08facf0",
+      "mtime": "2026-10-26 16:49:50"
+    },
+    "2024-07-01/mus_musculus_census_map_fixes_treatment_fix/100/dataset_id/SCT/gap_false/aggregated_results/files/label_results.tsv.gz": {
+      "sha256": "7838f34f77602be4417057ab39fd43305e1aac9b6457681a7c84553ae7903c5d",
+      "mtime": "2026-10-27 17:37:07"
+    },
+    "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/2024-07-01/homo_sapiens_three_classifier_cmc_only/census_map_human.HEAD_852f62e5.tsv": {
+      "sha256": "03126129aeb1cacb1b631c05207934097b9473bdc2ac2e3f4f2c4af8aac4e5fc",
+      "mtime": "2026-10-28 10:23:38"
+    },
+    "assets/census_map_mouse_author.tsv": {
+      "sha256": "05c2534bb07de564deeda0a4dba4f01b6da463494e9434bd7659ceb436f5df64",
+      "mtime": "2026-09-22 13:52:32"
+    }
+  },
+  "outputs": {
+    "png": "combined_orgs/cmc_only_treatment_fix/celltype_figure.png"
+  }
+}
