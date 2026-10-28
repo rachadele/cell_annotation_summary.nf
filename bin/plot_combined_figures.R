@@ -86,7 +86,7 @@ REFERENCE_ABBREVS <- c(
   "Single-cell RNA-seq for all cortical  hippocampal regions 10x"          = "Ctx & Hippo (10x)",
   "Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4" = "Ctx & Hippo (SS v4)",
   # Shared
-  "whole cortex"                                                   = "Aggregated"
+  "whole cortex"                                                   = "Whole cortex"   # as in the text and Figure S2
 )
 
 # -- Theme --------------------------------------------------------------------
@@ -97,7 +97,7 @@ pub_theme <- function() {
       panel.grid.major = element_blank(),
       panel.grid.minor = element_blank(),
       legend.position  = "none",
-      axis.text        = element_text(size = FIG_PT$text),
+      axis.text        = element_text(size = FIG_PT$text, colour = "black"),
       axis.title       = element_text(size = FIG_PT$title),
       strip.text       = element_text(size = FIG_PT$strip),
       plot.background  = element_rect(fill = "white", colour = NA),
@@ -226,12 +226,16 @@ create_panel_b <- function(taxonomy_data) {
          aes(x = key, y = response,
              colour = organism, linetype = method,
              group = interaction(organism, method))) +
-    geom_line(linewidth = 0.8 * GS(), alpha = 0.8) +
-    geom_point(size = 3 * GS()) +
+    geom_line(linewidth = 0.8 * GS(), alpha = 0.8,
+              position = position_dodge(width = if (PRINT_MODE) 0.35 else 0)) +
+    { if (PRINT_MODE) geom_linerange(aes(ymin = `asymp.LCL`, ymax = `asymp.UCL`),
+                                     linetype = "solid", linewidth = 0.5,
+                                     position = position_dodge(width = 0.35)) } +
+    geom_point(size = 3 * GS(), position = position_dodge(width = if (PRINT_MODE) 0.35 else 0)) +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
     scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
                           name = "Method") +
-    scale_y_continuous(limits = c(0.5, 1)) +
+    scale_y_continuous(limits = if (PRINT_MODE) NULL else c(0.5, 1)) +
     labs(x = "Taxonomy Level", y = "Estimated Marginal Mean F1") +
     pub_theme() +
     theme(axis.text.x = element_text(angle = 30, hjust = 1))
@@ -310,6 +314,9 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
 
   plot_df    <- bind_rows(plot_rows)
   grand_mean <- mean(plot_df$response, na.rm = TRUE)
+  # print size: zoom to the estimates and their intervals
+  c_lo <- floor(min(plot_df$lower, na.rm = TRUE) * 20) / 20
+  c_hi <- max(plot_df$upper, na.rm = TRUE)
 
   # Build raw strip points aligned to y_pos
   raw_points_c <- NULL
@@ -345,7 +352,7 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
                linewidth = 0.5 * GS(), alpha = 0.6)
 
-  if (!is.null(raw_points_c) && nrow(raw_points_c) > 0) {
+  if (!PRINT_MODE && !is.null(raw_points_c) && nrow(raw_points_c) > 0) {
     p <- p + geom_boxplot(data = raw_points_c,
                           aes(x = macro_f1, y = y_pos, group = factor(y_pos)),
                           inherit.aes = FALSE, width = 0.35, alpha = 0.3,
@@ -399,9 +406,9 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
         mutate(bracket_rank = row_number()) %>%
         ungroup() %>%
         mutate(
-          x_spine = 1.06 + (bracket_rank - 1) * 0.09,
-          x_tick  = x_spine - 0.012,
-          x_star  = x_spine + 0.016
+          x_spine = if (PRINT_MODE) c_hi + 0.01 + (bracket_rank - 1) * 0.03 else 1.06 + (bracket_rank - 1) * 0.09,
+          x_tick  = x_spine - if (PRINT_MODE) 0.004 else 0.012,
+          x_star  = x_spine + if (PRINT_MODE) 0.005 else 0.016
         )
 
       p <- p +
@@ -423,11 +430,16 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
         geom_text(
           data = bracket_df,
           aes(x = x_star, y = y_mid, label = sig, colour = organism),
-          inherit.aes = FALSE, hjust = 0, size = 12 * GS()
+          inherit.aes = FALSE, hjust = 0, vjust = 0.75,
+          size = if (PRINT_MODE) FIG_PT$text / .pt else 12 * GS()
         )
     }
   }
 
+  if (PRINT_MODE) {
+    return(p + scale_x_continuous(breaks = seq(0.7, 1, 0.1)) +
+             coord_cartesian(xlim = c(c_lo, c_hi + 0.075), clip = "off"))
+  }
   p + coord_cartesian(xlim = c(0, 1.30), clip = "off")
 }
 
@@ -609,7 +621,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
                linewidth = 0.5 * GS(), alpha = 0.6)
 
-  if (!is.null(raw_d) && nrow(raw_d) > 0) {
+  if (!PRINT_MODE && !is.null(raw_d) && nrow(raw_d) > 0) {
     p <- p + geom_boxplot(data = raw_d,
                           aes(x = macro_f1, y = y_dodge, group = factor(y_dodge)),
                           inherit.aes = FALSE,
@@ -621,8 +633,8 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
   p <- p +
     geom_segment(aes(x = `asymp.LCL`, xend = `asymp.UCL`, yend = y_dodge,
                      linetype = method),
-                 linewidth = 1.5 * GS()) +
-    geom_point(size = 4 * GS()) +
+                 linewidth = if (PRINT_MODE) 0.55 else 1.5 * GS()) +
+    geom_point(size = 4 * GS() * if (PRINT_MODE) 0.6 else 1) +
     { if (PRINT_MODE) facet_grid(organism ~ ., scales = "free_y", space = "free_y")
       else facet_wrap(~ organism, scales = "free_y", ncol = 2) } +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
@@ -634,8 +646,9 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
       expand = expansion(mult = c(0.05, 0.05))
     ) +
     labs(x = "Agreement with Author Labels (Macro F1)", y = "Reference Datasets") +
-    scale_x_continuous(breaks = c(0, 0.5, 1.0)) +
-    coord_cartesian(xlim = if (PRINT_MODE) c(0, 1) else c(0, 1.45), clip = "off") +
+    scale_x_continuous(breaks = if (PRINT_MODE) seq(0.6, 1, 0.1) else c(0, 0.5, 1.0)) +
+    coord_cartesian(xlim = if (PRINT_MODE) c(floor(min(reference_data$`asymp.LCL`) * 20) / 20, 1)
+                           else c(0, 1.45), clip = "off") +
     pub_theme()
 
   # Pairwise method significance brackets (one per method pair per reference),
@@ -1025,48 +1038,47 @@ assemble_composite <- function(p_a, p_b, p_c, p_e, p_d) {
           plot.tag     = element_text(size = 48, face = "bold"))
 }
 
-# Print-size composite (183 mm wide): legend on top, A | B | E, then C | D.
-# Panel D stacks human and mouse references in one column.
+# Print-size composite (183 mm wide, Figure 4 standard): one legend line on top,
+# A cutoff | B taxonomy | C effect sizes, then D covariates | E references (human
+# and mouse stacked). Text >= 10 pt,
+# axis titles 12 pt, tags 14 pt; C and D are zoomed to the estimates.
 assemble_print <- function(p_a, p_b, p_c, p_e, p_d) {
-  # Only panel A keeps its legend; patchwork collects it above the figure.
+  leg <- theme(legend.position = "top", legend.box = "horizontal",
+               legend.justification = "left", legend.margin = margin(0, 6, 0, 0),
+               legend.text = element_text(size = FIG_PT$text),
+               legend.title = element_text(size = FIG_PT$text, face = "bold"),
+               legend.key.width = unit(9, "mm"), legend.spacing.x = unit(1.5, "mm"))
   p_a <- p_a +
-    scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75), labels = c("0", ".25", ".5", ".75")) +
+    scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75), labels = c("0", "0.25", "0.5", "0.75")) +
     labs(x = "Cutoff", y = "Estimated F1") +
-    guides(colour   = guide_legend(order = 1, override.aes = list(linewidth = 1.2)),
-           linetype = guide_legend(order = 2, override.aes = list(linewidth = 0.8))) +
-    theme(legend.position  = "top",
-          legend.box       = "vertical",
-          legend.box.just  = "left",
-          legend.margin    = margin(0, 0, 0, 0),
-          legend.text      = element_text(size = FIG_PT$text),
-          legend.title     = element_text(size = FIG_PT$title, face = "bold"),
-          legend.key.width = unit(0.8, "cm"),
-          legend.spacing.x = unit(1, "mm"))
+    guides(colour   = guide_legend(order = 1, nrow = 1, override.aes = list(linewidth = 1, size = 1.5)),
+           linetype = guide_legend(order = 2, nrow = 1, override.aes = list(linewidth = 0.7))) +
+    leg
   p_b <- p_b + labs(x = "Taxonomy level", y = "Estimated F1") +
-    scale_x_discrete(labels = c(subclass = "Sub-\nclass", class = "Class",
+    scale_x_discrete(labels = c(subclass = "Subclass", class = "Class",
                                 family = "Family", global = "Global")) +
-    theme(axis.text.x = element_text(angle = 0, hjust = 0.5))
+    theme(axis.text.x = element_text(angle = 30, hjust = 1, vjust = 1))
   p_c <- p_c + labs(x = "Estimated F1")
   p_d <- p_d + labs(x = "Estimated F1", y = NULL) +
-    theme(axis.text.y = element_text(size = FIG_PT$text),
-          axis.text.x = element_text(size = FIG_PT$text),
+    theme(axis.text.y = element_text(size = FIG_PT$text, colour = "black"),
+          axis.text.x = element_text(size = FIG_PT$text, colour = "black"),
           axis.title  = element_text(size = FIG_PT$title),
-          strip.text  = element_text(size = FIG_PT$title, face = "bold"))
+          strip.text  = element_text(size = FIG_PT$text, face = "bold"),
+          strip.background = element_rect(fill = "grey92", colour = NA),
+          panel.spacing.y = unit(2, "mm"))
   p_e <- p_e + labs(x = "Effect size (logit)") +
     scale_x_continuous(breaks = c(0, 0.4, 0.8), expand = expansion(mult = c(0, 0.08)))
-  # Rows are wrapped separately so the long labels of C and D do not widen
-  # the axis gutters of A, B and E; tags are therefore set per panel.
-  th <- theme(plot.margin = margin(3, 3, 3, 3),
+  th <- theme(plot.margin = margin(2, 10, 2, 2),
               plot.tag    = element_text(size = FIG_PT$tag, face = "bold"))
+  none <- guides(colour = "none", linetype = "none")
   tag <- function(p, t) p + labs(tag = t) + th
-  top <- (tag(p_a, "A") | tag(p_b, "B") | tag(p_e, "E")) +
-    plot_layout(widths = c(1, 1.25, 1.1), guides = "collect") &
-    theme(legend.position = "top", legend.box = "vertical", legend.box.just = "left")
-  top[[2]] <- top[[2]] + theme(legend.position = "none")
-  top[[3]] <- top[[3]] + theme(legend.position = "none")
-  bottom <- (tag(p_c, "C") | tag(p_d, "D")) + plot_layout(widths = c(0.9, 1.1))
+  p_a <- p_a + theme(plot.margin = margin(2, 9, 2, 2))
+  # tags follow reading order: effect sizes are C, covariates D, references E
+  top <- (tag(p_a, "A") | tag(p_b, "B") + none | tag(p_e, "C") + none) +
+    plot_layout(widths = c(1, 1, 1.05), guides = "collect") & leg
+  bottom <- (tag(p_c, "D") + none | tag(p_d, "E") + none) + plot_layout(widths = c(1, 1.05))
   wrap_elements(full = top) / wrap_elements(full = bottom) +
-    plot_layout(heights = c(1, 1.45))
+    plot_layout(heights = c(1, 1.75))
 }
 
 # -- Main ---------------------------------------------------------------------
@@ -1139,7 +1151,7 @@ main <- function() {
 
   # -- Build panels -----------------------------------------------------------
   if (args$print) {
-    FIG_PT     <<- list(text = 10, title = 12, strip = 10, tag = 14, geom = 0.35)
+    FIG_PT     <<- list(text = 10, title = 12, strip = 10, tag = 14, geom = 0.5)
     PRINT_MODE <<- TRUE
   }
   message("\nCreating panels...")
@@ -1174,7 +1186,7 @@ main <- function() {
       if (args$print) {
         save_png(assemble_print(p_a, p_b, p_c, p_e, p_d),
                  file.path(args$outdir, paste0(args$prefix, "_combined.png")),
-                 width = 7.2, height = 9.4, dpi = 400)
+                 width = 183 / 25.4, height = 8.4, dpi = 600)
         # Input hashes for the composite
         ins <- unique(unlist(lapply(orgs, function(o) c(o$cutoff, o$reference, o$method,
                                                          o$factors, o$factor_est, o$ref_est,
