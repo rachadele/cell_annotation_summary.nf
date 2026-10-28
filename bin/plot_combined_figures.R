@@ -45,6 +45,12 @@ SUBSAMPLE_REF_EMMEANS <- c(Human = "100", Mouse = "500")
 
 KEY_ORDER <- c("subclass", "class", "family", "global")
 
+# Text sizes (pt) and a geometry multiplier. Defaults suit the large per-panel
+# PNGs; --print switches to print size (183 mm wide, text >= 10 pt).
+FIG_PT <- list(text = 34, title = 40, strip = 34, tag = 48, geom = 1)
+GS <- function() FIG_PT$geom
+PRINT_MODE <- FALSE
+
 FULL_WIDTH      <- 7.1
 STANDARD_HEIGHT <- 5.9
 
@@ -86,14 +92,14 @@ REFERENCE_ABBREVS <- c(
 # -- Theme --------------------------------------------------------------------
 
 pub_theme <- function() {
-  theme_bw(base_size = 36) +
+  theme_bw(base_size = FIG_PT$text) +
     theme(
       panel.grid.major = element_blank(),
       panel.grid.minor = element_blank(),
       legend.position  = "none",
-      axis.text        = element_text(size = 34),
-      axis.title       = element_text(size = 40),
-      strip.text       = element_text(size = 34),
+      axis.text        = element_text(size = FIG_PT$text),
+      axis.title       = element_text(size = FIG_PT$title),
+      strip.text       = element_text(size = FIG_PT$strip),
       plot.background  = element_rect(fill = "white", colour = NA),
       panel.background = element_rect(fill = "white", colour = NA)
     )
@@ -184,12 +190,13 @@ create_panel_a <- function(cutoff_data) {
 
   ggplot(cutoff_data, aes(x = cutoff, y = fit,
                            colour = organism, linetype = method)) +
-    geom_line(linewidth = 0.8) +
-    geom_point(size = 1.5) +
+    geom_line(linewidth = 0.8 * GS()) +
+    geom_point(size = 1.5 * GS()) +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
     scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
                           name = "Method") +
     scale_y_continuous(limits = c(0, 1)) +
+    scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75)) +
     labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
     pub_theme()
 }
@@ -219,14 +226,15 @@ create_panel_b <- function(taxonomy_data) {
          aes(x = key, y = response,
              colour = organism, linetype = method,
              group = interaction(organism, method))) +
-    geom_line(linewidth = 0.8, alpha = 0.8) +
-    geom_point(size = 3) +
+    geom_line(linewidth = 0.8 * GS(), alpha = 0.8) +
+    geom_point(size = 3 * GS()) +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
     scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
                           name = "Method") +
     scale_y_continuous(limits = c(0.5, 1)) +
     labs(x = "Taxonomy Level", y = "Estimated Marginal Mean F1") +
-    pub_theme()
+    pub_theme() +
+    theme(axis.text.x = element_text(angle = 30, hjust = 1))
 }
 
 # -- Panel C: Combined Factor Effects Forest Plot -----------------------------
@@ -335,32 +343,32 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
 
   p <- ggplot(plot_df, aes(x = response, y = y_pos, colour = organism)) +
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
-               linewidth = 0.5, alpha = 0.6)
+               linewidth = 0.5 * GS(), alpha = 0.6)
 
   if (!is.null(raw_points_c) && nrow(raw_points_c) > 0) {
     p <- p + geom_boxplot(data = raw_points_c,
                           aes(x = macro_f1, y = y_pos, group = factor(y_pos)),
                           inherit.aes = FALSE, width = 0.35, alpha = 0.3,
                           outlier.size = 0.5, colour = "gray50", fill = "gray80",
-                          linewidth = 0.4)
+                          linewidth = 0.4 * GS())
   }
 
   p <- p +
-    geom_segment(aes(x = lower, xend = upper, yend = y_pos), linewidth = 1.2) +
-    geom_point(size = 3) +
+    geom_segment(aes(x = lower, xend = upper, yend = y_pos), linewidth = 1.2 * GS()) +
+    geom_point(size = 3 * GS()) +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
-    scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75, 1.0)) +
+    scale_x_continuous(breaks = c(0, 0.5, 1.0)) +
     scale_y_continuous(
       breaks = plot_df$y_pos,
       labels = plot_df$label,
       expand = expansion(mult = c(0.05, 0.05))
     ) +
-    labs(x = "Agreement with Author Labels (Macro F1)", y = "") +
+    labs(x = "Macro F1", y = "") +
     pub_theme()
 
   for (sp in separator_positions) {
     p <- p + geom_hline(yintercept = sp, colour = "lightgray",
-                        linewidth = 0.5, alpha = 0.7)
+                        linewidth = 0.5 * GS(), alpha = 0.7)
   }
 
 
@@ -400,22 +408,22 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
         geom_segment(
           data = bracket_df,
           aes(x = x_spine, xend = x_spine, y = y_lo, yend = y_hi, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6
+          inherit.aes = FALSE, linewidth = 0.6 * GS()
         ) +
         geom_segment(
           data = bracket_df,
           aes(x = x_tick, xend = x_spine, y = y_lo, yend = y_lo, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6
+          inherit.aes = FALSE, linewidth = 0.6 * GS()
         ) +
         geom_segment(
           data = bracket_df,
           aes(x = x_tick, xend = x_spine, y = y_hi, yend = y_hi, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6
+          inherit.aes = FALSE, linewidth = 0.6 * GS()
         ) +
         geom_text(
           data = bracket_df,
           aes(x = x_star, y = y_mid, label = sig, colour = organism),
-          inherit.aes = FALSE, hjust = 0, size = 12
+          inherit.aes = FALSE, hjust = 0, size = 12 * GS()
         )
     }
   }
@@ -497,15 +505,15 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
 
   ggplot(plot_df, aes(colour = organism)) +
     geom_segment(aes(x = 0, xend = magnitude, y = y_pos, yend = y_pos),
-                 linewidth = 1.2) +
-    geom_point(aes(x = magnitude, y = y_pos), size = 3.5) +
+                 linewidth = 1.2 * GS()) +
+    geom_point(aes(x = magnitude, y = y_pos), size = 3.5 * GS()) +
     scale_colour_manual(values = ORGANISM_COLORS) +
     scale_y_continuous(
       breaks = seq_along(levels(plot_df$predictor)),
       labels = levels(plot_df$predictor),
       expand = expansion(mult = c(0.05, 0.05))
     ) +
-    scale_x_continuous(expand = expansion(mult = c(0, 0.1))) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.1)), n.breaks = 4) +
     labs(x = "Effect magnitude (logit scale)", y = "", colour = NULL) +
     pub_theme() +
     theme(legend.position = "none")
@@ -599,7 +607,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
 
   p <- ggplot(reference_data, aes(x = response, y = y_dodge, colour = organism)) +
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
-               linewidth = 0.5, alpha = 0.6)
+               linewidth = 0.5 * GS(), alpha = 0.6)
 
   if (!is.null(raw_d) && nrow(raw_d) > 0) {
     p <- p + geom_boxplot(data = raw_d,
@@ -607,15 +615,16 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
                           inherit.aes = FALSE,
                           width = dodge_width * 0.9, alpha = 0.3,
                           outlier.size = 1.2, colour = "gray50", fill = "gray80",
-                          linewidth = 0.8)
+                          linewidth = 0.8 * GS())
   }
 
   p <- p +
     geom_segment(aes(x = `asymp.LCL`, xend = `asymp.UCL`, yend = y_dodge,
                      linetype = method),
-                 linewidth = 1.5) +
-    geom_point(size = 4) +
-    facet_wrap(~ organism, scales = "free_y", ncol = 2) +
+                 linewidth = 1.5 * GS()) +
+    geom_point(size = 4 * GS()) +
+    { if (PRINT_MODE) facet_grid(organism ~ ., scales = "free_y", space = "free_y")
+      else facet_wrap(~ organism, scales = "free_y", ncol = 2) } +
     scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
     scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
                           name = "Method") +
@@ -626,12 +635,13 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
     ) +
     labs(x = "Agreement with Author Labels (Macro F1)", y = "Reference Datasets") +
     scale_x_continuous(breaks = c(0, 0.5, 1.0)) +
-    coord_cartesian(xlim = c(0, 1.45), clip = "off") +
+    coord_cartesian(xlim = if (PRINT_MODE) c(0, 1) else c(0, 1.45), clip = "off") +
     pub_theme()
 
   # Pairwise method significance brackets (one per method pair per reference),
   # stacked in x-lanes when a reference has >1 pairwise contrast (3+ methods).
-  if (!is.null(ref_sig) && nrow(ref_sig) > 0) {
+  # Omitted at print size, where 45 brackets cannot carry legible text.
+  if (!PRINT_MODE && !is.null(ref_sig) && nrow(ref_sig) > 0) {
     ref_sig_abbr <- ref_sig %>%
       mutate(
         ref_abbr = dplyr::recode(reference, !!!REFERENCE_ABBREVS, .default = reference),
@@ -677,16 +687,16 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
       p <- p +
         geom_segment(data = bracket_df,
                      aes(x = x_spine, xend = x_spine, y = y_lo, yend = y_hi),
-                     inherit.aes = FALSE, colour = "black", linewidth = 0.5) +
+                     inherit.aes = FALSE, colour = "black", linewidth = 0.5 * GS()) +
         geom_segment(data = bracket_df,
                      aes(x = x_tick, xend = x_spine, y = y_lo, yend = y_lo),
-                     inherit.aes = FALSE, colour = "black", linewidth = 0.5) +
+                     inherit.aes = FALSE, colour = "black", linewidth = 0.5 * GS()) +
         geom_segment(data = bracket_df,
                      aes(x = x_tick, xend = x_spine, y = y_hi, yend = y_hi),
-                     inherit.aes = FALSE, colour = "black", linewidth = 0.5) +
+                     inherit.aes = FALSE, colour = "black", linewidth = 0.5 * GS()) +
         geom_text(data = bracket_df,
                   aes(x = x_star, y = y_mid, label = sig),
-                  inherit.aes = FALSE, hjust = 0, size = 12)
+                  inherit.aes = FALSE, hjust = 0, size = 12 * GS())
     }
   }
 
@@ -694,10 +704,10 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
   # remains readable when scaled to fit a screen / page.
   p +
     theme(
-      axis.text.y  = element_text(size = 46),
-      axis.text.x  = element_text(size = 40),
-      axis.title   = element_text(size = 52),
-      strip.text   = element_text(size = 48, face = "bold")
+      axis.text.y  = element_text(size = FIG_PT$text * 46 / 34),
+      axis.text.x  = element_text(size = FIG_PT$text * 40 / 34),
+      axis.title   = element_text(size = FIG_PT$title * 52 / 40),
+      strip.text   = element_text(size = FIG_PT$strip * 48 / 34, face = "bold")
     )
 }
 
@@ -934,6 +944,10 @@ parse_args_cli <- function() {
   p$add_argument("--primary_key",   default = "subclass")
   p$add_argument("--outdir",        default = "combined_orgs/knn")
   p$add_argument("--output_prefix", default = "combined_figure")
+  p$add_argument("--print", action = "store_true",
+                 help = "With --composite: draw the composite at print size (183 mm wide, text >= 10 pt, axis titles 12 pt) instead of the large-format layout")
+  p$add_argument("--composite", action = "store_true",
+                 help = "Two-organism mode: also write one <prefix>_combined.png (A | B | C | E on top, D faceted by organism below)")
   p$add_argument("--methods", nargs = "+", default = NULL,
                  help = "Methods in the legend. Default: scvi_rf scvi_knn seurat (two-organism mode); methods present in the data (single-organism mode)")
 
@@ -982,8 +996,77 @@ parse_args_cli <- function() {
     primary_key = a$primary_key,
     outdir      = a$outdir,
     prefix      = a$output_prefix,
-    methods     = methods
+    methods     = methods,
+    composite   = isTRUE(a$composite),
+    print       = isTRUE(a$print)
   )
+}
+
+# -- Composite layout ---------------------------------------------------------
+
+# A | B | C | E on top, D below, one shared legend collected from panel A.
+assemble_composite <- function(p_a, p_b, p_c, p_e, p_d) {
+  # Only panel A shows its legend; patchwork collects it above the figure.
+  none <- theme(legend.position = "none")
+  p_a <- p_a + theme(legend.position = "top") +
+    guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2))
+  top <- if (!is.null(p_e)) {
+    (p_a | p_b + none | p_c + none | p_e + none) + plot_layout(widths = c(1, 1, 2, 1.2))
+  } else {
+    (p_a | p_b + none | p_c + none) + plot_layout(widths = c(1, 1, 2))
+  }
+  tags <- if (!is.null(p_e)) c("A", "B", "C", "E", "D") else c("A", "B", "C", "D")
+  (top / (p_d + none)) +
+    plot_layout(heights = c(1, 1.1), guides = "collect") +
+    plot_annotation(tag_levels = list(tags),
+                    theme = theme(legend.position = "top")) &
+    theme(legend.text  = element_text(size = 36),
+          legend.title = element_text(size = 40),
+          plot.tag     = element_text(size = 48, face = "bold"))
+}
+
+# Print-size composite (183 mm wide): legend on top, A | B | E, then C | D.
+# Panel D stacks human and mouse references in one column.
+assemble_print <- function(p_a, p_b, p_c, p_e, p_d) {
+  # Only panel A keeps its legend; patchwork collects it above the figure.
+  p_a <- p_a +
+    scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75), labels = c("0", ".25", ".5", ".75")) +
+    labs(x = "Cutoff", y = "Estimated F1") +
+    guides(colour   = guide_legend(order = 1, override.aes = list(linewidth = 1.2)),
+           linetype = guide_legend(order = 2, override.aes = list(linewidth = 0.8))) +
+    theme(legend.position  = "top",
+          legend.box       = "vertical",
+          legend.box.just  = "left",
+          legend.margin    = margin(0, 0, 0, 0),
+          legend.text      = element_text(size = FIG_PT$text),
+          legend.title     = element_text(size = FIG_PT$title, face = "bold"),
+          legend.key.width = unit(0.8, "cm"),
+          legend.spacing.x = unit(1, "mm"))
+  p_b <- p_b + labs(x = "Taxonomy level", y = "Estimated F1") +
+    scale_x_discrete(labels = c(subclass = "Sub-\nclass", class = "Class",
+                                family = "Family", global = "Global")) +
+    theme(axis.text.x = element_text(angle = 0, hjust = 0.5))
+  p_c <- p_c + labs(x = "Estimated F1")
+  p_d <- p_d + labs(x = "Estimated F1", y = NULL) +
+    theme(axis.text.y = element_text(size = FIG_PT$text),
+          axis.text.x = element_text(size = FIG_PT$text),
+          axis.title  = element_text(size = FIG_PT$title),
+          strip.text  = element_text(size = FIG_PT$title, face = "bold"))
+  p_e <- p_e + labs(x = "Effect size (logit)") +
+    scale_x_continuous(breaks = c(0, 0.4, 0.8), expand = expansion(mult = c(0, 0.08)))
+  # Rows are wrapped separately so the long labels of C and D do not widen
+  # the axis gutters of A, B and E; tags are therefore set per panel.
+  th <- theme(plot.margin = margin(3, 3, 3, 3),
+              plot.tag    = element_text(size = FIG_PT$tag, face = "bold"))
+  tag <- function(p, t) p + labs(tag = t) + th
+  top <- (tag(p_a, "A") | tag(p_b, "B") | tag(p_e, "E")) +
+    plot_layout(widths = c(1, 1.25, 1.1), guides = "collect") &
+    theme(legend.position = "top", legend.box = "vertical", legend.box.just = "left")
+  top[[2]] <- top[[2]] + theme(legend.position = "none")
+  top[[3]] <- top[[3]] + theme(legend.position = "none")
+  bottom <- (tag(p_c, "C") | tag(p_d, "D")) + plot_layout(widths = c(0.9, 1.1))
+  wrap_elements(full = top) / wrap_elements(full = bottom) +
+    plot_layout(heights = c(1, 1.45))
 }
 
 # -- Main ---------------------------------------------------------------------
@@ -1055,6 +1138,10 @@ main <- function() {
           "; reference sig: ", nrow(ref_sig))
 
   # -- Build panels -----------------------------------------------------------
+  if (args$print) {
+    FIG_PT     <<- list(text = 10, title = 12, strip = 10, tag = 14, geom = 0.35)
+    PRINT_MODE <<- TRUE
+  }
   message("\nCreating panels...")
   p_a <- create_panel_a(cutoff_data)
   p_b <- create_panel_b(taxonomy_data)
@@ -1072,34 +1159,47 @@ main <- function() {
                                 organism_filter = "Human")
     p_d_mouse <- create_panel_d(reference_data, ref_sig, raw_data = raw_data,
                                 organism_filter = "Mouse")
-    panel_path <- function(suffix) file.path(args$outdir, paste0(args$prefix, "_", suffix, ".png"))
-    save_png(p_a, panel_path("panel_A_cutoff"),   13, 9)
-    save_png(p_b, panel_path("panel_B_taxonomy"), 13, 12)
-    save_png(p_c, panel_path("panel_C_factors"),  21, 18)
-    save_png(p_d_human, panel_path("panel_D_reference_human"), 34, 40)
-    save_png(p_d_mouse, panel_path("panel_D_reference_mouse"), 24, 16)
-    if (!is.null(p_e)) save_png(p_e, panel_path("panel_E_variance"), 14, 10)
-    save_png(make_legend_plot(), file.path(args$outdir, paste0(args$prefix, "_legend.png")), 12, 8)
+    if (!args$print) {   # per-panel PNGs only in the large format
+      panel_path <- function(suffix) file.path(args$outdir, paste0(args$prefix, "_", suffix, ".png"))
+      save_png(p_a, panel_path("panel_A_cutoff"),   13, 9)
+      save_png(p_b, panel_path("panel_B_taxonomy"), 13, 12)
+      save_png(p_c, panel_path("panel_C_factors"),  21, 18)
+      save_png(p_d_human, panel_path("panel_D_reference_human"), 34, 40)
+      save_png(p_d_mouse, panel_path("panel_D_reference_mouse"), 24, 16)
+      if (!is.null(p_e)) save_png(p_e, panel_path("panel_E_variance"), 14, 10)
+      save_png(make_legend_plot(), file.path(args$outdir, paste0(args$prefix, "_legend.png")), 12, 8)
+    }
+    if (args$composite) {
+      p_d <- create_panel_d(reference_data, ref_sig, raw_data = raw_data)
+      if (args$print) {
+        save_png(assemble_print(p_a, p_b, p_c, p_e, p_d),
+                 file.path(args$outdir, paste0(args$prefix, "_combined.png")),
+                 width = 7.2, height = 9.4, dpi = 400)
+        # Input hashes for the composite
+        ins <- unique(unlist(lapply(orgs, function(o) c(o$cutoff, o$reference, o$method,
+                                                         o$factors, o$factor_est, o$ref_est,
+                                                         o$coefs))))
+        ins <- ins[file.exists(ins)]
+        jsonlite::write_json(list(
+          script = "bin/plot_combined_figures.R --composite --print",
+          git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA),
+          run_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
+          data_version = "census 2024-07-01",
+          inputs = setNames(lapply(ins, function(f) list(
+            sha256 = digest::digest(file = f, algo = "sha256"), mtime = format(file.mtime(f)))), ins)
+        ), file.path(args$outdir, paste0("manifest_", args$prefix, ".json")),
+        auto_unbox = TRUE, pretty = TRUE)
+      } else {
+        save_png(assemble_composite(p_a, p_b, p_c, p_e, p_d),
+                 file.path(args$outdir, paste0(args$prefix, "_combined.png")),
+                 width = 52, height = 40, dpi = 150)
+      }
+    }
     message("Done! Panels saved to ", args$outdir)
   } else {
     # Single-organism composite: A | B | C | E on top, D below, one shared legend.
     p_d <- create_panel_d(reference_data, ref_sig, raw_data = raw_data)
-    # Only panel A carries a legend; patchwork collects it above the figure
-    p_a <- p_a + theme(legend.position = "top") +
-      guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2))
-    top <- if (!is.null(p_e)) {
-      (p_a | p_b | p_c | p_e) + plot_layout(widths = c(1, 1, 2, 1.2), guides = "collect")
-    } else {
-      (p_a | p_b | p_c) + plot_layout(widths = c(1, 1, 2), guides = "collect")
-    }
-    tags <- if (!is.null(p_e)) c("A", "B", "C", "E", "D") else c("A", "B", "C", "D")
-    combined <- (top / p_d) +
-      plot_layout(heights = c(1, 1.1), guides = "collect") +
-      plot_annotation(tag_levels = list(tags),
-                    theme = theme(legend.position = "top")) &
-      theme(legend.text  = element_text(size = 36),
-            legend.title = element_text(size = 40),
-            plot.tag     = element_text(size = 48, face = "bold"))
+    combined <- assemble_composite(p_a, p_b, p_c, p_e, p_d)
     save_png(combined, file.path(args$outdir, paste0(args$prefix, "_combined.png")),
              width = 64, height = 34, dpi = 150)
     message("Done!")
