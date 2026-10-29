@@ -12,6 +12,7 @@ include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadat
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
 include { STUDY_VARIANCE          } from "$projectDir/modules/local/study_variance/main"
 include { PLOT_CONFIG_RANKING     } from "$projectDir/modules/local/plot_config_ranking/main"
+include { CELLTYPE_METRICS        } from "$projectDir/modules/local/celltype_metrics/main"
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -100,6 +101,11 @@ workflow EVALUATION_SUMMARY {
     // MODULE: Compute between-study variance per cell type
     //
     STUDY_VARIANCE(ch_label_results)
+
+    //
+    // MODULE: Per-cell-type precision, recall and F1 by classifier and cutoff (manuscript Results, Figure 3 averaging)
+    //
+    CELLTYPE_METRICS(ch_label_results)
 
     //
     // MODULE: Rank method x reference x cutoff configs by mean macro F1 across studies
