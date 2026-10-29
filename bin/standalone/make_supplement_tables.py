@@ -14,6 +14,9 @@ Human developmental stage is derived from age (the runs carry no dev_stage).
 
 Display text comes from two TSVs kept with the manuscript, never from code:
 --labels (field, organism, study, raw, display) and --citekeys (kind, name, citekey).
+--overrides (table, study, column, value, citekey, note) replaces whole cells
+for which the run metadata lack a value the source paper reports; each row
+names the paper's citekey. The diff marks cells set this way.
 
 Writes <outdir>/S1.md ... S4.md (heading-free markdown tables) and, with
 --compare, a cell-by-cell diff against the tables currently in that markdown file.
@@ -52,6 +55,7 @@ def parse_args():
     p.add_argument("--query_table", required=True, help="get_gemma_data.nf study_lists/query_datasets_table.tsv")
     p.add_argument("--labels", required=True)
     p.add_argument("--citekeys", required=True)
+    p.add_argument("--overrides", help="TSV of paper-sourced cells (table, study, column, value, citekey, note)")
     p.add_argument("--late_adult_age", type=float, default=45,
                    help="age (years) from which a human donor counts as late adult")
     p.add_argument("--outdir", required=True)
@@ -298,11 +302,14 @@ def main():
         for org, run, refs in (("homo_sapiens", a.hs_run, a.hs_refs), ("mus_musculus", a.mm_run, a.mm_refs)):
             obs, counts = ref_files(refs)
             print("\n".join(obs + counts + list(run_files(run))))
-        print("\n".join([a.query_table, a.labels, a.citekeys]))
+        print("\n".join([a.query_table, a.labels, a.citekeys] + ([a.overrides] if a.overrides else [])))
         return
     labels = Labels(a.labels)
     cites = pd.read_csv(a.citekeys, sep="\t", dtype=str, keep_default_na=False)
     current = read_md_tables(a.compare) if a.compare else {}
+    ov = (pd.read_csv(a.overrides, sep="\t", dtype=str, keep_default_na=False) if a.overrides
+          else pd.DataFrame(columns=["table", "study", "column", "value", "citekey", "note"]))
+    overridden = set()
     os.makedirs(a.outdir, exist_ok=True)
     diffs = []
     for tab, (org, kind) in TABLES.items():
@@ -312,15 +319,22 @@ def main():
             run = a.hs_run if org == "homo_sapiens" else a.mm_run
             df = query_table(org, run, a.query_table, labels, cites, a.late_adult_age)
             df = query_study_order(current, tab, df)
+            for _, o in ov[ov.table == tab].iterrows():
+                hit = df.index[df[df.columns[0]] == o.study]
+                if len(hit) != 1 or o.column not in df.columns:
+                    sys.exit(f"override {tab}/{o.study}/{o.column}: no such cell")
+                df.loc[hit[0], o.column] = o.value
+                overridden.add((tab, o.study, o.column))
         md = to_markdown(df)
         if "<" in md or ">" in md:
             sys.exit(f"{tab}: bare angle bracket in output")
         with open(os.path.join(a.outdir, f"{tab}.md"), "w", encoding="utf-8") as fh:
             fh.write(md)
         if tab in current:
-            diffs += diff_tables(current[tab], df, tab)
+            diffs += [d + (("override" if (d[0], d[1], d[2]) in overridden else ""),)
+                      for d in diff_tables(current[tab], df, tab)]
     if a.compare:
-        d = pd.DataFrame(diffs, columns=["table", "row", "column", "current", "generated", "kind"])
+        d = pd.DataFrame(diffs, columns=["table", "row", "column", "current", "generated", "kind", "source"])
         if a.diff_out:
             d.to_csv(a.diff_out, sep="\t", index=False)
         n_val = (d.kind == "value").sum()
