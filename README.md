@@ -6,7 +6,7 @@ This repository implements a modular Nextflow pipeline (DSL2) for summarizing an
 ## Architecture & Data Flow
 - **Entry Point:** `main.nf` includes the main workflow from `workflows/evaluation_summary.nf`.
 - **Modules:** Each analysis step is a DSL2 module in `modules/local/` (e.g., `add_params`, `aggregate_results`, `plot_cutoff`).
-- **Data Flow:** Results directories are scanned, parameters are added, results are aggregated, and various plots and summaries are generated. Nextflow channels pass data between modules.
+- **Data Flow:** Results directories are scanned, parameters are added, results are aggregated and modelled, and summary tables are written. The only figures the workflow draws are the per-cell-type F1, precision and recall vs cutoff plots (`cutoff_plots/label_f1_plots/`), the config ranking plot, and GLMM QQ/dispersion diagnostics. Paper figures come from hand-run scripts (see `docs/usage.md` and `bin/standalone/README.md`). Nextflow channels pass data between modules.
 - **Configuration:** Pipeline parameters and profiles are set in `nextflow.config` and `conf/`.
 - **Scripts:** Analysis and plotting scripts are in `bin/` (Python and R).
 
