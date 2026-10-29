@@ -5,7 +5,7 @@ process PLOT_CUTOFF {
     path label_results_aggregated
 
     output:
-    path "**png"
+    path "label_f1_plots/**.png"
     path "label_f1_plots/label_cutoff_summary.tsv"
 
     script:

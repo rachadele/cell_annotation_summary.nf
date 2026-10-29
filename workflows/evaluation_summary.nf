@@ -108,7 +108,7 @@ workflow EVALUATION_SUMMARY {
     PLOT_CONFIG_RANKING(ch_sample_results)
 
     //
-    // MODULE: Plot computation time (walks trace files in parallel and plots in one Python step)
+    // MODULE: Computation time tables (walks trace files in parallel; Figure S3 is drawn by bin/standalone/plot_comptime_combined.py)
     //
     PLOT_COMPTIME("${params.results}")
 

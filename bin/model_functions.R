@@ -160,69 +160,6 @@ run_emmeans_weighted <- function(model, key, cutoff_ref = 0, subsample_ref_emmea
 
 
 
-plot_contrasts <- function(emm_summary_df, key_dir, contrast) {
-  
-  factors = colnames(emm_summary_df)[1:(which(colnames(emm_summary_df) == "response") - 1)]
-  emm_summary_df$factor <- emm_summary_df[[1]]
-
-  if ("method" %in% factors) {
-
-    # check if method is the only factor
-    # Plot for summary effects
-    p1 <- ggplot(emm_summary_df, aes(x = factor, y = response, 
-                                    ymin = asymp.LCL, ymax = asymp.UCL, 
-                                    group = method, color = method)) +
-      geom_point(size = 7) +
-      geom_errorbar(width = 0.2, size = 2) +
-      theme + 
-      theme(axis.text.x = element_text(angle = 90, hjust = 1, size=45)) +
-      labs(y = "Estimate", title = paste0("Marginal Means for ", contrast), x = "") +
-      theme(legend.position = "right") +
-      scale_x_discrete(labels = function(x) str_wrap(x, width = 20))
-
-      if (length(factors) > 1) {
-        p1 <- p1 + facet_wrap(~ method)
-      }
-
-  } else {
-
-    # do the same thing without method
-   p1 <- ggplot(emm_summary_df, aes(x = factor, y = response, 
-                                   ymin = asymp.LCL, ymax = asymp.UCL)) +
-    geom_point(size = 7) +
-    geom_errorbar(width = 0.2, size = 2) +
-    theme +
-    theme(axis.text.x = element_text(angle = 90, hjust = 1, size=45)) +
-    labs(y = "Estimate", title = paste0("Marginal Means for ", contrast), x = "") +
-    theme(legend.position = "right") +
-    scale_x_discrete(labels = function(x) str_wrap(x, width = 20)) 
- 
-  }
-
-  # Save the summary plot
-  ggsave(file.path(key_dir, paste0(contrast, "_summary_effects.png")), p1, width = 25, height = 15, dpi = 250)
-}
-
-
-plot_continuous_effects <- function(effects_df, key_dir, key) {
-  p2 <- ggplot(effects_df, aes(x = cutoff,
-        y = fit, ymin = lower, ymax = upper,
-        group = method, color = method)) +
-        geom_point(size = 7) +
-        facet_wrap(~ method) +
-      theme +
-      theme(legend.position = "right") +
-      theme(axis.text.x = element_text(angle = 90, hjust = 1, size=45)) +
-      labs(y = "F1", title = "", x = "cutoff") +
-      geom_line(size=2) +
-      geom_ribbon(aes(ymin = lower, ymax = upper, fill = method), alpha = 0.2)
-
-    ggsave(file.path(key_dir, paste0(key, "_method:cutoff_effects.png")), p2, width = 25, height = 15, dpi = 250)
-    }
-  
-
-
-
 run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_var="study", mixed=TRUE, cutoff_ref=0, subsample_ref_emmeans="500", make_plots=TRUE) {
   all_results <- list()
 
@@ -252,10 +189,6 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
                                             subsample_ref_emmeans = subsample_ref_emmeans)
     all_results <- c(all_results, emmeans_results)
 
-    if (make_plots && !is.null(emmeans_results$subsample_ref_emmeans_summary)) {
-      plot_contrasts(emmeans_results$subsample_ref_emmeans_summary, fig_dir, paste0(key, "_subsample_ref"))
-    }
-
     if ("cutoff" %in% colnames(model$frame)) {
       cutoff_grid <- c(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.5, 0.75)
       mc_at <- list(cutoff = if (is.factor(model$frame$cutoff)) as.character(cutoff_grid) else cutoff_grid)
@@ -269,7 +202,6 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
       names(emm_mc_df)[names(emm_mc_df) == "response"] <- "fit"
       names(emm_mc_df)[names(emm_mc_df) == "asymp.LCL"] <- "lower"
       names(emm_mc_df)[names(emm_mc_df) == "asymp.UCL"] <- "upper"
-      if (make_plots) plot_continuous_effects(emm_mc_df, fig_dir, key)
       all_results$method_cutoff_effects <- emm_mc_df %>% mutate(key = key)
     } else {
       message("Skipping cutoff sensitivity emmeans: cutoff was dropped from model (single value in data)")
@@ -277,46 +209,9 @@ run_and_store_model <- function(df, formula, fig_dir, key, type="label", group_v
 
   }
 
-  if (make_plots) plot_model_summary(model_summary = model_summary_coefs, outdir = fig_dir, key = key)
-
   return(all_results)
 }
 
 
 
-plot_model_summary <- function(model_summary, outdir, key) {
-  # Add an FDR < 0.05 column
-  model_summary$`FDR < 0.01` <- model_summary$FDR < 0.01
-  model_summary$`FDR < 0.05` <- model_summary$FDR < 0.05
-  formula <- unique(model_summary$formula)
-  formula_wrapped <- unique(factor(str_wrap(formula, width = 20)))  # Adjust width as needed
-
-  model_summary$term <- model_summary$term %>% gsub("reference"," ", .) %>%
-                                          gsub("method"," ", .)
-  model_summary <- model_summary[order(model_summary$estimate, decreasing=TRUE), ]
-  # Create the base plot
-  p <- ggplot(model_summary, aes(x = estimate, y = reorder(term, estimate), fill = `FDR < 0.01`)) +
-    geom_bar(stat = "identity", show.legend = TRUE) +
-    theme(
-      axis.text.y = element_text(color = "black"),  # Y-axis text
-      axis.text.x = element_text(color = "black"),  # X-axis text
-      axis.title = element_text(size = 25),        # Axis title size
-      plot.title = element_text(size = 25, hjust = 0.5),  # Title size
-      plot.subtitle = element_text(size = 25),      # Subtitle size
-      plot.caption = element_text(size = 25),       # Caption size
-      axis.ticks = element_line(size = 1),          # Axis tick size
-      legend.text = element_text(size = 25),        # Legend text size
-      legend.title = element_text(size = 25)        # Legend title size
-    ) +
-    labs(title = paste(key, " - ", formula_wrapped),
-         x = "Coefficient",
-         y = "Term")
-        
-  # Add error bars
-  p <- p + geom_errorbar(aes(xmin = estimate - 2 * std.error, xmax = estimate + 2 * std.error), width = 0.2)
-
-  # Save the plot to the specified directory
-  ggsave(filename = file.path(outdir, paste0(key, "_", formula, "_lm_coefficients.png")), 
-  plot = p, width = 35, height = max(10, nrow(model_summary) * 0.7))
-}
 

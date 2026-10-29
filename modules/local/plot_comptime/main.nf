@@ -4,7 +4,6 @@ process PLOT_COMPTIME {
     path all_runs_dir
 
     output:
-    path "comptime.png"
     path "comptime_summary.tsv", emit: comptime_summary
     path "traces_combined.tsv.gz", emit: traces
 

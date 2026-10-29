@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Computational performance figure (Supplementary S1).
+"""Computational cost tables (input to Figure S3).
 
 Walks a results tree, reads every Nextflow trace.txt with its sibling
 params.yaml's scalar values attached, then produces:
   - traces_combined.tsv.gz   (intermediate, full per-task records)
   - comptime_summary.tsv     (per-process mean/sd of duration & memory)
-  - comptime.png / comptime.pdf  (two-panel point-and-line figure)
+
+The figure is drawn by bin/standalone/plot_comptime_combined.py from the
+human and mouse comptime_summary.tsv files.
 
 Replaces the previous AGGREGATE_TRACES (Python) + PLOT_COMPTIME (R) split.
 The R version timed out at 24h on the human run because list.files()
@@ -22,12 +24,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
-
-from plot_utils import FULL_WIDTH, STANDARD_HEIGHT, set_pub_style
 
 # -- Constants ---------------------------------------------------------------
 
@@ -62,9 +61,6 @@ STEP_ORDER = ["Ref Processing", "Query Processing", "Embedding", "Prediction"]
 # with one arbitrary subsample_ref, leaving these steps missing from some
 # facets. We pool them across subsample_ref and replicate into every facet.
 REF_INDEPENDENT_STEPS = {"Query Processing"}
-
-# Comptime palette: scVI methods are lumped because they share processes
-COMPTIME_COLORS = {"scVI RF/kNN": "#1f77b4", "Seurat": "#ff7f0e"}
 
 KEYS_TO_DROP = {
     "ref_collections", "ref_keys", "outdir",
@@ -223,147 +219,6 @@ def convert_memory_to_gb(x) -> float:
 
 # -- Plotting ----------------------------------------------------------------
 
-def _short_step(step: str) -> str:
-    """Compact x-tick labels — 'Query Processing' is too wide at 20pt."""
-    return {"Ref Processing": "Ref\nProc.",
-            "Query Processing": "Query\nProc.",
-            "Embedding": "scVI\nEmbed.",
-            "Prediction": "Predict"}.get(step, step)
-
-
-def _draw_methods(ax, panel_stats: pd.DataFrame, mean_col: str, sd_col: str):
-    """Grouped bars on a single facet: one group per pipeline step, one bar per
-    method within the group (color carries method). Bars read more cleanly than
-    lines when the values cluster near zero. scVI has no Ref Processing bar — it
-    uses a pretrained model — so that slot is left empty."""
-    x_pos = {step: i for i, step in enumerate(STEP_ORDER)}
-    methods = list(COMPTIME_COLORS.keys())
-    n = len(methods)
-    width = 0.8 / n
-    for j, method in enumerate(methods):
-        grp = panel_stats[panel_stats["method"] == method]
-        xs, ys, es = [], [], []
-        for step, xi in x_pos.items():
-            row = grp[grp["step"] == step]
-            if row.empty:
-                continue
-            xs.append(xi + (j - (n - 1) / 2) * width)
-            ys.append(float(row[mean_col].iloc[0]))
-            sd = row[sd_col].iloc[0]
-            es.append(float(sd) if pd.notna(sd) else 0.0)
-        if xs:
-            ax.bar(xs, ys, width=width, yerr=es, color=COMPTIME_COLORS[method],
-                   capsize=4, label=method, error_kw={"linewidth": 1.5})
-    ax.set_xticks(list(x_pos.values()))
-    ax.set_xticklabels([_short_step(s) for s in STEP_ORDER])
-    ax.set_xlim(-0.5, len(STEP_ORDER) - 0.5)
-    ax.set_ylim(bottom=0)
-    ax.grid(axis="y", alpha=0.3)
-
-
-def plot_comptime(stats: pd.DataFrame, outdir: str, prefix: str):
-    """Faceted layout: rows = metric (Runtime / Peak RSS), cols = subsample_ref.
-
-    Each cell shows grouped bars: one group per pipeline step, one bar per
-    method. The reader can scan across columns to compare ref-size scaling.
-    Both metrics use the per-step breakdown: runtime (realtime) and peak RSS.
-
-    Falls back to a single 1-column layout if subsample_ref is absent or has
-    only one level."""
-    set_pub_style()
-
-    has_sub = ("subsample_ref" in stats.columns
-               and stats["subsample_ref"].dropna().nunique() > 1)
-    if has_sub:
-        sub_levels = sorted(stats["subsample_ref"].dropna().astype(str).unique(),
-                            key=lambda s: float(s) if s.replace(".", "", 1).isdigit() else s)
-    else:
-        sub_levels = [None]
-
-    n_cols = len(sub_levels)
-    fig_w = max(8, 5.5 * n_cols)
-    fig = plt.figure(figsize=(fig_w, 9), constrained_layout=True)
-    gs = fig.add_gridspec(3, n_cols, height_ratios=[10, 10, 1])
-    legend_ax = fig.add_subplot(gs[2, :])
-    legend_ax.axis("off")
-
-    # Panel A uses *realtime* (task execution time), not *duration*. In Nextflow,
-    # `duration` is submission-to-completion wall time and includes SLURM queue
-    # wait + container staging, a function of cluster load, not the method. The
-    # tiny scVI tasks (MAP_QUERY, RF_PREDICT) spend ~90% of their `duration`
-    # queued, which made scVI's runtime appear *higher* than Seurat's even though
-    # its actual compute is lower. `realtime` is the apples-to-apples metric.
-    #
-    # Panel B is per-step peak RSS. scVI's query-mapping step (~1.85 GB) is
-    # heavier than Seurat's query step (~0.78 GB) because of the Python/torch
-    # baseline, but Seurat's reference-processing step scales to ~8.9 GB at
-    # ref=500 — both facts are real and visible in the per-step view.
-    metrics = [
-        ("mean_realtime", "sd_realtime", "Execution time (hours)", "A. Runtime"),
-        ("mean_memory",   "sd_memory",   "Peak RSS (GB)",          "B. Peak Resident Memory"),
-    ]
-
-    # Build axes with sharey within each row so columns are directly comparable
-    axes_grid: list[list] = []
-    for r, (mean_col, sd_col, ylabel, row_title) in enumerate(metrics):
-        row = []
-        share_with = None
-        for c, lvl in enumerate(sub_levels):
-            ax = fig.add_subplot(gs[r, c], sharey=share_with)
-            row.append(ax)
-            share_with = share_with or ax
-
-            panel = stats if lvl is None else stats[stats["subsample_ref"].astype(str) == lvl]
-            _draw_methods(ax, panel, mean_col, sd_col)
-
-            if c == 0:
-                ax.set_ylabel(ylabel)
-            else:
-                plt.setp(ax.get_yticklabels(), visible=False)
-
-            # Column header on top row only
-            if r == 0 and lvl is not None:
-                ax.set_title(f"ref = {lvl}", fontsize=20, fontweight="bold", pad=10)
-
-        # Set row-wide y-limits explicitly: max(mean+sd) across all panels +15%.
-        # Matplotlib's autoscale doesn't always pick this up correctly with
-        # sharey when data is added panel-by-panel, leading to clipped points.
-        row_max = 0.0
-        for c, lvl in enumerate(sub_levels):
-            panel = stats if lvl is None else stats[stats["subsample_ref"].astype(str) == lvl]
-            if panel.empty:
-                continue
-            tops = (panel[mean_col].fillna(0) + panel[sd_col].fillna(0)).max()
-            row_max = max(row_max, tops if pd.notna(tops) else 0.0)
-        if row_max > 0:
-            row[0].set_ylim(0, row_max * 1.15)
-
-        # Row title above the leftmost panel
-        row[0].annotate(row_title, xy=(0, 1), xycoords="axes fraction",
-                        xytext=(-90, 35), textcoords="offset points",
-                        fontsize=22, fontweight="bold",
-                        ha="left", va="bottom", annotation_clip=False)
-        axes_grid.append(row)
-
-    # Single shared legend in the reserved bottom row
-    handles, labels = [], []
-    for row in axes_grid:
-        for ax in row:
-            for h, l in zip(*ax.get_legend_handles_labels()):
-                if l not in labels:
-                    handles.append(h)
-                    labels.append(l)
-    if handles:
-        legend_ax.legend(handles, labels, loc="center",
-                         ncol=min(len(handles), 3), frameon=False)
-
-    png = os.path.join(outdir, f"{prefix}.png")
-    fig.savefig(png, dpi=300, facecolor="white")
-    plt.close(fig)
-    print(f"Saved {png}", flush=True)
-
-# -- Main --------------------------------------------------------------------
-
 def summarise(reports: pd.DataFrame) -> pd.DataFrame:
     # Rows are already filtered to status=COMPLETED and to relevant processes
     # in load_one(); no need to refilter here.
@@ -447,7 +302,6 @@ def main():
     print(f"Wrote summary: {summary_path} ({len(stats)} rows)", flush=True)
     print(stats.to_string(index=False))
 
-    plot_comptime(stats, args.outdir, args.output_prefix)
     print("Done!", flush=True)
 
 

@@ -51,41 +51,6 @@ def make_stable_colors(color_mapping_df):
     return subclass_colors
     
     
-def plot_line(df, x, y, hue, col, style, title, xlabel, ylabel, save_path):
-    # set global fontsize
-    plt.rcParams.update({'font.size': 14})  # Set default font size for all plot elements
-    
-    all_levels = df[hue].unique()
-    
-    colors = {subclass: color for subclass, color in zip(all_levels, sns.hls_palette(len(all_levels)))}
-
-    # change figure size
-    plt.figure(figsize=(22, 10))
-    g = sns.relplot(
-        data=df, x=x, y=y,
-        col=col, hue=hue, style=style, palette=colors,
-        kind="line", height=4, aspect=0.75, legend="full"  # Adjust figure size
-    )
-   # title = ""
-    #title.replace("_", " ").title()  # Capitalize and substitute "_" with " " 
-    g.figure.suptitle("", y=1, x = 0.5)  # Add title above plots
-    g.set_axis_labels(xlabel, ylabel)  # Set axis labels
-
-    g.set(xticks=[0,0.25,0.5,0.75])
-    # set xtick fontsize
-    # Rotate x-tick labels for better visibility
-    for ax in g.axes.flat:
-        plt.setp(ax.get_xticklabels(), rotation=45, ha="right", fontsize =12)  # Rotate 45 degrees and align
-    
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    # make legend fontzie smaller
-    plt.setp(g._legend.get_texts(), fontsize=12)  # Adjust legend font size
-    
-   # plt.tight_layout()
-    plt.savefig(save_path, bbox_inches="tight")
-
-
 def plot_score_by_celltype(label_results, levels, color_mapping_df, mapping_df, 
                            outdir="label_f1_plots", level="global", score_col="f1_score", subclass_col = "subclass"):
     os.makedirs(outdir, exist_ok=True)
@@ -173,9 +138,7 @@ def main():
 
     args = parse_arguments()
     # Pre-cast core columns at read time so the full label_results frame
-    # does not have to materialize as object/float64 first. Skip
-    # query_region/ref_region — the categories loop below relies on those
-    # being object dtype to apply str.replace.
+    # does not have to materialize as object/float64 first.
     NUMERIC_DTYPES = {
         c: "float32" for c in [
             "f1_score", "precision", "recall", "accuracy",
@@ -237,13 +200,6 @@ def main():
             sample_results[factor] = sample_results[factor].astype('float32')
         if factor in label_results.columns:
             label_results[factor] = label_results[factor].astype('float32')
-   
-    if organism == "homo_sapiens":
-        categories = ['reference', 'ref_split', 'study', 'region_match', 'disease_state', 
-                    'dev_stage', 'sex', 'query_region', 'ref_region', 'subsample_ref']
-    if organism == "mus_musculus":
-       categories = ['reference', 'ref_split', 'study', 'region_match', 'treatment', 
-                    'age', 'sex', 'query_region', 'ref_region', 'subsample_ref','genotype','strain'] 
 
 
 #--------plot label vs cutoff-------------
@@ -268,30 +224,6 @@ def main():
 
     save_label_cutoff_summary(label_results, outdir="label_f1_plots")
 
-    #-----------------plot weighted f1 score-------------------
-    parent = "macro_f1_plots"
-    os.makedirs(parent, exist_ok=True)
-    for key_value in sample_results["key"].unique():
-        
-        outdir = os.path.join(parent, key_value)
-        os.makedirs(outdir, exist_ok=True)
-        weighted_subset = sample_results[sample_results["key"] == key_value]
-        # Convert the relevant categories into a long format for faceting
 
-        
-        # replace acce "_" with " " for all category
-        # capitalize all strings
-        for category in categories:
-            if weighted_subset[category].dtype == "object":
-                weighted_subset[category] = weighted_subset[category].str.replace("_", " ")
-
-        plot_line(weighted_subset, x="cutoff", y="macro_f1", col="method", hue="reference", xlabel="Cutoff", style=None,
-                  ylabel="Macro F1", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_macro_f1_score_ref.png"))
-
-        plot_line(weighted_subset, x="cutoff", y="macro_f1", col="method", hue="study", style=None, xlabel="Cutoff",
-                  ylabel="Macro F1", title=f"{key_value}", save_path=os.path.join(outdir,f"{key_value}_macro_f1_score_query.png"))
-
-
-                                              
 if __name__ == "__main__":
     main()
