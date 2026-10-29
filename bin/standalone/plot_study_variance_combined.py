@@ -38,25 +38,14 @@ _ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets
 DEFAULT_HS_CENSUS = os.path.join(_ASSETS, "census_map_human.tsv")
 DEFAULT_MM_CENSUS = os.path.join(_ASSETS, "census_map_mouse_author.tsv")
 
-# Same family hues as Figure 3 (plot_celltype_figure.R); none reuses a classifier colour
-FAMILY_COLORS = {
-    "GABAergic":                 "#CC79A7",
-    "Glutamatergic":             "#882255",
-    "Cortical glutamatergic":    "#882255",
-    "Hippocampal glutamatergic": "#DDCC77",
-    "Cajal-Retzius cell":        "#999933",
-    "Astrocyte":                 "#D55E00",
-    "Oligodendrocyte":           "#8C2D04",
-    "OPC":                       "#F4A582",
-    "Vascular":                  "#7F7F7F",
-    "Microglia":                 "#332288",
-    "CNS macrophage":            "#332288",
-    "Neural stem cell":          "#000000",
-    "Hippocampal neuron":        "#DDCC77",
-    "Leukocyte":                 "#332288",
-    "Neuron":                    "#BBBBBB",
-    "Non-neuron":                "#999999",
-}
+# Family colours from the shared manuscript palette (level "family"), as Figure 3
+PALETTE_TSV = "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+_pal = pd.read_csv(PALETTE_TSV, sep="\t", comment=None)
+FAMILY_COLORS = dict(zip(_pal.loc[_pal.level == "family", "label"], _pal.loc[_pal.level == "family", "hex"]))
+for _k, _v in {"Leukocyte": "Immune", "Hippocampal neuron": "Hippocampal glutamatergic"}.items():
+    FAMILY_COLORS.setdefault(_k, FAMILY_COLORS[_v])
+FAMILY_COLORS.setdefault("Neuron", "#BBBBBB")
+FAMILY_COLORS.setdefault("Non-neuron", "#999999")
 
 
 def load_family_map(census_path: str) -> dict:

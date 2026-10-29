@@ -59,14 +59,12 @@ METHODS      <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat")
 ORG_SHAPES   <- c(Human = 16, Mouse = 17)
 ORG_LINES    <- c(Human = "solid", Mouse = "22")
 FAMILY_GROUP <- c(Microglia = "Immune", `CNS macrophage` = "Immune", Leukocyte = "Immune")
-# Family hues avoid the classifier colours (RF #0072B2, kNN #E69F00, Seurat #009E73).
-# Glutamatergic wine and GABAergic pink as Figure 1; mouse split families (Yao et al. 2021):
-# cortical wine, hippocampal sand, Cajal-Retzius olive; glia in vermillion shades.
-FAMILY_COLS  <- c(Glutamatergic = "#882255", `Cortical glutamatergic` = "#882255",
-                  `Hippocampal glutamatergic` = "#DDCC77", `Cajal-Retzius cell` = "#999933",
-                  GABAergic = "#CC79A7", Astrocyte = "#D55E00",
-                  Oligodendrocyte = "#8C2D04", OPC = "#F4A582", Immune = "#332288",
-                  Vascular = "#7F7F7F", `Neural stem cell` = "#000000", Other = "#D9D9D9")
+# Family colours from the shared manuscript palette (level "family"); "Other" (labels
+# with no family in the census map) stays light grey
+PALETTE_TSV  <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+.pal         <- read.delim(PALETTE_TSV, comment.char = "")
+.pal         <- .pal[.pal$level == "family", ]
+FAMILY_COLS  <- c(setNames(.pal$hex, .pal$label), Other = "#D9D9D9")
 PT <- list(text = 10, title = 12, tag = 14)
 
 label_file <- function(d) file.path(d, "aggregated_results/files/label_results.tsv.gz")
@@ -246,7 +244,7 @@ fig <- ra[[1]] + ra[[2]] + ra[[3]] + rb[[1]] + rb[[2]] + rb[[3]] + guide_area() 
 png_path <- file.path(a$outdir, paste0(a$prefix, ".png"))
 ggsave(png_path, fig, width = 183 / 25.4, height = 9.4, dpi = 600, bg = "white")
 
-inputs <- c(label_file(a$hs_dir), label_file(a$mm_dir), hs_map, a$mm_map)
+inputs <- c(label_file(a$hs_dir), label_file(a$mm_dir), hs_map, a$mm_map, PALETTE_TSV)
 write_json(list(
   script = "bin/standalone/plot_celltype_figure.R",
   git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA),

@@ -41,8 +41,13 @@ library(patchwork)
 ORGANISMS          <- c("Human", "Mouse")
 ORGANISM_LINETYPES <- c(Human = "solid", Mouse = "22")
 ORGANISM_SHAPES    <- c(Human = 16, Mouse = 17)
-# Manuscript classifier palette (Okabe-Ito); colour encodes the classifier in every figure
-METHOD_COLORS    <- c(scvi_rf = "#0072B2", scvi_knn = "#E69F00", seurat = "#009E73", scvi = "#0072B2")
+# Classifier colours from the shared manuscript palette (level "classifier");
+# colour encodes the classifier in every figure
+PALETTE_TSV <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+PALETTE     <- read.delim(PALETTE_TSV, comment.char = "")
+.cls        <- setNames(PALETTE$hex[PALETTE$level == "classifier"], PALETTE$label[PALETTE$level == "classifier"])
+METHOD_COLORS <- c(scvi_rf = .cls[["scVI RF"]], scvi_knn = .cls[["scVI kNN"]], seurat = .cls[["Seurat"]],
+                   scvi = .cls[["scVI RF"]])
 NEUTRAL          <- "black"   # panels with no classifier dimension
 METHOD_NAMES     <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat", scvi = "scVI")
 # Must match each organism's subsample_ref_emmeans (params.hs.json / params.mm.json)
@@ -1204,7 +1209,7 @@ main <- function() {
         ins <- unique(unlist(lapply(orgs, function(o) c(o$cutoff, o$reference, o$method,
                                                          o$factors, o$factor_est, o$ref_est,
                                                          o$coefs))))
-        ins <- ins[file.exists(ins)]
+        ins <- c(ins[file.exists(ins)], PALETTE_TSV)
         jsonlite::write_json(list(
           script = "bin/plot_combined_figures.R --composite --print",
           git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA),
