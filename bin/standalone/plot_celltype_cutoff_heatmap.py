@@ -5,16 +5,17 @@ One heatmap block per organism, side by side and sharing the F1 colour scale:
   rows     subclass-level cell types, grouped by family (colour strip, palette order)
            and ordered within family by mean F1 at cutoff 0 over the three classifiers
   columns  classifier x confidence cutoff (8 cutoffs per classifier, equally spaced)
-  fill     mean F1 over query samples
+  fill     mean F1 over query samples, each sample first averaged over every
+           reference and reference subsample size
   right    median author-labelled cells of the type per sample (bar, log scale) and
            the number of samples that contain the type (n)
 
-Slice (the production setting the current Figure 3 uses for its support statistics):
-subclass key, reference "whole cortex", reference subsample 500 cells per type for
-human and 100 for mouse, all three classifiers, labels with support > 0.
-
-The current Figure 3 heatmap instead averages over every reference and reference size;
-this draft fixes both to show the cutoff effect alone.
+Averaging (the rule of the current Figure 3 heatmap): subclass key, all three
+classifiers, labels with support > 0 in the sample. Each sample x subclass x
+classifier x cutoff F1 is the mean over every reference and reference subsample size
+(human 11 references, mouse 4; sizes 50, 100 and 500 cells per type), then the cell
+shows the mean over samples. NaN F1 (subclass absent from a reference) is dropped
+before averaging, so a subclass is averaged only over the references that contain it.
 
 check_layout() verifies text sizes (>= 10 pt, axis titles >= 12, panel letters >= 14),
 page bounds and text overlaps on the rendered figure and refuses to save on failure.
@@ -25,8 +26,8 @@ Run from the repo root (reads ~300 MB gzipped TSV, about one minute):
     --mm_dir 2024-07-01/mus_musculus_split_taxonomy/100/dataset_id/SCT/gap_false \
     --outdir combined_orgs/split_taxonomy
 
-Outputs (outdir): celltype_cutoff_heatmap.png, celltype_cutoff_f1.tsv,
-celltype_cutoff_layout_qa.json, manifest_celltype_cutoff_figure.json.
+Outputs (outdir): <prefix>.png, <prefix>_f1.tsv, <prefix>_layout_qa.json and
+manifest_<prefix>.json, prefix celltype_cutoff_heatmap.
 """
 import argparse
 import datetime as dt
@@ -81,15 +82,19 @@ def family_map(path):
     return dict(zip(fam["label"], fam["family"]))
 
 
-def load(run_dir, org, size, reference, key, fmap):
+def load(run_dir, org, key, fmap):
+    """Per sample x subclass x method x cutoff, F1 averaged over references and sizes."""
     path = os.path.join(run_dir, "aggregated_results/files/label_results.tsv.gz")
     t = pcsv.read_csv(path, parse_options=pcsv.ParseOptions(delimiter="\t"),
                       convert_options=pcsv.ConvertOptions(include_columns=COLS))
-    mask = pc.and_(pc.and_(pc.equal(t["key"], key), pc.equal(t["reference"], reference)),
-                   pc.and_(pc.equal(t["subsample_ref"], size), pc.greater(t["support"], 0)))
-    x = t.filter(mask).to_pandas()
-    n_nan = int(x["f1_score"].isna().sum())
+    x = t.filter(pc.and_(pc.equal(t["key"], key), pc.greater(t["support"], 0))).to_pandas()
+    n_nan = {"rows": len(x), "nan_f1_dropped": int(x["f1_score"].isna().sum()),
+             "references": int(x["reference"].nunique()),
+             "subsample_ref": sorted(int(v) for v in x["subsample_ref"].unique())}
     x = x.dropna(subset=["f1_score"])
+    x = (x.groupby(["query", "label", "method", "cutoff"])
+         .agg(f1_score=("f1_score", "mean"), support=("support", "first"),
+              n_ref_settings=("f1_score", "size")).reset_index())
     x["organism"] = org
     x["family"] = x["label"].map(fmap).fillna("Other")
     return x, path, n_nan
@@ -143,9 +148,6 @@ def main():
     p.add_argument("--mm_dir", required=True)
     p.add_argument("--hs_map", default=None)
     p.add_argument("--mm_map", default="assets/census_map_mouse_author.tsv")
-    p.add_argument("--hs_subsample_ref", type=int, default=500)
-    p.add_argument("--mm_subsample_ref", type=int, default=100)
-    p.add_argument("--reference", default="whole cortex")
     p.add_argument("--key", default="subclass")
     p.add_argument("--width_mm", type=float, default=183)
     p.add_argument("--outdir", default="combined_orgs/split_taxonomy")
@@ -161,11 +163,11 @@ def main():
     fam_order = list(fam_pal.label) + ["Other"]
     meth_col = dict(zip(pal[pal.level == "classifier"].label, pal[pal.level == "classifier"].hex))
 
-    hs, hs_path, hs_nan = load(a.hs_dir, "Human", a.hs_subsample_ref, a.reference, a.key, family_map(hs_map))
-    mm, mm_path, mm_nan = load(a.mm_dir, "Mouse", a.mm_subsample_ref, a.reference, a.key, family_map(a.mm_map))
+    hs, hs_path, hs_nan = load(a.hs_dir, "Human", a.key, family_map(hs_map))
+    mm, mm_path, mm_nan = load(a.mm_dir, "Mouse", a.key, family_map(a.mm_map))
     s = summarise(pd.concat([hs, mm]))
     s.sort_values(["organism", "family", "label", "method", "cutoff"]).to_csv(
-        os.path.join(a.outdir, "celltype_cutoff_f1.tsv"), sep="\t", index=False, float_format="%.4g")
+        os.path.join(a.outdir, a.prefix + "_f1.tsv"), sep="\t", index=False, float_format="%.4g")
     cutoffs = sorted(s.cutoff.unique())
     nc = len(cutoffs)
     n_query = {"Human": hs["query"].nunique(), "Mouse": mm["query"].nunique()}
@@ -309,7 +311,7 @@ def main():
         fig.text((cx + 3.6) / W, 1 - (cy + 1.5) / H, SHORT.get(f, f), fontsize=TXT, va="center")
 
     qa = check_layout(fig, letters, titles)
-    with open(os.path.join(a.outdir, "celltype_cutoff_layout_qa.json"), "w") as fh:
+    with open(os.path.join(a.outdir, a.prefix + "_layout_qa.json"), "w") as fh:
         json.dump(qa, fh, indent=2)
     png = os.path.join(a.outdir, a.prefix + ".png")
     if qa["failures"]:
@@ -324,7 +326,7 @@ def main():
         "run_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "data_version": "census 2024-07-01", "settings": vars(a) | {"hs_map": hs_map},
         "size_mm": [W, round(H, 1)], "cell_width_mm": round(col, 2),
-        "n_query_samples": n_query, "excluded_nan_f1": {"Human": hs_nan, "Mouse": mm_nan},
+        "n_query_samples": n_query, "load": {"Human": hs_nan, "Mouse": mm_nan},
         "n_celltypes": {o: len(b["labs"]) for o, b in blocks.items()},
         "inputs": {f: {"sha256": sha256(f),
                        "mtime": dt.datetime.fromtimestamp(os.path.getmtime(f)).isoformat()}
@@ -333,7 +335,7 @@ def main():
     }
     with open(os.path.join(a.outdir, "manifest_" + a.prefix + ".json"), "w") as fh:
         json.dump(manifest, fh, indent=2)
-    print(f"wrote {png} ({W} x {H:.0f} mm, cells {col:.2f} mm); NaN F1 dropped {hs_nan}/{mm_nan}")
+    print(f"wrote {png} ({W} x {H:.0f} mm, cells {col:.2f} mm); load {hs_nan} {mm_nan}")
 
 
 if __name__ == "__main__":
