@@ -8,14 +8,10 @@ include { ADD_PARAMS             } from "$projectDir/modules/local/add_params/ma
 include { AGGREGATE_RESULTS      } from "$projectDir/modules/local/aggregate_results/main"
 include { PLOT_CUTOFF            } from "$projectDir/modules/local/plot_cutoff/main"
 include { PLOT_COMPTIME          } from "$projectDir/modules/local/plot_comptime/main"
-include { PLOT_F1_DISTRIBUTIONS  } from "$projectDir/modules/local/plot_f1_distributions/main"
 include { MODEL_EVAL_AGGREGATED  } from "$projectDir/modules/local/model_eval_aggregated/main"
-include { PLOT_PUB_FIGURES       } from "$projectDir/modules/local/plot_pub_figures/main"
 include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadata/main"
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
-include { PLOT_ASSAY_EXPLORATION  } from "$projectDir/modules/local/plot_assay_exploration/main"
 include { STUDY_VARIANCE          } from "$projectDir/modules/local/study_variance/main"
-include { PLOT_CELLTYPE_WINNERS   } from "$projectDir/modules/local/plot_celltype_winners/main"
 include { PLOT_CONFIG_RANKING     } from "$projectDir/modules/local/plot_config_ranking/main"
 
 /*
@@ -89,11 +85,6 @@ workflow EVALUATION_SUMMARY {
         //
         MODEL_ASSAY_EFFECTS(ch_sample_results)
 
-        //
-        // MODULE: Plot assay exploration (mouse only)
-        //
-        PLOT_ASSAY_EXPLORATION(ch_sample_results, MODEL_ASSAY_EFFECTS.out.contrasts)
-
     } else {
         ch_sample_results = AGGREGATE_RESULTS.out.sample_results_aggregated
         ch_label_results  = AGGREGATE_RESULTS.out.label_results_aggregated
@@ -107,19 +98,9 @@ workflow EVALUATION_SUMMARY {
     }
 
     //
-    // MODULE: Plot F1 score distributions (macro and per-label)
-    //
-    PLOT_F1_DISTRIBUTIONS(ch_sample_results, ch_label_results)
-
-    //
     // MODULE: Compute between-study variance per cell type
     //
     STUDY_VARIANCE(ch_label_results)
-
-    //
-    // MODULE: Per cell type F1 by classifier, best classifier marked
-    //
-    PLOT_CELLTYPE_WINNERS(ch_label_results)
 
     //
     // MODULE: Rank method x reference x cutoff configs by mean macro F1 across studies
@@ -136,26 +117,6 @@ workflow EVALUATION_SUMMARY {
     //
     if (!params.skip_modeling) {
         MODEL_EVAL_AGGREGATED(ch_sample_results)
-
-        // Combined files now contain all keys with a 'key' column
-        ch_cutoff_effects      = MODEL_EVAL_AGGREGATED.out.cutoff_effects.ifEmpty(file('NO_FILE'))
-        ch_reference_emmeans   = MODEL_EVAL_AGGREGATED.out.reference_method_emmeans
-        ch_method_emmeans      = MODEL_EVAL_AGGREGATED.out.method_emmeans
-        ch_all_emmeans_summary = MODEL_EVAL_AGGREGATED.out.all_emmeans_summary
-        ch_model_coefs         = MODEL_EVAL_AGGREGATED.out.model_coefs
-
-        //
-        // MODULE: Generate publication figures
-        //
-        // Note: Combined files contain all keys - filtering by key happens in R script
-        PLOT_PUB_FIGURES(
-            ch_sample_results,
-            ch_cutoff_effects,
-            ch_reference_emmeans,
-            ch_method_emmeans,
-            ch_all_emmeans_summary,
-            ch_model_coefs
-        )
     }
 
 }
