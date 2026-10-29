@@ -261,7 +261,7 @@ def main():
                                     clip_on=False))
             xh += nc * col + (FGAP if j < 2 else 0)
         xt = fig.text((xs + STRIP + GAP + (xh - xs - STRIP - GAP) / 2) / W, 1 - (TOP + h + 5.5) / H,
-                      "Confidence cutoff", fontsize=AX, ha="center", va="top")
+                      "Confidence threshold", fontsize=AX, ha="center", va="top")
         titles.add(id(xt))
         # support: median cells per sample (log bar) and n samples
         xb = xh + GAP

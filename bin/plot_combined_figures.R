@@ -96,7 +96,7 @@ REFERENCE_ABBREVS <- c(
   "Single-cell RNA-seq for all cortical  hippocampal regions 10x"          = "Ctx & Hippo (10x)",
   "Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4" = "Ctx & Hippo (SS v4)",
   # Shared
-  "whole cortex"                                                   = "Whole cortex"   # as in the text and Figure S2
+  "whole cortex"                                                   = "Aggregated"     # as in the text and Figure S2
 )
 
 # -- Theme --------------------------------------------------------------------
@@ -194,9 +194,9 @@ create_panel_a <- function(cutoff_data) {
   if (nrow(cutoff_data) == 0) {
     return(
       ggplot() +
-        annotate("text", x = 0.5, y = 0.5, label = "Cutoff sensitivity\nnot available",
+        annotate("text", x = 0.5, y = 0.5, label = "Threshold sensitivity\nnot available",
                  colour = "gray", size = 4) +
-        labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
+        labs(x = "Confidence Threshold", y = "Estimated F1 Score") +
         pub_theme()
     )
   }
@@ -214,7 +214,7 @@ create_panel_a <- function(cutoff_data) {
     method_org_scales() +
     scale_y_continuous(limits = c(0, 1)) +
     scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75)) +
-    labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
+    labs(x = "Confidence Threshold", y = "Estimated F1 Score") +
     pub_theme()
 }
 
@@ -482,7 +482,7 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
         predictor = case_when(
           str_starts(term, "reference")                                      ~ "Reference",
           str_starts(term, "method")                                        ~ "Method",
-          term == "cutoff"                                                   ~ "Cutoff",
+          term == "cutoff"                                                   ~ "Threshold",
           str_starts(term, "subsample_ref")                                 ~ "Subsampling",
           str_starts(term, "sex")                                           ~ "Sex",
           str_starts(term, "disease_state") | str_starts(term, "treatment") ~ "Disease/Treatment",
@@ -1066,7 +1066,7 @@ assemble_print <- function(p_a, p_b, p_c, p_e, p_d) {
                legend.key.width = unit(9, "mm"), legend.spacing.x = unit(1.5, "mm"))
   p_a <- p_a +
     scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75), labels = c("0", "0.25", "0.5", "0.75")) +
-    labs(x = "Cutoff", y = "Estimated F1") +
+    labs(x = "Threshold", y = "Estimated F1") +
     guides(colour   = guide_legend(order = 1, nrow = 1,
                                    override.aes = list(linewidth = 1, linetype = "solid", shape = NA)),
            linetype = guide_legend(order = 2, nrow = 1, override.aes = list(linewidth = 0.7, colour = "black")),

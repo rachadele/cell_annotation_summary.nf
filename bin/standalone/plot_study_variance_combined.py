@@ -12,10 +12,14 @@ One block per organism, side by side and sharing the F1 axis:
           within each organism; same marker for all studies, small vertical and horizontal jitter)
   box     spread of the study means (median, quartiles, whiskers to 1.5 IQR)
   right   number of studies that contain the cell type (n)
+  top row "All cell types (macro F1)": each study's subclass macro F1 (mean over its query
+          samples, from sample_results.tsv.gz) with the same colours and box
 
-Configuration (final production setting): scVI random forest, reference "whole cortex",
-500 reference cells per type, confidence cutoff 0, subclass key, labels with support > 0.
-Per-study means equal those in study_variance/study_variance_summary.tsv for that setting.
+Configuration (final production setting): scVI random forest, aggregated reference
+("whole cortex" in the results files), 500 reference cells per type, confidence threshold 0,
+subclass key, labels with support > 0. Per-study means equal those in
+study_variance/study_variance_summary.tsv for that setting. The manifest records the macro F1
+mean and SD across query samples at this configuration (final_config_macro_f1).
 
 Run from the repo root:
   /home/rschwartz/anaconda3/envs/scanpyenv/bin/python bin/standalone/plot_study_variance_combined.py \
@@ -23,7 +27,7 @@ Run from the repo root:
     --mm_dir 2024-07-01/mus_musculus_split_taxonomy/100/dataset_id/SCT/gap_false \
     --outdir combined_orgs/split_taxonomy
 
-Outputs (outdir): <prefix>.png, <prefix>_points.tsv, <prefix>_layout_qa.json,
+Outputs (outdir): <prefix>.png, <prefix>_points.tsv, <prefix>_macro_points.tsv, <prefix>_layout_qa.json,
 manifest_<prefix>.json; prefix study_variance_production. The manifest records the minimum
 pairwise CIEDE2000 colour difference among each organism's study colours under normal vision
 and simulated protanopia, deuteranopia and tritanopia (Machado et al. 2009, severity 1).
@@ -49,6 +53,7 @@ import pyarrow.csv as pcsv  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
 
+ALL_ROW, ALL_LABEL = "__all__", "All cell types (macro F1)"
 COLS = ["query", "study", "reference", "label", "f1_score", "support", "key", "cutoff",
         "method", "subsample_ref"]
 # Machado et al. (2009) colour-vision-deficiency matrices, severity 1, linear RGB.
@@ -90,7 +95,17 @@ def load(run_dir, org, a, fmap):
            .agg(mean_f1=("f1_score", "mean"), n_query=("query", "nunique")).reset_index())
     pts["organism"] = org
     pts["family"] = pts["label"].map(fmap).fillna("Other")
-    return pts, path, n_query
+    spath = os.path.join(run_dir, "aggregated_results/files/sample_results.tsv.gz")
+    s = pd.read_csv(spath, sep="\t", usecols=["query", "study", "reference", "macro_f1", "key",
+                                              "cutoff", "method", "subsample_ref"])
+    s = s[(s.key == a.key) & (s.reference == a.reference) & (s.method == a.method)
+          & (s.cutoff == a.cutoff) & (s.subsample_ref == a.subsample_ref)].dropna(subset=["macro_f1"])
+    s["study"] = s["study"].str.split().str[0]
+    macro = (s.groupby("study").agg(mean_f1=("macro_f1", "mean"), n_query=("query", "nunique"))
+             .reset_index().assign(organism=org))
+    overall = {"mean": round(float(s.macro_f1.mean()), 4), "sd": round(float(s.macro_f1.std()), 4),
+               "n_query": int(s["query"].nunique()), "n_studies": int(s.study.nunique())}
+    return pts, path, n_query, macro, overall, spath
 
 
 def main():
@@ -121,8 +136,10 @@ def main():
     st_pal = pal[pal.level == "study"]
     study_colors = list(st_pal.sort_values("label", key=lambda v: v.astype(int)).hex)
 
-    hs, hs_path, nq_hs = load(a.hs_dir, "Human", a, family_map(hs_map))
-    mm, mm_path, nq_mm = load(a.mm_dir, "Mouse", a, family_map(a.mm_map))
+    hs, hs_path, nq_hs, hs_mac, hs_all, hs_spath = load(a.hs_dir, "Human", a, family_map(hs_map))
+    mm, mm_path, nq_mm, mm_mac, mm_all, mm_spath = load(a.mm_dir, "Mouse", a, family_map(a.mm_map))
+    macro = {"Human": hs_mac, "Mouse": mm_mac}
+    overall = {"Human": hs_all, "Mouse": mm_all}
     pts = pd.concat([hs, mm])
     order = pd.read_csv(a.order_tsv, sep="\t")
 
@@ -134,14 +151,19 @@ def main():
         missing = set(d.label) - set(labs)
         if missing:
             sys.exit(f"{org}: labels missing from {a.order_tsv}: {sorted(missing)}")
-        studies = sorted(d.study.unique())
+        studies = sorted(set(d.study) | set(macro[org].study))
         if len(studies) > len(study_colors):
             sys.exit(f"{org}: {len(studies)} studies, only {len(study_colors)} study colours")
         style = {s: study_colors[i] for i, s in enumerate(studies)}
-        blocks[org] = dict(d=d, labs=[k[0] for k in keep], fams=[k[1] for k in keep],
+        # summary row first: each study's macro F1 at this configuration
+        mac = macro[org].assign(label=ALL_ROW)
+        blocks[org] = dict(d=pd.concat([mac, d]), labs=[ALL_ROW] + [k[0] for k in keep],
+                           fams=[None] + [k[1] for k in keep],
                            studies=studies, style=style, n_query=n_q)
     pts.sort_values(["organism", "family", "label", "study"]).to_csv(
         os.path.join(a.outdir, a.prefix + "_points.tsv"), sep="\t", index=False, float_format="%.4g")
+    pd.concat(macro.values()).to_csv(os.path.join(a.outdir, a.prefix + "_macro_points.tsv"),
+                                     sep="\t", index=False, float_format="%.4g")
 
     # ---- layout in mm --------------------------------------------------------
     probe = plt.figure()
@@ -151,7 +173,7 @@ def main():
         return probe.text(0, 0, txt, fontsize=size).get_window_extent(rr).width / probe.dpi * 25.4
 
     for b in blocks.values():
-        b["disp"] = [SHORT.get(l, l) for l in b["labs"]]
+        b["disp"] = [ALL_LABEL if l == ALL_ROW else SHORT.get(l, l) for l in b["labs"]]
         b["lab_w"] = max(text_mm(l) for l in b["disp"]) + 1.0
     n_w = text_mm("00") + 1.5
     plt.close(probe)
@@ -187,6 +209,8 @@ def main():
         xs = x0 + b["lab_w"]
         ax = ax_at(xs, TOP, STRIP, h)
         for i, f in enumerate(b["fams"]):
+            if f is None:
+                continue
             ax.add_patch(Rectangle((0, i), 1, 1, color=fam_col[f], lw=0))
         ax.set_xlim(0, 1); ax.set_ylim(n, 0)
         ax.set_xticks([]); ax.set_yticks(np.arange(n) + 0.5, b["disp"])
@@ -204,7 +228,7 @@ def main():
         axp = ax_at(xp, TOP, plot_w, h)
         bounds = [i for i in range(1, n) if b["fams"][i] != b["fams"][i - 1]]
         for bd in bounds:
-            axp.axhline(bd, color="#BBBBBB", lw=0.6)
+            axp.axhline(bd, color="#555555" if bd == 1 else "#BBBBBB", lw=0.9 if bd == 1 else 0.6)
         for xv in (0.25, 0.5, 0.75):
             axp.axvline(xv, color="#E5E5E5", lw=0.5, zorder=0)
         vals = [b["d"].loc[b["d"].label == l, "mean_f1"].values for l in b["labs"]]
@@ -265,7 +289,7 @@ def main():
         sys.exit("layout QA failed:\n  " + "\n  ".join(qa["failures"]))
     fig.savefig(png, dpi=300, facecolor="white")
 
-    inputs = [hs_path, mm_path, hs_map, a.mm_map, a.order_tsv, PALETTE_TSV]
+    inputs = [hs_path, mm_path, hs_spath, mm_spath, hs_map, a.mm_map, a.order_tsv, PALETTE_TSV]
     git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     sd = pts.groupby(["organism", "label"]).mean_f1.agg(["std", "count"]).reset_index()
     manifest = {
@@ -274,6 +298,7 @@ def main():
         "data_version": "census 2024-07-01", "settings": vars(a) | {"hs_map": hs_map},
         "size_mm": [W, round(H, 1)],
         "n_query_samples": {o: b["n_query"] for o, b in blocks.items()},
+        "final_config_macro_f1": overall,
         "n_studies": {o: len(b["studies"]) for o, b in blocks.items()},
         "n_celltypes": {o: len(b["labs"]) for o, b in blocks.items()},
         "study_colors": {o: b["style"] for o, b in blocks.items()},
