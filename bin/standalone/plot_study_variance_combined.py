@@ -216,7 +216,7 @@ def main():
             ds = b["d"][b["d"].study == s]
             yy = np.array([b["labs"].index(l) for l in ds.label]) + 0.5 + rng.uniform(-0.25, 0.25, len(ds))
             xx = ds.mean_f1 + rng.uniform(-0.012, 0.012, len(ds))
-            axp.scatter(xx, yy, s=30, marker="o", color=b["style"][s], edgecolor="#222222",
+            axp.scatter(xx, yy, s=14, marker="o", color=b["style"][s], edgecolor="#222222",
                         lw=0.4, alpha=0.95, zorder=3)
         axp.set_xlim(-0.03, 1.03); axp.set_ylim(n, 0)
         axp.set_yticks([]); axp.set_xticks([0, 0.5, 1], ["0", "0.5", "1"])
