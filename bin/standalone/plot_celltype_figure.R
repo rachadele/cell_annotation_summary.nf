@@ -144,6 +144,7 @@ ann_panel <- function(org, what, legend = TRUE) {
   if (what == "Family") {
     g + geom_tile(aes(fill = family), colour = "white", linewidth = 0.3, show.legend = TRUE) +
       scale_fill_manual(values = FAMILY_COLS, limits = fam_all, name = "Family",
+                        labels = function(x) sub(" glutamatergic$", "\nglutamatergic", x),  # fit beside mouse panel
                         guide = if (legend) guide_legend(order = 1, ncol = 1) else "none")
   } else {
     g + geom_tile(aes(fill = med_support)) +
