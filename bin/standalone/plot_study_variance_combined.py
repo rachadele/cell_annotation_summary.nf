@@ -7,8 +7,9 @@ One block per organism, side by side and sharing the F1 axis:
   rows    subclass-level cell types, grouped by family (colour strip) in the order of
           Figure 3 (plot_celltype_cutoff_heatmap.py: family palette order, then mean F1
           at cutoff 0 over the three classifiers, read from its <prefix>_f1.tsv)
-  points  one per study: mean F1 over that study's query samples, coloured and shaped
-          by study
+  points  one per study: mean F1 over that study's query samples, coloured by study
+          (level "study" of manuscript_palette.tsv, assigned in alphabetical study order
+          within each organism; same marker for all studies, small vertical and horizontal jitter)
   box     spread of the study means (median, quartiles, whiskers to 1.5 IQR)
   right   number of studies that contain the cell type (n)
 
@@ -23,7 +24,9 @@ Run from the repo root:
     --outdir combined_orgs/split_taxonomy
 
 Outputs (outdir): <prefix>.png, <prefix>_points.tsv, <prefix>_layout_qa.json,
-manifest_<prefix>.json; prefix study_variance_production.
+manifest_<prefix>.json; prefix study_variance_production. The manifest records the minimum
+pairwise CIEDE2000 colour difference among each organism's study colours under normal vision
+and simulated protanopia, deuteranopia and tritanopia (Machado et al. 2009, severity 1).
 """
 import argparse
 import datetime as dt
@@ -48,11 +51,29 @@ from matplotlib.patches import Rectangle  # noqa: E402
 
 COLS = ["query", "study", "reference", "label", "f1_score", "support", "key", "cutoff",
         "method", "subsample_ref"]
-# Study colours: Paul Tol's muted/dark set without green and without the classifier
-# hues (#0072B2, #E69F00, #009E73); each study also gets its own marker.
-STUDY_COLORS = ["#332288", "#CC6677", "#88CCEE", "#AA4499", "#DDCC77", "#44AA99",
-                "#882255", "#999933", "#000000"]
-MARKERS = ["o", "s", "^", "D", "v", "P", "X", "h", "*"]
+# Machado et al. (2009) colour-vision-deficiency matrices, severity 1, linear RGB.
+CVD = {"normal": np.eye(3),
+       "protan": np.array([[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216],
+                           [-0.003882, -0.048116, 1.051998]]),
+       "deutan": np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413],
+                           [-0.011820, 0.042940, 0.968881]]),
+       "tritan": np.array([[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602],
+                           [0.004733, 0.691367, 0.303900]])}
+
+
+def cvd_min_delta_e(hexes):
+    """Minimum pairwise CIEDE2000 difference among hexes, per vision type."""
+    from itertools import combinations
+    from skimage.color import deltaE_ciede2000, rgb2lab
+    rgb = np.array([mpl.colors.to_rgb(h) for h in hexes])
+    lin = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    out = {}
+    for k, m in CVD.items():
+        c = np.clip(lin @ m.T, 0, 1)
+        lab = rgb2lab(np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055)[None])[0]
+        out[k] = round(float(min(deltaE_ciede2000(lab[i], lab[j])
+                                 for i, j in combinations(range(len(hexes)), 2))), 1)
+    return out
 
 
 def load(run_dir, org, a, fmap):
@@ -97,6 +118,8 @@ def main():
     fam_pal = pal[pal.level == "family"]
     fam_col = dict(zip(fam_pal.label, fam_pal.hex)) | {"Other": "#D9D9D9"}
     fam_order = list(fam_pal.label) + ["Other"]
+    st_pal = pal[pal.level == "study"]
+    study_colors = list(st_pal.sort_values("label", key=lambda v: v.astype(int)).hex)
 
     hs, hs_path, nq_hs = load(a.hs_dir, "Human", a, family_map(hs_map))
     mm, mm_path, nq_mm = load(a.mm_dir, "Mouse", a, family_map(a.mm_map))
@@ -112,9 +135,9 @@ def main():
         if missing:
             sys.exit(f"{org}: labels missing from {a.order_tsv}: {sorted(missing)}")
         studies = sorted(d.study.unique())
-        if len(studies) > len(STUDY_COLORS):
-            sys.exit(f"{org}: {len(studies)} studies, only {len(STUDY_COLORS)} styles")
-        style = {s: (STUDY_COLORS[i], MARKERS[i]) for i, s in enumerate(studies)}
+        if len(studies) > len(study_colors):
+            sys.exit(f"{org}: {len(studies)} studies, only {len(study_colors)} study colours")
+        style = {s: study_colors[i] for i, s in enumerate(studies)}
         blocks[org] = dict(d=d, labs=[k[0] for k in keep], fams=[k[1] for k in keep],
                            studies=studies, style=style, n_query=n_q)
     pts.sort_values(["organism", "family", "label", "study"]).to_csv(
@@ -191,10 +214,10 @@ def main():
                     capprops=dict(color="#555555", lw=0.8), medianprops=dict(color="#222222", lw=1.4))
         for s in b["studies"]:
             ds = b["d"][b["d"].study == s]
-            yy = np.array([b["labs"].index(l) for l in ds.label]) + 0.5 + rng.uniform(-0.22, 0.22, len(ds))
-            c, m = b["style"][s]
-            axp.scatter(ds.mean_f1, yy, s=22, marker=m, color=c, edgecolor="white", lw=0.3,
-                        alpha=0.9, zorder=3)
+            yy = np.array([b["labs"].index(l) for l in ds.label]) + 0.5 + rng.uniform(-0.25, 0.25, len(ds))
+            xx = ds.mean_f1 + rng.uniform(-0.012, 0.012, len(ds))
+            axp.scatter(xx, yy, s=30, marker="o", color=b["style"][s], edgecolor="#222222",
+                        lw=0.4, alpha=0.95, zorder=3)
         axp.set_xlim(-0.03, 1.03); axp.set_ylim(n, 0)
         axp.set_yticks([]); axp.set_xticks([0, 0.5, 1], ["0", "0.5", "1"])
         axp.tick_params(axis="x", length=2, pad=1.5)
@@ -221,9 +244,8 @@ def main():
         fig.text(cx / W, 1 - ly / H, f"{org} study", fontsize=TXT, fontweight="bold", va="top")
         for i, s in enumerate(b["studies"]):
             cy = ly + (i + 1) * LROW + 2
-            c, m = b["style"][s]
-            fig.add_artist(Line2D([(cx + 1.5) / W], [1 - cy / H], marker=m, color=c, ms=5,
-                                  mec="white", mew=0.3, ls="none", transform=fig.transFigure))
+            fig.add_artist(Line2D([(cx + 1.5) / W], [1 - cy / H], marker="o", color=b["style"][s],
+                                  ms=6, mec="#222222", mew=0.4, ls="none", transform=fig.transFigure))
             fig.text((cx + 3.5) / W, 1 - cy / H, s, fontsize=TXT, va="center")
     fy = ly + n_leg_rows * LROW + 3
     fig.text(lx / W, 1 - fy / H, "Family", fontsize=TXT, fontweight="bold", va="top")
@@ -254,6 +276,9 @@ def main():
         "n_query_samples": {o: b["n_query"] for o, b in blocks.items()},
         "n_studies": {o: len(b["studies"]) for o, b in blocks.items()},
         "n_celltypes": {o: len(b["labs"]) for o, b in blocks.items()},
+        "study_colors": {o: b["style"] for o, b in blocks.items()},
+        "study_color_min_ciede2000": {o: cvd_min_delta_e(list(b["style"].values()))
+                                      for o, b in blocks.items()},
         "median_between_study_sd_f1": {o: round(float(g["std"].median()), 4)
                                        for o, g in sd[sd["count"] >= 2].groupby("organism")},
         "inputs": {f: {"sha256": sha256(f),
