@@ -7,7 +7,6 @@
 include { ADD_PARAMS             } from "$projectDir/modules/local/add_params/main"
 include { AGGREGATE_RESULTS      } from "$projectDir/modules/local/aggregate_results/main"
 include { PLOT_CUTOFF            } from "$projectDir/modules/local/plot_cutoff/main"
-include { PLOT_COMPTIME          } from "$projectDir/modules/local/plot_comptime/main"
 include { MODEL_EVAL_AGGREGATED  } from "$projectDir/modules/local/model_eval_aggregated/main"
 include { JOIN_METADATA           } from "$projectDir/modules/local/join_metadata/main"
 include { MODEL_ASSAY_EFFECTS     } from "$projectDir/modules/local/model_assay_effects/main"
@@ -107,10 +106,6 @@ workflow EVALUATION_SUMMARY {
     //
     PLOT_CONFIG_RANKING(ch_sample_results)
 
-    //
-    // MODULE: Computation time tables (walks trace files in parallel; Figure S3 is drawn by bin/standalone/plot_comptime_combined.py)
-    //
-    PLOT_COMPTIME("${params.results}")
 
     //
     // MODULE: Model evaluation for aggregated results (macro F1)
