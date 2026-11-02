@@ -152,6 +152,9 @@ def main():
     p.add_argument("--width_mm", type=float, default=183)
     p.add_argument("--outdir", default="combined_orgs/split_taxonomy")
     p.add_argument("--prefix", default="celltype_cutoff_heatmap")
+    p.add_argument("--unknown_tsv", default=None,
+                   help="optional unknown_fraction_cutoff_summary.tsv (plot_unknown_fraction_cutoff.py): "
+                        "adds a row of the mean fraction of cells labelled unknown under each block")
     a = p.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
     hs_map = a.hs_map or (sorted(glob.glob(os.path.join(a.hs_dir, "../../../../census_map_human*.tsv")))
@@ -198,10 +201,17 @@ def main():
         sys.exit(f"cells would be {col:.2f} mm wide; widen --width_mm")
     nrow = max(len(b["labs"]) for b in blocks.values())
     TOP, BOT = 19.0, 13.0
+    unk = None
+    if a.unknown_tsv:
+        unk = pd.read_csv(a.unknown_tsv, sep="\t")
+        unk = unk[unk.threshold.round(2).isin([round(c, 2) for c in cutoffs])]
+    UGAP = 1.5
+    EXTRA = UGAP + ROW if unk is not None else 0.0
+    BOT += EXTRA
     # legends sit under the shorter (mouse) block; enlarge the page only if they do not fit
     LEG_H = 5.0 + 6 * 4.4
     nrow_m = len(blocks["Mouse"]["labs"])
-    H = max(TOP + nrow * ROW + BOT, TOP + nrow_m * ROW + BOT + LEG_H) + 1.0
+    H = max(TOP + nrow * ROW + BOT, TOP + nrow_m * ROW + BOT + LEG_H + (9.0 if unk is not None else 0)) + 1.0
     W = a.width_mm
     fig = plt.figure(figsize=(W * MM, H * MM))
 
@@ -209,6 +219,7 @@ def main():
         return fig.add_axes([x / W, 1 - (y_top + h) / H, w / W, h / H])
 
     cmap = mpl.colormaps["viridis"]
+    ucmap = mpl.colormaps["Greys"]
     norm = mpl.colors.Normalize(0, 1)
     titles, letters = set(), set()
     x0 = 1.0
@@ -234,6 +245,9 @@ def main():
                       fontsize=AX, fontweight="bold", va="top", ha="left")
         titles.add(id(tt))
         xh = xs + STRIP + GAP
+        if unk is not None:
+            fig.text((xs + STRIP) / W, 1 - (TOP + h + UGAP + ROW / 2) / H, "Unknown", ha="right",
+                     va="center", fontsize=TXT, fontstyle="italic")
         # family separators
         bounds = [i for i in range(1, n) if b["fams"][i] != b["fams"][i - 1]]
         for j, m in enumerate(METHODS):
@@ -245,22 +259,33 @@ def main():
             for bd in bounds:
                 axh.axhline(bd, color="white", lw=1.2)
             axh.set_yticks([])
-            axh.set_xticks([0.5, nc - 0.5], ["0", f"{cutoffs[-1]:g}"])
+            axt = axh
+            if unk is not None:
+                axh.set_xticks([])
+                axt = ax_at(xh, TOP + h + UGAP, nc * col, ROW)
+                u = (unk[(unk.organism == org) & (unk.method == m)]
+                     .assign(c=lambda e: e.threshold.round(2)).set_index("c")["mean"]
+                     .reindex([round(c, 2) for c in cutoffs]))
+                axt.imshow(u.to_numpy()[None, :], cmap=ucmap, norm=norm, aspect="auto",
+                           interpolation="none", extent=(0, nc, 1, 0))
+                axt.set_yticks([])
+            axt.set_xticks([0.5, nc - 0.5], ["0", f"{cutoffs[-1]:g}"])
             # last label right-aligned on the block edge so it cannot run into the next block
-            xl = axh.get_xticklabels()
+            xl = axt.get_xticklabels()
             xl[1].set_ha("right")
             xl[1].set_transform(xl[1].get_transform() + mpl.transforms.ScaledTranslation(
                 col / 2 * MM, 0, fig.dpi_scale_trans))
-            axh.tick_params(axis="x", length=2, pad=1.5)
-            for sp in axh.spines.values():
-                sp.set_visible(False)
+            axt.tick_params(axis="x", length=2, pad=1.5)
+            for ax_ in {axh, axt}:
+                for sp in ax_.spines.values():
+                    sp.set_visible(False)
             # classifier header: coloured rule under the name
             axh.text(nc / 2, -0.9, METHODS[m].replace(" ", "\n"), ha="center", va="bottom",
                      fontsize=TXT, linespacing=1.0, transform=axh.transData, clip_on=False)
             axh.add_patch(Rectangle((0, -0.75), nc, 0.45, color=meth_col[METHODS[m]], lw=0,
                                     clip_on=False))
             xh += nc * col + (FGAP if j < 2 else 0)
-        xt = fig.text((xs + STRIP + GAP + (xh - xs - STRIP - GAP) / 2) / W, 1 - (TOP + h + 5.5) / H,
+        xt = fig.text((xs + STRIP + GAP + (xh - xs - STRIP - GAP) / 2) / W, 1 - (TOP + h + EXTRA + 5.5) / H,
                       "Confidence threshold", fontsize=AX, ha="center", va="top")
         titles.add(id(xt))
         # support: median cells per sample (log bar) and n samples
@@ -302,6 +327,15 @@ def main():
             seen.add(fam_col[f]); entries.append(f)
     ncol = 2
     colw = (W - 18 - lx) / ncol
+    if unk is not None:  # horizontal bar under the family legend
+        uy = ly + LEG_H + 1.0
+        fig.text(lx / W, 1 - (uy + 1.5) / H, "Fraction of cells unknown", fontsize=TXT,
+                 fontweight="bold", va="center", ha="left")
+        cax2 = ax_at(lx + 48, uy, 30, 3.0)
+        cb2 = fig.colorbar(mpl.cm.ScalarMappable(norm, ucmap), cax=cax2, orientation="horizontal",
+                           ticks=[0, 0.5, 1])
+        cb2.ax.set_xticklabels(["0", "0.5", "1"]); cb2.outline.set_visible(False)
+        cb2.ax.tick_params(length=2, pad=1.5)
     fig.text(lx / W, 1 - (ly + 1.0) / H, "Family", fontsize=TXT, fontweight="bold", va="top")
     for i, f in enumerate(entries):
         nper = -(-len(entries) // ncol)  # fill down each column first
@@ -319,7 +353,7 @@ def main():
         sys.exit("layout QA failed:\n  " + "\n  ".join(qa["failures"]))
     fig.savefig(png, dpi=600, facecolor="white")
 
-    inputs = [hs_path, mm_path, hs_map, a.mm_map, PALETTE_TSV]
+    inputs = [hs_path, mm_path, hs_map, a.mm_map, PALETTE_TSV] + ([a.unknown_tsv] if a.unknown_tsv else [])
     git = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     manifest = {
         "script": "bin/standalone/plot_celltype_cutoff_heatmap.py", "git_commit": git,
