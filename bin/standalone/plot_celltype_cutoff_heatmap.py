@@ -7,6 +7,8 @@ One heatmap block per organism, side by side and sharing the F1 colour scale:
   columns  classifier x confidence cutoff (8 cutoffs per classifier, equally spaced)
   fill     mean F1 over query samples, each sample first averaged over every
            reference and reference subsample size
+  bottom   mean fraction of cells labelled unknown (top score <= threshold) per classifier
+           x cutoff, from plot_unknown_fraction_cutoff.py (--no_unknown omits it)
   right    median author-labelled cells of the type per sample (bar, log scale) and
            the number of samples that contain the type (n)
 
@@ -152,10 +154,14 @@ def main():
     p.add_argument("--width_mm", type=float, default=183)
     p.add_argument("--outdir", default="combined_orgs/split_taxonomy")
     p.add_argument("--prefix", default="celltype_cutoff_heatmap")
-    p.add_argument("--unknown_tsv", default=None,
-                   help="optional unknown_fraction_cutoff_summary.tsv (plot_unknown_fraction_cutoff.py): "
-                        "adds a row of the mean fraction of cells labelled unknown under each block")
+    p.add_argument("--unknown_tsv",
+                   default="combined_orgs/split_taxonomy/unknown_fraction/unknown_fraction_cutoff_summary.tsv",
+                   help="unknown_fraction_cutoff_summary.tsv (plot_unknown_fraction_cutoff.py): "
+                        "row of the mean fraction of cells labelled unknown under each block")
+    p.add_argument("--no_unknown", action="store_true", help="omit the unknown row")
     a = p.parse_args()
+    if a.no_unknown:
+        a.unknown_tsv = None
     os.makedirs(a.outdir, exist_ok=True)
     hs_map = a.hs_map or (sorted(glob.glob(os.path.join(a.hs_dir, "../../../../census_map_human*.tsv")))
                           or ["assets/census_map_human.tsv"])[0]
