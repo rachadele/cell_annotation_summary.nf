@@ -477,7 +477,7 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
     study_sd <- study_row$estimate[1]
 
     fixed <- df %>%
-      filter(effect == "fixed", term != "(Intercept)", !str_detect(term, ":")) %>%
+      filter(effect == "fixed", term != "(Intercept)", !str_detect(term, ":"), term != "sexNone") %>%  # Sex from female vs. male only (as panel D)
       mutate(
         predictor = case_when(
           str_starts(term, "reference")                                      ~ "Reference",
