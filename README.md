@@ -87,3 +87,7 @@ When `mixed=TRUE` (default for sample-level analysis), study is included as a ra
 ## References
 - Kubinec, R. (2023). Ordered Beta Regression: A Parsimonious, Well-Fitting Model for Continuous Data with Lower and Upper Bounds. *Political Analysis*, 31(4), 519–536. https://doi.org/10.1017/pan.2022.20
 - [nf-core Nextflow DSL2 documentation](https://nf-co.re/developers/dsl2)
+
+## Software environment
+
+Create the conda envs with `conda env create -f envs/scanpyenv.yml` and `conda env create -f envs/r4.3.yml`; `envs/r-packages.tsv` lists every R package version in r4.3, including those installed outside conda.
