@@ -23,7 +23,7 @@ check_layout() verifies text sizes (>= 10 pt, axis titles >= 12, panel letters >
 page bounds and text overlaps on the rendered figure and refuses to save on failure.
 
 Run from the repo root (reads ~300 MB gzipped TSV, about one minute):
-  /home/rschwartz/anaconda3/envs/scanpyenv/bin/python bin/standalone/plot_celltype_cutoff_heatmap.py \
+  $CONDA_ENVS/scanpyenv/bin/python bin/standalone/plot_celltype_cutoff_heatmap.py \
     --hs_dir 2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false \
     --mm_dir 2024-07-01/mus_musculus_split_taxonomy/100/dataset_id/SCT/gap_false \
     --outdir combined_orgs/split_taxonomy
@@ -37,8 +37,10 @@ import glob
 import hashlib
 import json
 import os
-import subprocess
 import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import paths_config  # noqa: E402
+import subprocess
 
 import matplotlib as mpl
 mpl.use("Agg")
@@ -59,7 +61,7 @@ mpl.rcParams.update({
 MM = 1 / 25.4
 METHODS = {"scvi_rf": "scVI RF", "scvi_knn": "scVI kNN", "seurat": "Seurat"}
 FAMILY_GROUP = {"Microglia": "Immune", "CNS macrophage": "Immune", "Leukocyte": "Immune"}
-PALETTE_TSV = "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+PALETTE_TSV = os.path.join(paths_config.get("WORKSPACE"), "benchmark-post-hoc", "manuscript_palette.tsv")
 SHORT = {"Hippocampal glutamatergic": "Hippocampal glut.",
          "Cortical glutamatergic": "Cortical glut."}
 COLS = ["query", "reference", "label", "f1_score", "support", "key", "cutoff", "method",

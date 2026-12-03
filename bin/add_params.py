@@ -6,14 +6,15 @@ import os
 import pandas as pd
 import argparse
 import yaml
+import paths_config
 
 # Function to parse command line arguments
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Download model file based on organism, census version, and tree file.")
-    parser.add_argument('--f1_results', type=str, nargs = "+", help="Directories containing F1 results", default=["/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/seurat"])                                              
-    parser.add_argument('--params_file', type=str, help="Path to the params file", default = "/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/params.yaml")
+    parser.add_argument('--f1_results', type=str, nargs = "+", help="Directories containing F1 results", default=[paths_config.get("NF_RESULTS") + "/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/seurat"])                                              
+    parser.add_argument('--params_file', type=str, help="Path to the params file", default = paths_config.get("NF_RESULTS") + "/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/params.yaml")
     parser.add_argument('--run_name', type=str, help="Name of the original file", default = "ref_50")
-    parser.add_argument('--ref_obs', type=str, default="/cosmos/data/nextflow-eval-pipeline/results/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/refs")
+    parser.add_argument('--ref_obs', type=str, default=paths_config.get("NF_RESULTS") + "/census-map-fixes/2024-07-01/mus_musculus/100/dataset_id/SCT/gap_false/ref_50/cutoff_0/refs")
     # deal with jupyter kernel arguments
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()

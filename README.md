@@ -91,3 +91,7 @@ When `mixed=TRUE` (default for sample-level analysis), study is included as a ra
 ## Software environment
 
 Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-manuscript.yml` (conda-forge and bioconda only, R 4.3.3) or rebuild it exactly with `conda create -n r-manuscript --file envs/r-manuscript.lock.txt`; create the Python env with `conda env create -f envs/scanpyenv.yml`.
+
+## Paths
+
+We moved every location outside this repo into config/paths.env: WORKSPACE (sibling repos such as benchmark-post-hoc and annotation-benchmark), NF_RESULTS (annotation-benchmark and nextflow_eval_pipeline results), CONDA_ENVS (conda environments) and EVALSUM_WORK_ROOT (Nextflow work directories). An environment variable with the same name overrides the file. Python scripts read it through bin/paths_config.py, R scripts through bin/paths_config.R and run scripts through config/load_paths.sh. Nextflow takes `--conda_envs` and `--work_dir`, whose defaults match the old values. Repo files resolve from each script's location. The params/*.json and per-run params files still hold absolute input paths, because they record what each run read. Defaults equal the previous hardcoded locations, so behavior did not change.

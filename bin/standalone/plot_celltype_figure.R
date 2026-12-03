@@ -61,7 +61,9 @@ ORG_LINES    <- c(Human = "solid", Mouse = "22")
 FAMILY_GROUP <- c(Microglia = "Immune", `CNS macrophage` = "Immune", Leukocyte = "Immune")
 # Family colours from the shared manuscript palette (level "family"); "Other" (labels
 # with no family in the census map) stays light grey
-PALETTE_TSV  <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+SCRIPT_DIR <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))))
+source(file.path(SCRIPT_DIR, "..", "paths_config.R"))
+PALETTE_TSV  <- file.path(path_cfg("WORKSPACE"), "benchmark-post-hoc", "manuscript_palette.tsv")
 .pal         <- read.delim(PALETTE_TSV, comment.char = "")
 .pal         <- .pal[.pal$level == "family", ]
 FAMILY_COLS  <- c(setNames(.pal$hex, .pal$label), Other = "#D9D9D9")

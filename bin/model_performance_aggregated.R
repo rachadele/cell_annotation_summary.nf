@@ -12,7 +12,8 @@ library(gridExtra)
 library(stringr)
 library(DHARMa)
 library(emmeans)
-source("/space/grp/rschwartz/rschwartz/evaluation_summary.nf/bin/model_functions.R")
+SCRIPT_DIR <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))))
+source(file.path(SCRIPT_DIR, "model_functions.R"))
 #library(multcomp)
 # Set global theme for background
 theme_set(

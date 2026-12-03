@@ -9,7 +9,8 @@ library(ggplot2)
 library(DHARMa)
 library(argparse)
 library(stringr)
-source("/space/grp/rschwartz/rschwartz/evaluation_summary.nf/bin/model_functions.R")
+SCRIPT_DIR <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))))
+source(file.path(SCRIPT_DIR, "model_functions.R"))
 
 parser <- ArgumentParser()
 parser$add_argument("--sample_results",
