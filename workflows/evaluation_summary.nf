@@ -31,10 +31,12 @@ workflow EVALUATION_SUMMARY {
     //
     Channel
         .fromPath("${params.results}/*/*", type: 'dir')
-        .filter { file("${it}/params.yaml").exists() }
+        // Old single pipeline: params.yaml in every cutoff dir. annotation-benchmark score/: one
+        // score_params.yaml per ref_N; add_params.py takes the cutoff from the dir name.
+        .filter { file("${it}/params.yaml").exists() || file("${it.getParent()}/score_params.yaml").exists() }
         .map { pipeline_run_dir ->
             def pipeline_run_dirname = pipeline_run_dir.getParent().getName().toString() + "_" + pipeline_run_dir.getName().toString()
-            def params_file = "${pipeline_run_dir}/params.yaml"
+            def params_file = file("${pipeline_run_dir}/params.yaml").exists() ? "${pipeline_run_dir}/params.yaml" : "${pipeline_run_dir.getParent()}/score_params.yaml"
             def ref_obs = "${pipeline_run_dir}/refs/"
             def pipeline_results = []
             pipeline_run_dir.eachDir { dir ->
