@@ -32,6 +32,26 @@ def combine_ref_obs(ref_obs):
     return combined_obs
     
 
+def score_params_to_run_params(score, f1_result_dir):
+    """annotation-benchmark score/ writes one score_params.yaml per ref_N. Rebuild the old
+    per-cutoff params: stage 1 params (predict_dir/params.yaml) plus score params, with the
+    cutoff taken from the cutoff_<x> dir name."""
+    with open(os.path.join(score["predict_dir"], "params.yaml")) as fh:
+        predict = yaml.safe_load(fh)
+    if "baseline" in predict and isinstance(predict["baseline"], dict):
+        # merged predict dir (e.g. baseline + WMB): shared run settings live under "baseline"
+        predict = predict["baseline"]
+    cutoff_dir = os.path.basename(os.path.dirname(os.path.normpath(f1_result_dir)))
+    if not cutoff_dir.startswith("cutoff_"):
+        raise ValueError(f"cannot read cutoff from {f1_result_dir}")
+    # keep the old per-cutoff columns only
+    out = {k: v for k, v in predict.items() if k not in ("seed", "git_commit", "git_branch", "started")}
+    out["use_gap"] = score["use_gap"]
+    out["nmads"] = score["nmads"]
+    out["cutoff"] = float(cutoff_dir[len("cutoff_"):])
+    return out
+
+
 def main():
     args = parse_arguments()
     params_file = args.params_file
@@ -49,6 +69,9 @@ def main():
 
     with open(params_file, "r") as file:
         parameters_dict = yaml.safe_load(file)  # Parse the YAML file into a Python dictionary
+
+    if os.path.basename(params_file) == "score_params.yaml":
+        parameters_dict = score_params_to_run_params(parameters_dict, f1_results[0])
 
 
     keys_to_drop = ["ref_collections", "ref_keys", "outdir", 
