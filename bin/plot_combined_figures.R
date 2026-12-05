@@ -6,7 +6,8 @@
 # 1. Two-organism mode (default, hand-run). Writes one PNG per panel plus a
 #    legend: <prefix>_panel_{A_cutoff,B_taxonomy,C_factors,D_reference_human,
 #    D_reference_mouse,E_variance}.png and <prefix>_legend.png.
-#      colour = organism (Human / Mouse), linetype = method.
+#      colour = classifier (manuscript palette), line type and point shape =
+#      organism; panels without a classifier dimension (factors, variance) are black.
 #      Run from the repo root; defaults point at
 #      2024-07-01/homo_sapiens_three_classifier/100 and
 #      2024-07-01/mus_musculus_census_map_fixes/100.
@@ -37,8 +38,17 @@ library(patchwork)
 
 # -- Constants ----------------------------------------------------------------
 
-ORGANISM_COLORS  <- c(Human = "#2166ac", Mouse = "#d6604d")
-METHOD_LINETYPES <- c(scvi_rf = "solid", scvi_knn = "dotted", seurat = "dashed", scvi = "solid")
+ORGANISMS          <- c("Human", "Mouse")
+ORGANISM_LINETYPES <- c(Human = "solid", Mouse = "22")
+ORGANISM_SHAPES    <- c(Human = 16, Mouse = 17)
+# Classifier colours from the shared manuscript palette (level "classifier");
+# colour encodes the classifier in every figure
+PALETTE_TSV <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+PALETTE     <- read.delim(PALETTE_TSV, comment.char = "")
+.cls        <- setNames(PALETTE$hex[PALETTE$level == "classifier"], PALETTE$label[PALETTE$level == "classifier"])
+METHOD_COLORS <- c(scvi_rf = .cls[["scVI RF"]], scvi_knn = .cls[["scVI kNN"]], seurat = .cls[["Seurat"]],
+                   scvi = .cls[["scVI RF"]])
+NEUTRAL          <- "black"   # panels with no classifier dimension
 METHOD_NAMES     <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat", scvi = "scVI")
 # Must match each organism's subsample_ref_emmeans (params.hs.json / params.mm.json)
 SUBSAMPLE_REF_EMMEANS <- c(Human = "100", Mouse = "500")
@@ -86,7 +96,7 @@ REFERENCE_ABBREVS <- c(
   "Single-cell RNA-seq for all cortical  hippocampal regions 10x"          = "Ctx & Hippo (10x)",
   "Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4" = "Ctx & Hippo (SS v4)",
   # Shared
-  "whole cortex"                                                   = "Whole cortex"   # as in the text and Figure S2
+  "whole cortex"                                                   = "Aggregated"     # as in the text and Figure S2
 )
 
 # -- Theme --------------------------------------------------------------------
@@ -110,24 +120,23 @@ make_legend_plot <- function() {
   # the legend renders. override.aes prevents colour/linetype cross-contamination.
   dummy <- expand.grid(
     x        = c(0, 1),
-    organism = factor(names(ORGANISM_COLORS), levels = names(ORGANISM_COLORS)),
+    organism = factor(ORGANISMS, levels = ORGANISMS),
     method   = factor(names(METHOD_NAMES),    levels = names(METHOD_NAMES))
   )
   dummy$y <- as.numeric(interaction(dummy$organism, dummy$method))
 
   ggplot(dummy, aes(x = x, y = y,
-                    colour   = organism,
-                    linetype = method,
+                    colour   = method,
+                    linetype = organism, shape = organism,
                     group    = interaction(organism, method))) +
-    geom_line(linewidth = 1.5) +
+    geom_line(linewidth = 1.5) + geom_point(size = 4) +
     scale_colour_manual(
-      values = ORGANISM_COLORS, name = "Organism",
-      guide  = guide_legend(override.aes = list(linetype = "solid"))
+      values = METHOD_COLORS, labels = METHOD_NAMES, name = "Classifier",
+      guide  = guide_legend(override.aes = list(linetype = "solid", shape = NA))
     ) +
-    scale_linetype_manual(
-      values = METHOD_LINETYPES, labels = unname(METHOD_NAMES), name = "Method",
-      guide  = guide_legend(override.aes = list(colour = "black"))
-    ) +
+    scale_linetype_manual(values = ORGANISM_LINETYPES, name = "Organism",
+                          guide = guide_legend(override.aes = list(colour = "black"))) +
+    scale_shape_manual(values = ORGANISM_SHAPES, name = "Organism") +
     coord_cartesian(xlim = c(10, 11)) +   # push dummy lines off-screen
     labs(caption = "Points + CI: fitted values (estimated marginal mean)\nBoxplots: raw data") +
     theme_void() +
@@ -170,34 +179,42 @@ sig_stars <- function(p) {
   )
 }
 
+# Colour = classifier, line type and shape = organism (one merged "Organism" legend)
+method_org_scales <- function() {
+  list(
+    scale_colour_manual(values = METHOD_COLORS, labels = METHOD_NAMES, name = "Classifier"),
+    scale_linetype_manual(values = ORGANISM_LINETYPES, name = "Organism"),
+    scale_shape_manual(values = ORGANISM_SHAPES, name = "Organism")
+  )
+}
+
 # -- Panel A: Cutoff Sensitivity ----------------------------------------------
 
 create_panel_a <- function(cutoff_data) {
   if (nrow(cutoff_data) == 0) {
     return(
       ggplot() +
-        annotate("text", x = 0.5, y = 0.5, label = "Cutoff sensitivity\nnot available",
+        annotate("text", x = 0.5, y = 0.5, label = "Threshold sensitivity\nnot available",
                  colour = "gray", size = 4) +
-        labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
+        labs(x = "Confidence Threshold", y = "Estimated F1 Score") +
         pub_theme()
     )
   }
   cutoff_data <- cutoff_data %>%
     mutate(
       method   = factor(method, levels = names(METHOD_NAMES)),
-      organism = factor(organism, levels = names(ORGANISM_COLORS))
+      organism = factor(organism, levels = ORGANISMS)
     )
 
-  ggplot(cutoff_data, aes(x = cutoff, y = fit,
-                           colour = organism, linetype = method)) +
+  ggplot(cutoff_data, aes(x = cutoff, y = fit, colour = method,
+                           linetype = organism, shape = organism,
+                           group = interaction(organism, method))) +
     geom_line(linewidth = 0.8 * GS()) +
-    geom_point(size = 1.5 * GS()) +
-    scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
-    scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
-                          name = "Method") +
+    geom_point(size = 1.5 * GS() * if (PRINT_MODE) 1.6 else 1) +
+    method_org_scales() +
     scale_y_continuous(limits = c(0, 1)) +
     scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75)) +
-    labs(x = "Confidence Cutoff", y = "Estimated F1 Score") +
+    labs(x = "Confidence Threshold", y = "Estimated F1 Score") +
     pub_theme()
 }
 
@@ -218,13 +235,13 @@ create_panel_b <- function(taxonomy_data) {
   taxonomy_data <- taxonomy_data %>%
     mutate(
       method   = factor(method, levels = names(METHOD_NAMES)),
-      organism = factor(organism, levels = names(ORGANISM_COLORS)),
+      organism = factor(organism, levels = ORGANISMS),
       key      = factor(key, levels = KEY_ORDER)
     )
 
   ggplot(taxonomy_data,
          aes(x = key, y = response,
-             colour = organism, linetype = method,
+             colour = method, linetype = organism, shape = organism,
              group = interaction(organism, method))) +
     geom_line(linewidth = 0.8 * GS(), alpha = 0.8,
               position = position_dodge(width = if (PRINT_MODE) 0.35 else 0)) +
@@ -232,9 +249,7 @@ create_panel_b <- function(taxonomy_data) {
                                      linetype = "solid", linewidth = 0.5,
                                      position = position_dodge(width = 0.35)) } +
     geom_point(size = 3 * GS(), position = position_dodge(width = if (PRINT_MODE) 0.35 else 0)) +
-    scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
-    scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
-                          name = "Method") +
+    method_org_scales() +
     scale_y_continuous(limits = if (PRINT_MODE) NULL else c(0.5, 1)) +
     labs(x = "Taxonomy Level", y = "Estimated Marginal Mean F1") +
     pub_theme() +
@@ -255,7 +270,7 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
   }
 
   factor_data <- factor_data %>%
-    mutate(organism = factor(organism, levels = names(ORGANISM_COLORS)))
+    mutate(organism = factor(organism, levels = ORGANISMS))
 
   # Listed bottom-up: ggplot's y=0 is at bottom, so the last entry plots at the top.
   sections <- list(
@@ -348,7 +363,7 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
     if (length(raw_rows_c) > 0) raw_points_c <- bind_rows(raw_rows_c)
   }
 
-  p <- ggplot(plot_df, aes(x = response, y = y_pos, colour = organism)) +
+  p <- ggplot(plot_df, aes(x = response, y = y_pos, shape = organism, linetype = organism)) +
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
                linewidth = 0.5 * GS(), alpha = 0.6)
 
@@ -361,9 +376,10 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
   }
 
   p <- p +
-    geom_segment(aes(x = lower, xend = upper, yend = y_pos), linewidth = 1.2 * GS()) +
-    geom_point(size = 3 * GS()) +
-    scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
+    geom_segment(aes(x = lower, xend = upper, yend = y_pos), colour = NEUTRAL, linewidth = 1.2 * GS()) +
+    geom_point(colour = NEUTRAL, size = 3 * GS()) +
+    scale_shape_manual(values = ORGANISM_SHAPES, name = "Organism") +
+    scale_linetype_manual(values = ORGANISM_LINETYPES, name = "Organism") +
     scale_x_continuous(breaks = c(0, 0.5, 1.0)) +
     scale_y_continuous(
       breaks = plot_df$y_pos,
@@ -393,7 +409,7 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
         y_hi     = pmax(y1, y2),
         y_mid    = (y_lo + y_hi) / 2,
         span     = y_hi - y_lo,
-        organism = factor(organism, levels = names(ORGANISM_COLORS))
+        organism = factor(organism, levels = ORGANISMS)
       )
 
     if (nrow(bracket_df) > 0) {
@@ -414,23 +430,23 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
       p <- p +
         geom_segment(
           data = bracket_df,
-          aes(x = x_spine, xend = x_spine, y = y_lo, yend = y_hi, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6 * GS()
+          aes(x = x_spine, xend = x_spine, y = y_lo, yend = y_hi),
+          inherit.aes = FALSE, colour = NEUTRAL, linewidth = 0.6 * GS()
         ) +
         geom_segment(
           data = bracket_df,
-          aes(x = x_tick, xend = x_spine, y = y_lo, yend = y_lo, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6 * GS()
+          aes(x = x_tick, xend = x_spine, y = y_lo, yend = y_lo),
+          inherit.aes = FALSE, colour = NEUTRAL, linewidth = 0.6 * GS()
         ) +
         geom_segment(
           data = bracket_df,
-          aes(x = x_tick, xend = x_spine, y = y_hi, yend = y_hi, colour = organism),
-          inherit.aes = FALSE, linewidth = 0.6 * GS()
+          aes(x = x_tick, xend = x_spine, y = y_hi, yend = y_hi),
+          inherit.aes = FALSE, colour = NEUTRAL, linewidth = 0.6 * GS()
         ) +
         geom_text(
           data = bracket_df,
-          aes(x = x_star, y = y_mid, label = sig, colour = organism),
-          inherit.aes = FALSE, hjust = 0, vjust = 0.75,
+          aes(x = x_star, y = y_mid, label = sig),
+          inherit.aes = FALSE, colour = NEUTRAL, hjust = 0, vjust = 0.75,
           size = if (PRINT_MODE) FIG_PT$text / .pt else 12 * GS()
         )
     }
@@ -461,12 +477,12 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
     study_sd <- study_row$estimate[1]
 
     fixed <- df %>%
-      filter(effect == "fixed", term != "(Intercept)", !str_detect(term, ":")) %>%
+      filter(effect == "fixed", term != "(Intercept)", !str_detect(term, ":"), term != "sexNone") %>%  # Sex from female vs. male only (as panel D)
       mutate(
         predictor = case_when(
           str_starts(term, "reference")                                      ~ "Reference",
           str_starts(term, "method")                                        ~ "Method",
-          term == "cutoff"                                                   ~ "Cutoff",
+          term == "cutoff"                                                   ~ "Threshold",
           str_starts(term, "subsample_ref")                                 ~ "Subsampling",
           str_starts(term, "sex")                                           ~ "Sex",
           str_starts(term, "disease_state") | str_starts(term, "treatment") ~ "Disease/Treatment",
@@ -504,7 +520,7 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
   plot_df <- plot_df %>%
     mutate(
       predictor = factor(predictor, levels = pred_order),
-      organism  = factor(organism, levels = names(ORGANISM_COLORS))
+      organism  = factor(organism, levels = ORGANISMS)
     )
 
   # Compute explicit dodged y positions to avoid position_dodge segment artifacts
@@ -515,18 +531,19 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
       y_pos    = pred_num + ifelse(organism == "Human", dodge_offset, -dodge_offset)
     )
 
-  ggplot(plot_df, aes(colour = organism)) +
+  ggplot(plot_df, aes(shape = organism, linetype = organism)) +
     geom_segment(aes(x = 0, xend = magnitude, y = y_pos, yend = y_pos),
-                 linewidth = 1.2 * GS()) +
-    geom_point(aes(x = magnitude, y = y_pos), size = 3.5 * GS()) +
-    scale_colour_manual(values = ORGANISM_COLORS) +
+                 colour = NEUTRAL, linewidth = 1.2 * GS() * if (PRINT_MODE) 0.8 else 1) +
+    geom_point(aes(x = magnitude, y = y_pos), colour = NEUTRAL, size = 3.5 * GS()) +
+    scale_shape_manual(values = ORGANISM_SHAPES, name = "Organism") +
+    scale_linetype_manual(values = ORGANISM_LINETYPES, name = "Organism") +
     scale_y_continuous(
       breaks = seq_along(levels(plot_df$predictor)),
       labels = levels(plot_df$predictor),
       expand = expansion(mult = c(0.05, 0.05))
     ) +
     scale_x_continuous(expand = expansion(mult = c(0, 0.1)), n.breaks = 4) +
-    labs(x = "Effect magnitude (logit scale)", y = "", colour = NULL) +
+    labs(x = "Effect magnitude (logit scale)", y = "") +
     pub_theme() +
     theme(legend.position = "none")
 }
@@ -561,7 +578,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
     ungroup() %>%
     mutate(
       method   = factor(method, levels = names(METHOD_NAMES)),
-      organism = factor(organism, levels = names(ORGANISM_COLORS))
+      organism = factor(organism, levels = ORGANISMS)
     )
 
   # Order within each organism by mean response ascending
@@ -617,7 +634,8 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
       inner_join(dodge_map, by = c("organism", "reference", "method"))
   }
 
-  p <- ggplot(reference_data, aes(x = response, y = y_dodge, colour = organism)) +
+  p <- ggplot(reference_data, aes(x = response, y = y_dodge, colour = method,
+                                  linetype = organism, shape = organism)) +
     geom_vline(xintercept = grand_mean, colour = "gray", linetype = "dashed",
                linewidth = 0.5 * GS(), alpha = 0.6)
 
@@ -631,15 +649,12 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
   }
 
   p <- p +
-    geom_segment(aes(x = `asymp.LCL`, xend = `asymp.UCL`, yend = y_dodge,
-                     linetype = method),
+    geom_segment(aes(x = `asymp.LCL`, xend = `asymp.UCL`, yend = y_dodge),
                  linewidth = if (PRINT_MODE) 0.55 else 1.5 * GS()) +
     geom_point(size = 4 * GS() * if (PRINT_MODE) 0.6 else 1) +
     { if (PRINT_MODE) facet_grid(organism ~ ., scales = "free_y", space = "free_y")
       else facet_wrap(~ organism, scales = "free_y", ncol = 2) } +
-    scale_colour_manual(values = ORGANISM_COLORS, name = "Organism") +
-    scale_linetype_manual(values = METHOD_LINETYPES, labels = METHOD_NAMES,
-                          name = "Method") +
+    method_org_scales() +
     scale_y_continuous(
       breaks = y_tbl$y_raw,
       labels = y_labels,
@@ -681,7 +696,7 @@ create_panel_d <- function(reference_data, ref_sig = NULL, raw_data = NULL,
         y_hi     = pmax(y1, y2),
         y_mid    = (y_lo + y_hi) / 2,
         span     = y_hi - y_lo,
-        organism = factor(organism, levels = names(ORGANISM_COLORS))
+        organism = factor(organism, levels = ORGANISMS)
       )
 
     if (nrow(bracket_df) > 0) {
@@ -1022,7 +1037,8 @@ assemble_composite <- function(p_a, p_b, p_c, p_e, p_d) {
   # Only panel A shows its legend; patchwork collects it above the figure.
   none <- theme(legend.position = "none")
   p_a <- p_a + theme(legend.position = "top") +
-    guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2))
+    guides(colour = guide_legend(order = 1), linetype = guide_legend(order = 2),
+           shape = guide_legend(order = 2))
   top <- if (!is.null(p_e)) {
     (p_a | p_b + none | p_c + none | p_e + none) + plot_layout(widths = c(1, 1, 2, 1.2))
   } else {
@@ -1050,9 +1066,11 @@ assemble_print <- function(p_a, p_b, p_c, p_e, p_d) {
                legend.key.width = unit(9, "mm"), legend.spacing.x = unit(1.5, "mm"))
   p_a <- p_a +
     scale_x_continuous(breaks = c(0, 0.25, 0.5, 0.75), labels = c("0", "0.25", "0.5", "0.75")) +
-    labs(x = "Cutoff", y = "Estimated F1") +
-    guides(colour   = guide_legend(order = 1, nrow = 1, override.aes = list(linewidth = 1, size = 1.5)),
-           linetype = guide_legend(order = 2, nrow = 1, override.aes = list(linewidth = 0.7))) +
+    labs(x = "Threshold", y = "Estimated F1") +
+    guides(colour   = guide_legend(order = 1, nrow = 1,
+                                   override.aes = list(linewidth = 1, linetype = "solid", shape = NA)),
+           linetype = guide_legend(order = 2, nrow = 1, override.aes = list(linewidth = 0.7, colour = "black")),
+           shape    = guide_legend(order = 2, nrow = 1, override.aes = list(size = 1.5, colour = "black"))) +
     leg
   p_b <- p_b + labs(x = "Taxonomy level", y = "Estimated F1") +
     scale_x_discrete(labels = c(subclass = "Subclass", class = "Class",
@@ -1070,7 +1088,7 @@ assemble_print <- function(p_a, p_b, p_c, p_e, p_d) {
     scale_x_continuous(breaks = c(0, 0.4, 0.8), expand = expansion(mult = c(0, 0.08)))
   th <- theme(plot.margin = margin(2, 10, 2, 2),
               plot.tag    = element_text(size = FIG_PT$tag, face = "bold"))
-  none <- guides(colour = "none", linetype = "none")
+  none <- guides(colour = "none", linetype = "none", shape = "none")
   tag <- function(p, t) p + labs(tag = t) + th
   p_a <- p_a + theme(plot.margin = margin(2, 9, 2, 2))
   # tags follow reading order: effect sizes are C, covariates D, references E
@@ -1134,7 +1152,7 @@ main <- function() {
          ". Known: ", paste(names(METHOD_NAMES), collapse = ", "))
   }
   METHOD_NAMES     <<- METHOD_NAMES[methods]
-  METHOD_LINETYPES <<- METHOD_LINETYPES[methods]
+  METHOD_COLORS    <<- METHOD_COLORS[methods]
 
   # Raw sample results for the boxplot overlay (two-organism mode only)
   raw_data <- bind_rows(lapply(names(orgs), function(o) load_raw(orgs[[o]]$samples, o, pk)))
@@ -1191,7 +1209,7 @@ main <- function() {
         ins <- unique(unlist(lapply(orgs, function(o) c(o$cutoff, o$reference, o$method,
                                                          o$factors, o$factor_est, o$ref_est,
                                                          o$coefs))))
-        ins <- ins[file.exists(ins)]
+        ins <- c(ins[file.exists(ins)], PALETTE_TSV)
         jsonlite::write_json(list(
           script = "bin/plot_combined_figures.R --composite --print",
           git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA),

@@ -6,7 +6,7 @@ This repository implements a modular Nextflow pipeline (DSL2) for summarizing an
 ## Architecture & Data Flow
 - **Entry Point:** `main.nf` includes the main workflow from `workflows/evaluation_summary.nf`.
 - **Modules:** Each analysis step is a DSL2 module in `modules/local/` (e.g., `add_params`, `aggregate_results`, `plot_cutoff`).
-- **Data Flow:** Results directories are scanned, parameters are added, results are aggregated, and various plots and summaries are generated. Nextflow channels pass data between modules.
+- **Data Flow:** Results directories are scanned, parameters are added, results are aggregated and modelled, and summary tables are written. The only figures the workflow draws are the per-cell-type F1, precision and recall vs cutoff plots (`cutoff_plots/label_f1_plots/`), the config ranking plot, and GLMM QQ/dispersion diagnostics. Paper figures come from hand-run scripts (see `docs/usage.md` and `bin/standalone/README.md`). Nextflow channels pass data between modules.
 - **Configuration:** Pipeline parameters and profiles are set in `nextflow.config` and `conf/`.
 - **Scripts:** Analysis and plotting scripts are in `bin/` (Python and R).
 
@@ -87,3 +87,7 @@ When `mixed=TRUE` (default for sample-level analysis), study is included as a ra
 ## References
 - Kubinec, R. (2023). Ordered Beta Regression: A Parsimonious, Well-Fitting Model for Continuous Data with Lower and Upper Bounds. *Political Analysis*, 31(4), 519–536. https://doi.org/10.1017/pan.2022.20
 - [nf-core Nextflow DSL2 documentation](https://nf-co.re/developers/dsl2)
+
+## Software environment
+
+Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-manuscript.yml` (conda-forge and bioconda only, R 4.3.3) or rebuild it exactly with `conda create -n r-manuscript --file envs/r-manuscript.lock.txt`; create the Python env with `conda env create -f envs/scanpyenv.yml`.

@@ -59,10 +59,12 @@ METHODS      <- c(scvi_rf = "scVI RF", scvi_knn = "scVI kNN", seurat = "Seurat")
 ORG_SHAPES   <- c(Human = 16, Mouse = 17)
 ORG_LINES    <- c(Human = "solid", Mouse = "22")
 FAMILY_GROUP <- c(Microglia = "Immune", `CNS macrophage` = "Immune", Leukocyte = "Immune")
-# Figure 4 cell class hues (Okabe-Ito), glia in shades of green; same as Figure S1
-FAMILY_COLS  <- c(Glutamatergic = "#0072B2", GABAergic = "#E69F00", Astrocyte = "#009E73",
-                  Oligodendrocyte = "#00664A", OPC = "#5DBB8F", Immune = "#CC79A7",
-                  Vascular = "#7F7F7F", `Neural stem cell` = "#000000", Other = "#D9D9D9")
+# Family colours from the shared manuscript palette (level "family"); "Other" (labels
+# with no family in the census map) stays light grey
+PALETTE_TSV  <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+.pal         <- read.delim(PALETTE_TSV, comment.char = "")
+.pal         <- .pal[.pal$level == "family", ]
+FAMILY_COLS  <- c(setNames(.pal$hex, .pal$label), Other = "#D9D9D9")
 PT <- list(text = 10, title = 12, tag = 14)
 
 label_file <- function(d) file.path(d, "aggregated_results/files/label_results.tsv.gz")
@@ -142,6 +144,7 @@ ann_panel <- function(org, what, legend = TRUE) {
   if (what == "Family") {
     g + geom_tile(aes(fill = family), colour = "white", linewidth = 0.3, show.legend = TRUE) +
       scale_fill_manual(values = FAMILY_COLS, limits = fam_all, name = "Family",
+                        labels = function(x) sub(" glutamatergic$", "\nglutamatergic", x),  # fit beside mouse panel
                         guide = if (legend) guide_legend(order = 1, ncol = 1) else "none")
   } else {
     g + geom_tile(aes(fill = med_support)) +
@@ -242,7 +245,7 @@ fig <- ra[[1]] + ra[[2]] + ra[[3]] + rb[[1]] + rb[[2]] + rb[[3]] + guide_area() 
 png_path <- file.path(a$outdir, paste0(a$prefix, ".png"))
 ggsave(png_path, fig, width = 183 / 25.4, height = 9.4, dpi = 600, bg = "white")
 
-inputs <- c(label_file(a$hs_dir), label_file(a$mm_dir), hs_map, a$mm_map)
+inputs <- c(label_file(a$hs_dir), label_file(a$mm_dir), hs_map, a$mm_map, PALETTE_TSV)
 write_json(list(
   script = "bin/standalone/plot_celltype_figure.R",
   git_commit = tryCatch(system("git rev-parse HEAD", intern = TRUE), error = function(e) NA),

@@ -83,13 +83,12 @@ nextflow run main.nf -params-file params.hs.test_knn.json -profile conda -resume
 
 Results are organized in subdirectories under `{census_version}/{organism}/{N}/dataset_id/{normalization}/gap_{bool}/`:
 
-- `aggregated_results/` - Combined metrics across runs
-- `cutoff_plots/` - F1 threshold analysis
-- `f1_distributions/` - Macro and per-label F1 histograms by method and taxonomy level
-- `aggregated_models/` - GLMM outputs (emmeans, contrasts, coefficients)
-- `post-hoc-figures/` - Multi-panel publication figures
-- `label_forest_plots/` - Per-label F1 forest plots across studies
-- `celltype_rankings/` - Rankings, param heatmaps, Pareto configs, reliability plots
-- `comptime_plots/` - Computational time comparisons
-- `study_variance/` - Cell-type F1 variance across studies
-- `assay_exploration/` - Mouse only: single-cell vs single-nuclei comparison
+- `aggregated_results/` - Combined metrics across runs (`sample_results.tsv.gz`, `label_results.tsv.gz`)
+- `cutoff_plots/label_f1_plots/` - Per-cell-type F1, precision and recall vs cutoff (`subclass/all_celltypes_*.png`) and `label_cutoff_summary.tsv`
+- `aggregated_models/` - GLMM outputs (emmeans, contrasts, coefficients) and QQ/dispersion diagnostics
+- `config_ranking/` - Configuration rankings by mean macro F1 (`config_ranking.tsv`)
+- `comptime_plots/` - Runtime and memory tables (`comptime_summary.tsv`, input to Figure S3)
+- `study_variance/` - Cell-type F1 variance across studies (`study_variance_summary.tsv`)
+- `assay_exploration/` - Mouse only: assay GLMM tables and diagnostics
+
+Paper figures are drawn by hand-run scripts from these outputs: Figure 2 by `bin/plot_combined_figures.R --composite --print`, Figure 3 by `bin/standalone/plot_celltype_figure.R`, Figure S3 by `bin/standalone/plot_comptime_combined.py`.

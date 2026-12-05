@@ -87,22 +87,6 @@ for (k in KEY_ORDER) {
   cat("\nPairwise contrasts:\n")
   print(emm_pairs)
 
-  # Plot emmeans
-  p <- ggplot(emm_summary, aes(x = query_type, y = response,
-                                ymin = asymp.LCL, ymax = asymp.UCL,
-                                color = ref_type)) +
-    geom_point(size = 3, position = position_dodge(width = 0.3)) +
-    geom_errorbar(width = 0.2, position = position_dodge(width = 0.3)) +
-    labs(title = k, x = "Query assay", y = "Estimated Macro F1",
-         color = "Reference type") +
-    theme_bw(base_size = 14) +
-    theme(legend.position = "bottom")
-
-  ggsave(file.path(fig_dir, "emmeans_ref_x_query.png"), p,
-         width = 6, height = 5, bg = "white")
-
-  # Plot coefficient summary
-  plot_model_summary(model_summary = coefs, outdir = fig_dir, key = k)
 }
 
 # Write combined results
