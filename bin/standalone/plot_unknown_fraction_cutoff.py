@@ -27,8 +27,8 @@ Two steps (run from the evaluation_summary.nf repo root):
   plot     -> <outdir>/unknown_fraction_cutoff.png, _summary.tsv, _layout_qa.json,
               manifest_unknown_fraction_cutoff.json
 
-  /home/rschwartz/anaconda3/envs/scanpyenv/bin/python bin/standalone/plot_unknown_fraction_cutoff.py extract
-  /home/rschwartz/anaconda3/envs/scanpyenv/bin/python bin/standalone/plot_unknown_fraction_cutoff.py plot
+  $CONDA_ENVS/scanpyenv/bin/python bin/standalone/plot_unknown_fraction_cutoff.py extract
+  $CONDA_ENVS/scanpyenv/bin/python bin/standalone/plot_unknown_fraction_cutoff.py plot
 """
 import argparse
 import concurrent.futures as cf
@@ -49,6 +49,8 @@ import pyarrow.compute as pc
 import pyarrow.csv as pcsv
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import paths_config  # noqa: E402
 from plot_celltype_cutoff_heatmap import (AX, LET, METHODS, MM, PALETTE_TSV, TXT,  # noqa: E402
                                           check_layout, sha256)
 import matplotlib as mpl  # noqa: E402
@@ -56,11 +58,11 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 RUNS = {
     "Human": dict(
-        results="/cosmos/data/nextflow-eval-pipeline/results/knn-and-ma-et-al/2024-07-01/"
+        results=paths_config.get("NF_RESULTS") + "/knn-and-ma-et-al/2024-07-01/"
                 "homo_sapiens/100/dataset_id/SCT/gap_false",
         summary="2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false"),
     "Mouse": dict(
-        results="/cosmos/data/nextflow-eval-pipeline/results/"
+        results=paths_config.get("NF_RESULTS") + "/"
                 "annotation-benchmark-mm-probs-2026-10-28/score_split_allcutoffs",
         summary="2024-07-01/mus_musculus_split_taxonomy/100/dataset_id/SCT/gap_false"),
 }

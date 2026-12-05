@@ -22,7 +22,7 @@ study_variance/study_variance_summary.tsv for that setting. The manifest records
 mean and SD across query samples at this configuration (final_config_macro_f1).
 
 Run from the repo root:
-  /home/rschwartz/anaconda3/envs/scanpyenv/bin/python bin/standalone/plot_study_variance_combined.py \
+  $CONDA_ENVS/scanpyenv/bin/python bin/standalone/plot_study_variance_combined.py \
     --hs_dir 2024-07-01/homo_sapiens_three_classifier_cmc_only/100/dataset_id/SCT/gap_false \
     --mm_dir 2024-07-01/mus_musculus_split_taxonomy/100/dataset_id/SCT/gap_false \
     --outdir combined_orgs/split_taxonomy

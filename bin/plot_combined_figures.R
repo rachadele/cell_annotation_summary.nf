@@ -43,7 +43,9 @@ ORGANISM_LINETYPES <- c(Human = "solid", Mouse = "22")
 ORGANISM_SHAPES    <- c(Human = 16, Mouse = 17)
 # Classifier colours from the shared manuscript palette (level "classifier");
 # colour encodes the classifier in every figure
-PALETTE_TSV <- "/space/grp/rschwartz/rschwartz/benchmark-post-hoc/manuscript_palette.tsv"
+SCRIPT_DIR <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))))
+source(file.path(SCRIPT_DIR, "paths_config.R"))
+PALETTE_TSV <- file.path(path_cfg("WORKSPACE"), "benchmark-post-hoc", "manuscript_palette.tsv")
 PALETTE     <- read.delim(PALETTE_TSV, comment.char = "")
 .cls        <- setNames(PALETTE$hex[PALETTE$level == "classifier"], PALETTE$label[PALETTE$level == "classifier"])
 METHOD_COLORS <- c(scvi_rf = .cls[["scVI RF"]], scvi_knn = .cls[["scVI kNN"]], seurat = .cls[["Seurat"]],

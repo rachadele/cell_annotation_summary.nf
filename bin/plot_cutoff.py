@@ -3,6 +3,7 @@
 from pathlib import Path
 import os
 import sys
+import paths_config
 import scanpy as sc
 import numpy as np
 import pandas as pd
@@ -33,8 +34,8 @@ def parse_arguments():
     parser.add_argument('--sample_results', type=str, help="Aggregated weighted results", required=True)
     parser.add_argument('--vars', type=str, nargs = "+", help="Names of factor columns")
     parser.add_argument('--label_results', type=str, help="Label level f1 results", required=True)
-    parser.add_argument('--color_mapping_file', type=str, help="Mapping file", default = "/space/grp/rschwartz/rschwartz/evaluation_summary.nf/assets/color_mapping.tsv")
-    parser.add_argument('--mapping_file', type=str, help="Mapping file", default = "/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_mouse_author.tsv")
+    parser.add_argument('--color_mapping_file', type=str, help="Mapping file", default = os.path.join(paths_config.REPO_ROOT, "assets", "color_mapping.tsv"))
+    parser.add_argument('--mapping_file', type=str, help="Mapping file", default = os.path.join(paths_config.get("WORKSPACE"), "annotation-benchmark", "meta", "census_map_mouse_author.tsv"))
     parser.add_argument('--ref_keys', type=str, nargs='+', default=["subclass","class","family","global"], help="levels of granularity to plot")
     # deal with jupyter kernel arguments
     if __name__ == "__main__":
