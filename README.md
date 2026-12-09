@@ -95,3 +95,7 @@ Create the R env with `CONDA_CHANNEL_PRIORITY=strict conda env create -f envs/r-
 ## Paths
 
 We moved every location outside this repo into config/paths.env: WORKSPACE (sibling repos such as benchmark-post-hoc and annotation-benchmark), NF_RESULTS (annotation-benchmark and nextflow_eval_pipeline results), CONDA_ENVS (conda environments) and EVALSUM_WORK_ROOT (Nextflow work directories). An environment variable with the same name overrides the file. Python scripts read it through bin/paths_config.py, R scripts through bin/paths_config.R and run scripts through config/load_paths.sh. Nextflow takes `--conda_envs` and `--work_dir`, whose defaults match the old values. Repo files resolve from each script's location. The params/*.json and per-run params files still hold absolute input paths, because they record what each run read. Defaults equal the previous hardcoded locations, so behavior did not change.
+
+## Manuscript outputs, license and citation
+
+This pipeline produced Figure 2 (`bin/plot_combined_figures.R`) and Tables S1 to S4 from the annotation-benchmark scores. The configs call the R env `r4.3`; build it from `envs/r-manuscript.yml` with `conda env create -p $CONDA_ENVS/r4.3 -f envs/r-manuscript.yml`. Nextflow reads conda environments from `CONDA_ENVS` (default `$HOME/anaconda3/envs`), so create each env from `envs/` under that directory with the name the configs use. The code is released under the Apache License 2.0 (`LICENSE`); cite it with `CITATION.cff`.
