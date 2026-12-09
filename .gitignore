@@ -125,3 +125,16 @@ PLAN_overall_config_ranking.md
 work
 contamination.tsv
 *.gz
+
+# Results moved to Zenodo (history rewrite 2026-12-09); do not re-add.
+/2024-07-01/
+/combined_orgs/
+/post-hoc-figures/
+/homo_sapiens/label_results/
+.nfs*
+# Per-sample, per-donor and per-cell metadata tables; do not re-add.
+*sample_meta*
+*sample_results*.tsv*
+*cell_meta*
+*_obs.tsv*
+*donor*.tsv*

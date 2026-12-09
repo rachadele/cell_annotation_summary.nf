@@ -99,3 +99,7 @@ We moved every location outside this repo into config/paths.env: WORKSPACE (sibl
 ## Manuscript outputs, license and citation
 
 This pipeline produced Figure 2 (`bin/plot_combined_figures.R`) and Tables S1 to S4 from the annotation-benchmark scores. The configs call the R env `r4.3`; build it from `envs/r-manuscript.yml` with `conda env create -p $CONDA_ENVS/r4.3 -f envs/r-manuscript.yml`. Nextflow reads conda environments from `CONDA_ENVS` (default `$HOME/anaconda3/envs`), so create each env from `envs/` under that directory with the name the configs use. The code is released under the Apache License 2.0 (`LICENSE`); cite it with `CITATION.cff`.
+
+## Results data
+
+Result tables and figures (`2024-07-01/`, `combined_orgs/`, `post-hoc-figures/`) are no longer tracked in git. Download the Zenodo record (ZENODO_DOI_TBD) and extract it into `DATA_ROOT`, which defaults to the repository root, so the relative paths the scripts use resolve unchanged. `MANIFEST.sha256` and `PROVENANCE.json` in the record give the file hashes and the source commit.
