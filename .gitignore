@@ -138,3 +138,22 @@ contamination.tsv
 *cell_meta*
 *_obs.tsv*
 *donor*.tsv*
+
+# Release prep 2026-12-15: run outputs and per-sample human tables stay out of git.
+.nextflow/
+logs/
+results/
+/2024-*/
+/2025-*/
+/SCT_integrated_*/
+/homo_sapiens/
+/mus_musculus/
+aggregated_results/
+aggregated_models/
+*per_sample*
+*by_sample*
+*sample_f1*
+*samples.tsv*
+*_qc*.tsv*
+*f1_vs_support_points*
+*region_study_value_counts*
