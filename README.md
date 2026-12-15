@@ -27,7 +27,7 @@ R 4.3 environments are defined in `envs/r-manuscript.yml` (exact versions in `en
 
 ## Data
 
-Result tables and figures are not tracked in git; they are deposited on Zenodo. Sample metadata (disease, sex, age and other per-donor fields) are not included in this repository or its results. Fetch them by following METADATA.md at https://github.com/rachadele/sc-manuscript/blob/v1.0.0/METADATA.md.
+Result tables and figures are not tracked in git; they are deposited on Zenodo. Sample metadata (disease, sex, age and other per-donor fields) are not included in this repository or its results. Fetch them by following METADATA.md at METADATA.md in the Zenodo data record (https://doi.org/10.5281/zenodo.25254640).
 
 ## Related repositories
 
@@ -36,3 +36,6 @@ The annotation pipeline itself is a separate repository, PavlidisLab/sc-annotati
 ## License and citation
 
 We released this code under the MIT License (`LICENSE`). Cite it with `CITATION.cff`.
+
+## Citation
+Each GitHub release of this repository is archived on Zenodo with a DOI (see the Zenodo badge or search Zenodo for the repository name); cite the release you used and the manuscript "Large-scale reference-guided cell type re-annotation of single-cell brain data" (Schwartz, Poirier-Morency and Pavlidis). The tables behind the figures and the sample metadata are in the Zenodo data record https://doi.org/10.5281/zenodo.25254640.
