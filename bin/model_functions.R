@@ -70,7 +70,9 @@ run_beta_model <- function(df, formula, group_var = "study", type="weighted", mi
 
   if (mixed) {
     # add study as a random effect (intercept may vary)
-    model_formula <- paste(formula, "+ (1 |", group_var, ")")
+    # random intercepts for study and for sample within study (query = sample ID;
+    # each sample contributes one row per reference x method x cutoff x subsample)
+    model_formula <- paste(formula, "+ (1 |", group_var, ") + (1 |", paste0(group_var, ":query"), ")")
     nt <- 1L
   } else {
     # fixed-effects only beta regression (no random effect)

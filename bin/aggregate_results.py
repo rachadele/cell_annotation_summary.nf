@@ -25,6 +25,9 @@ def parse_arguments():
                         help="Directory containing per-study metadata TSVs for overriding sex/disease")
     parser.add_argument('--remove_outliers', type=str, nargs='*', default=None,
                         help="List of study names to exclude from all downstream analyses")
+    parser.add_argument('--region_areas', type=str, default=None,
+                        help="TSV mapping query studies and references to cortical areas (kind, key, area); "
+                             "region_match is True when the query area is among the reference areas")
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()
         return known_args
@@ -237,6 +240,20 @@ def print_study_factor_table(label_results, organism):
     table_df.to_csv("study_factor_summary.tsv.gz", sep="\t", index=False, compression="gzip")
 
 
+REGION_AREAS = None
+
+
+def load_region_areas(path):
+    t = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+    out = {"query": {}, "reference": {}}
+    for kind, key, area in zip(t["kind"], t["key"], t["area"]):
+        if kind == "query":
+            out["query"][key] = area
+        else:
+            out["reference"][key] = set(a for a in area.split(",") if a)
+    return out
+
+
 def transform_df(df, organism, sample_meta, remove_outliers):
     """
     Apply all row-level transforms (derive columns, standardize fields,
@@ -257,13 +274,23 @@ def transform_df(df, organism, sample_meta, remove_outliers):
     df["reference_acronym"] = df["reference"].apply(make_acronym)
     df["reference"] = df["reference"].str.replace("_", " ")
 
-    qr = df["query_region"]
-    rr = df["ref_region"]
-    valid = qr.notna() & rr.notna()
-    df["region_match"] = False
-    df.loc[valid, "region_match"] = [
-        q in r for q, r in zip(qr[valid].values, rr[valid].values)
-    ]
+    if REGION_AREAS is not None and organism == "homo_sapiens":
+        q_area = REGION_AREAS["query"]
+        r_areas = REGION_AREAS["reference"]
+        missing = (set(df["study"]) - set(q_area)) | (set(df["reference"]) - set(r_areas))
+        if missing:
+            raise ValueError(f"region_areas table lacks entries for: {sorted(missing)}")
+        df["region_match"] = [
+            q_area[s] in r_areas[r] for s, r in zip(df["study"].values, df["reference"].values)
+        ]
+    else:
+        qr = df["query_region"]
+        rr = df["ref_region"]
+        valid = qr.notna() & rr.notna()
+        df["region_match"] = False
+        df.loc[valid, "region_match"] = [
+            q in r for q, r in zip(qr[valid].values, rr[valid].values)
+        ]
 
     df["disease"] = np.where(df["disease"] == "Control", "control", df["disease"])
     df["disease"] = np.where(df["disease"].isnull(), "control", df["disease"])
@@ -298,6 +325,9 @@ def transform_df(df, organism, sample_meta, remove_outliers):
 
 def main():
     args = parse_arguments()
+    global REGION_AREAS
+    if args.region_areas:
+        REGION_AREAS = load_region_areas(args.region_areas)
     pipeline_results = args.pipeline_results
 
     # --- Load and concatenate input files ---

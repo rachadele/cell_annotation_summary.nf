@@ -97,6 +97,7 @@ REFERENCE_ABBREVS <- c(
     "Motor Cortex Atlas",
   "Single-cell RNA-seq for all cortical  hippocampal regions 10x"          = "Ctx & Hippo (10x)",
   "Single-cell RNA-seq for all cortical  hippocampal regions SMART-Seq v4" = "Ctx & Hippo (SS v4)",
+  "Allen whole mouse brain 10x"                                            = "WMB (10x)",
   # Shared
   "whole cortex"                                                   = "Aggregated"     # as in the text and Figure S2
 )
@@ -277,7 +278,6 @@ create_panel_c <- function(factor_data, sig_data = NULL, raw_data = NULL) {
   # Listed bottom-up: ggplot's y=0 is at bottom, so the last entry plots at the top.
   sections <- list(
     list(factor = "sex",             organisms = c("Human", "Mouse")),
-    list(factor = "region_match",    organisms = "Human"),
     list(factor = "treatment",       organisms = "Mouse"),
     list(factor = "disease_state",   organisms = "Human")
   )
@@ -484,7 +484,7 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
         predictor = case_when(
           str_starts(term, "reference")                                      ~ "Reference",
           str_starts(term, "method")                                        ~ "Method",
-          term == "cutoff"                                                   ~ "Threshold",
+          str_detect(term, "^cutoff[0-9.]+$")                                ~ "Threshold",   # factor-coded cutoff terms
           str_starts(term, "subsample_ref")                                 ~ "Subsampling",
           str_starts(term, "sex")                                           ~ "Sex",
           str_starts(term, "disease_state") | str_starts(term, "treatment") ~ "Disease/Treatment",
@@ -500,8 +500,10 @@ create_panel_e <- function(hs_coef_path, mm_coef_path, primary_key) {
         .groups = "drop"
       )
 
+    sample_row <- df %>% filter(effect == "ran_pars", group == "study:query", term == "sd__(Intercept)")
     bind_rows(
       tibble(predictor = "Study (random)", magnitude = study_sd, type = "random"),
+      if (nrow(sample_row)) tibble(predictor = "Sample (random)", magnitude = sample_row$estimate[1], type = "random"),
       fixed %>% mutate(type = "fixed")
     ) %>%
       mutate(organism = organism_label)

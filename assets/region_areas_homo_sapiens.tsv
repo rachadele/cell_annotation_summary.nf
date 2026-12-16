@@ -1,0 +1,21 @@
+kind	key	area	note
+query	CMC	dlPFC	PFC in the study table; no region in sample metadata
+query	Ling-2024	dlPFC	study table
+query	Mathys-2023	dlPFC	PFC in the study table; no region in sample metadata
+query	GSE144136	dlPFC	BioSource 'Post-mortem dorsolateral prefrontal cortex'
+query	GSE157827	dlPFC	organism part 'prefrontal cortex'
+query	GSE211870	dlPFC	organism part 'adult prefrontal cortex'
+query	GSE174332	M1	region 'primary motor cortex'
+query	GSE180928.1	ACC	organism part 'cingulate cortex'
+query	GSE237718	MTG	organism part 'Brain (temporal cortex)'
+reference	Dissection Angular gyrus AnG	AnG	
+reference	Dissection Anterior cingulate cortex ACC	ACC	
+reference	Dissection Dorsolateral prefrontal cortex DFC	dlPFC	
+reference	Dissection Primary auditory cortexA1	A1	
+reference	Dissection Primary somatosensory cortex S1	S1	
+reference	Dissection Primary visual cortexV1	V1	
+reference	Human Multiple Cortical Areas SMART-seq		multiple areas: never a region match
+reference	Single-nucleus transcriptome data from the dlPFC	dlPFC	
+reference	Whole Taxonomy - DLPFC Seattle Alzheimers Disease Atlas SEA-AD	dlPFC	
+reference	Whole Taxonomy - MTG Seattle Alzheimers Disease Atlas SEA-AD	MTG	
+reference	whole cortex		aggregated reference: never a region match

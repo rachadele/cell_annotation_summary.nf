@@ -64,7 +64,7 @@ factor_names <- c("reference", "method", "cutoff", "subsample_ref")
 
 
 if (organism == "homo_sapiens") {
-  all_factors = c(factor_names, "disease_state","sex","region_match")
+  all_factors = c(factor_names, "disease_state","sex")  # region_match dropped: 20 of 99 study x reference pairs, mostly prefrontal queries x dlPFC references
   # Defining the formulas
   formulas <- list( 
     paste("macro_f1 ~", paste(c(all_factors, "method:cutoff", "reference:method"), collapse = " + "))
